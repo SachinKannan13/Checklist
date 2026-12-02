@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Automation checklist for tiling and waterproofing businesses.">
+<meta property="og:title" content="Checklist">
+<meta name="theme-color" content="#0d1620">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='9' height='9' rx='1.5' fill='%23ff6b1f'/%3E%3Crect x='11' width='9' height='9' rx='1.5' fill='%23ff6b1f' opacity='.45'/%3E%3Crect y='11' width='9' height='9' rx='1.5' fill='%23ff6b1f' opacity='.7'/%3E%3Crect x='11' y='11' width='9' height='9' rx='1.5' fill='%23ff6b1f'/%3E%3C/svg%3E">
+<title>Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one deliberate dark "night site" world. Rain-on-tiles hero canvas, a 5-phase accordion rail, then the picker: card list left, sticky live stage right that replays each process Today -> Automated on hover. A floating dock carries the picks to a one-tap send. */
+:root{
+  --bg:#0d1620; --bg2:#111d28; --card:#15232f; --card2:#1a2b38; --line:#253847; --line2:#30485a;
+  --ink:#edf3f4; --muted:#91a5ae; --dim:#5f7682;
+  --aqua:#4fd9c7; --aqua-d:#1f6f68; --aqua-glow:rgba(79,217,199,.18);
+  --amber:#f3b74f; --amber-d:#4a3816; --red:#ff7d68;
+  --f-display:"Bricolage Grotesque","Arial Black",Arial,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-block:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(13,22,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:60px;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.mark i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px}
+.mark i b{background:var(--aqua);border-radius:2px}
+.mark i b:nth-child(2){opacity:.45}.mark i b:nth-child(3){opacity:.7}
+.nav-pill{text-decoration:none;display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:99px;padding:6px 6px 6px 14px;font-size:13.5px;color:var(--muted);background:none}
+.nav-pill strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.nav-pill span.go{background:var(--aqua);color:#08201d;border-radius:99px;padding:4px 12px;font-weight:700}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#rain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-block:72px 64px;pointer-events:none}
+.hero-copy{pointer-events:auto;display:grid;gap:22px;align-content:start}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:.98;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--aqua);position:relative}
+.hero p{margin:0;max-width:50ch;color:var(--muted);font-size:17px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--aqua);transform:translateY(-1px)}
+.btn.solid{background:var(--aqua);border-color:var(--aqua);color:#07201c}
+.btn.solid:hover{background:#6fe6d6}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}
+.facts div{display:grid}
+.facts b{font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-size:12.5px;color:var(--muted)}
+.hero-legend{align-self:end;justify-self:end;pointer-events:auto;display:grid;gap:8px;font-size:13px;color:var(--muted);background:rgba(13,22,32,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:270px}
+.hero-legend div{display:flex;gap:10px;align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ticker{border-top:1px solid var(--line);overflow:hidden;position:relative;background:rgba(17,29,40,.85)}
+.ticker-track{display:flex;gap:40px;white-space:nowrap;padding:12px 0;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.ticker span::before{content:"■ ";color:var(--aqua)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding-block:48px 40px}.hero-legend{justify-self:start}}
+
+/* sections */
+section.s{padding-block:88px 0}
+.s-head{display:grid;gap:12px;margin-bottom:32px;max-width:760px}
+.s-head h2{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.02}
+.s-head p{margin:0;color:var(--muted);font-size:16.5px;max-width:58ch}
+
+/* phase rail */
+.rail{display:flex;gap:10px;height:300px}
+.ph{position:relative;flex:1 1 0;min-width:0;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;text-align:left}
+.ph::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none;mask-image:linear-gradient(180deg,transparent 30%,#000)}
+.ph.active{flex-grow:2.6;border-color:var(--aqua);background:var(--card2)}
+.ph .num{font-family:var(--f-mono);font-size:13px;color:var(--aqua)}
+.ph h3{font-size:24px;font-weight:800;line-height:1.05;position:relative;z-index:1}
+.ph .more{position:relative;z-index:1;display:grid;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .3s .1s,transform .3s .1s;max-width:36ch}
+.ph.active .more{opacity:1;transform:none}
+.ph .more p{margin:0;color:var(--muted);font-size:14px}
+.ph .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ph .chips span{font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px;background:var(--bg2)}
+@media (max-width:860px){.rail{flex-direction:column;height:auto}.ph{min-height:74px}.ph .more{display:none}.ph.active .more{display:grid}}
+
+/* picker */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0 22px;scrollbar-width:none;position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:30;background:linear-gradient(var(--bg) 75%,transparent);padding-top:12px}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .2s;display:flex;gap:8px;align-items:center}
+.chip:hover{color:var(--ink);border-color:var(--dim)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-family:var(--f-mono);font-size:11px;opacity:.7}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:start}
+.cards{display:grid;gap:26px;min-width:0}
+.group h3{font-size:14px;font-family:var(--f-mono);font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.group h3 button{background:none;border:0;color:var(--aqua);font:inherit;text-transform:none;letter-spacing:0;font-size:12.5px;padding:0}
+.group-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;transition:border-color .2s,background .2s,transform .2s;min-width:0}
+.card:hover,.card.focus{border-color:var(--line2);background:var(--card2)}
+.card.focus{box-shadow:0 0 0 1px var(--aqua) inset}
+.card.on{border-color:var(--aqua);background:linear-gradient(160deg,rgba(79,217,199,.10),var(--card) 60%)}
+.tick{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--dim);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;background:none;transition:border-color .2s;flex:none}
+.tick b{border-radius:2px;background:var(--aqua);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.card.on .tick{border-color:var(--aqua)}
+.card.on .tick b{transform:scale(1)}
+.card.on .tick b:nth-child(2){transition-delay:.04s}.card.on .tick b:nth-child(3){transition-delay:.08s}.card.on .tick b:nth-child(4){transition-delay:.12s}
+.card .ct{display:grid;gap:4px;min-width:0}
+.card .ct strong{font-size:15.5px;line-height:1.3}
+.card .ct span{font-size:13px;color:var(--muted)}
+.card .peek{display:none;margin-top:6px;justify-self:start;background:none;border:1px solid var(--line2);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--aqua)}
+.card .hit{position:absolute;inset:0;border-radius:14px;background:none;border:0}
+.card .ct,.card .tick{pointer-events:none}
+.card .peek{position:relative;z-index:2;pointer-events:auto}
+
+/* stage */
+.stage{position:sticky;top:calc(124px + env(safe-area-inset-top,0px));background:var(--bg2);border:1px solid var(--line2);border-radius:20px;overflow:hidden;min-width:0}
+.st-top{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.st-top .mono{color:var(--aqua)}
+.st-top h3{font-size:24px;font-weight:800;line-height:1.1}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;position:relative}
+.seg button{background:none;border:0;padding:8px 0;font-size:13.5px;font-weight:700;color:var(--muted);position:relative;z-index:1;transition:color .3s}
+.seg .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:8px;background:var(--amber-d);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .45s}
+.seg[data-mode="auto"] .knob{transform:translateX(100%);background:var(--aqua-d)}
+.seg[data-mode="today"] button[data-m="today"]{color:var(--amber)}
+.seg[data-mode="auto"] button[data-m="auto"]{color:var(--aqua)}
+.flow{position:relative;padding:22px 22px 8px;min-height:300px}
+.flow .sweep{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(79,217,199,.35),transparent);transform:translateX(-100%);pointer-events:none;z-index:3}
+.flow .sweep.go{animation:sweep .7s ease-in-out}
+@keyframes sweep{to{transform:translateX(100%)}}
+.timer{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px}
+.timer .lbl{font-size:12.5px;color:var(--muted)}
+.timer .val{font-family:var(--f-display);font-size:22px;font-weight:800;transition:color .4s}
+.flow[data-mode="today"] .timer .val{color:var(--amber)}
+.flow[data-mode="auto"] .timer .val{color:var(--aqua)}
+.nodes{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.nodes .rail-line{position:absolute;left:17px;top:18px;bottom:18px;width:2px}
+.flow[data-mode="today"] .rail-line{background:repeating-linear-gradient(var(--amber) 0 5px,transparent 5px 11px);opacity:.45}
+.flow[data-mode="auto"] .rail-line{background:linear-gradient(var(--aqua),var(--aqua-d))}
+.packet{position:absolute;left:12px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 6px var(--aqua-glow),0 0 18px var(--aqua);transition:top .32s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;z-index:2}
+.node{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.node.in{opacity:1;transform:none}
+.node .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line2);position:relative;z-index:1;transition:all .3s}
+.node .ic svg{width:18px;height:18px}
+.flow[data-mode="today"] .node .ic{border-style:dashed;border-color:var(--amber);color:var(--amber)}
+.flow[data-mode="auto"] .node .ic{color:var(--aqua);border-color:var(--aqua-d)}
+.flow[data-mode="auto"] .node.lit .ic{background:var(--aqua);color:#07201c;border-color:var(--aqua);box-shadow:0 0 0 5px var(--aqua-glow)}
+.node.bad .ic{border-color:var(--red)!important;color:var(--red)!important;border-style:solid!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.node .tx{font-size:14px;line-height:1.4;padding-top:2px}
+.node.bad .tx{color:var(--red);font-weight:600}
+.node .who{display:block;margin-top:4px;font-family:var(--f-mono);font-size:11px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.st-foot{padding:14px 22px 20px;display:grid;gap:12px}
+.gainline{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--card);border-radius:10px;padding:12px}
+.gainline svg{flex:none;color:var(--aqua);margin-top:2px}
+.st-actions{display:flex;gap:10px}
+.st-actions .btn{flex:1;justify-content:center;padding:11px 14px;font-size:14px}
+.btn.on{background:var(--aqua-d);border-color:var(--aqua);color:var(--ink)}
+.closer{display:none}
+@media (max-width:980px){
+  .picker{grid-template-columns:1fr}
+  .stage{display:none;position:fixed;inset:auto 0 0 0;top:auto;z-index:80;border-radius:20px 20px 0 0;max-height:88vh;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .stage.sheet{display:block;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{transform:translateY(100%)}}
+  .card .peek{display:inline-block}
+  .closer{display:block;position:absolute;right:14px;top:14px;background:var(--card);border:1px solid var(--line2);border-radius:99px;width:34px;height:34px;font-size:18px;line-height:1}
+  .scrim{position:fixed;inset:0;background:rgba(5,10,14,.6);z-index:70}
+}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:16px;background:rgba(21,35,47,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 18px 50px rgba(0,0,0,.45);width:max-content;max-width:calc(100% - 32px)}
+.wall{display:grid;grid-template-columns:repeat(7,9px);gap:3px}
+.wall i{width:9px;height:9px;border-radius:2px;background:var(--line2);transition:background .3s,transform .3s}
+.wall i.f{background:var(--aqua);transform:scale(1.08)}
+.dock .cnt{display:grid;line-height:1.2;min-width:0}
+.dock .cnt b{font-size:15px;font-variant-numeric:tabular-nums}
+.dock .cnt span{font-size:12px;color:var(--muted);white-space:nowrap}
+.dock .btn{padding:10px 16px;font-size:14px}
+@media (max-width:520px){.wall{display:none}.dock{gap:12px}}
+
+/* send modal */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.modal .scrim2{position:absolute;inset:0;background:rgba(5,10,14,.72)}
+.sheet2{position:relative;background:var(--bg2);border:1px solid var(--line2);border-radius:22px;width:min(560px,100%);max-height:86vh;overflow:auto;padding:28px;display:grid;gap:18px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.sheet2 h3{font-size:28px;font-weight:800}
+.sheet2 p{margin:0;color:var(--muted)}
+.plist{display:grid;gap:12px}
+.plist div h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.plist ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.plist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px}
+.plist li button{background:none;border:0;color:var(--dim);font-size:18px;line-height:1;padding:0 4px}
+.plist li button:hover{color:var(--red)}
+.m-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ok{display:grid;justify-items:center;text-align:center;gap:14px;padding:10px 0}
+.okwall{display:grid;grid-template-columns:repeat(3,22px);gap:4px}
+.okwall i{width:22px;height:22px;border-radius:4px;background:var(--line2);animation:fill .4s forwards}
+@keyframes fill{to{background:var(--aqua)}}
+.fallback{display:grid;gap:10px;border:1px dashed var(--line2);border-radius:12px;padding:14px}
+.fallback pre{margin:0;white-space:pre-wrap;font-family:var(--f-mono);font-size:12px;color:var(--muted);max-height:160px;overflow:auto}
+
+
+.intro{padding-block:44px 8px;display:grid;gap:14px;max-width:820px}
+.intro h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.02}
+.lead{margin:0;color:var(--muted);font-size:16.5px;max-width:64ch}
+.tp{display:none}
+@media (hover:none){.hv{display:none}.tp{display:inline}}
+.journey{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:j}
+.journey li{counter-increment:j;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:8px}
+.journey li::before{content:counter(j);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--aqua-d);color:var(--aqua);font-family:var(--f-mono);font-size:11px}
+.extra{margin-top:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;padding:26px}
+.extra h2{font-size:26px;font-weight:800;margin:6px 0 8px}
+.extra p{margin:0;color:var(--muted)}
+.extra textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px;resize:vertical;min-height:140px}
+.extra textarea:focus{outline:none;border-color:var(--aqua)}
+@media (max-width:860px){.extra{grid-template-columns:1fr}}
+.xnote{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.xform{display:grid;gap:12px;min-width:0}
+.xrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.xstatus{font-size:14px;color:var(--muted)}
+.xstatus.ok{color:var(--aqua)}
+.fallback .btn{justify-self:start}
+/* owner */
+.owner{margin-top:80px;border:1px solid var(--line2);border-radius:18px;padding:24px;display:grid;gap:16px;background:var(--bg2)}
+.owner table{width:100%;border-collapse:collapse;font-size:13.5px}
+.owner th,.owner td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.owner th{font-family:var(--f-mono);font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+footer{padding-block:80px 140px;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker-track{animation:none}}
+
+/* ===== identity pass: site signage, tiled wall, hi-vis orange for actions, aqua only for automation ===== */
+:root{--hv:#ff6b1f;--hv-ink:#1d0d02;--grout:#0a1118;--f-sign:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --amber:#a9b4bb;--amber-d:#2a3540}
+.hero-in{padding-block:64px 72px}
+.hero h1{font-family:var(--f-sign);font-weight:900;text-transform:uppercase;font-size:clamp(72px,13vw,168px);line-height:.82;letter-spacing:.01em}
+.hero p{font-size:16.5px}
+.hero-legend{border-radius:3px}
+.btn{border-radius:3px;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.btn.solid{background:var(--hv);border-color:var(--hv);color:var(--hv-ink);font-weight:700;box-shadow:4px 4px 0 var(--grout)}
+.btn.solid:hover{background:#ff8442;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--grout)}
+.btn.on{background:transparent;border-color:var(--aqua);color:var(--aqua)}
+.nav-pill{border-radius:3px}.nav-pill span.go{border-radius:2px;background:var(--hv);color:var(--hv-ink);font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.mark{font-family:var(--f-sign);text-transform:uppercase;font-size:22px;letter-spacing:.04em}
+.mark i b{background:var(--hv)}
+.checklist{padding-top:28px}
+.filters{margin-top:8px}
+.chip{border-radius:3px;font-family:var(--f-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.chip[aria-pressed="true"]{background:var(--hv);border-color:var(--hv);color:var(--hv-ink)}
+.group h3{font-family:var(--f-sign);font-size:26px;font-weight:800;color:var(--ink);letter-spacing:.03em;align-items:end}
+.group h3 button{font-family:var(--f-mono);text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;color:var(--hv)}
+.group-list{gap:3px;background:var(--grout);padding:3px;border-radius:4px}
+.card{border-radius:2px;border-color:transparent;background:var(--card)}
+.card .hit{border-radius:2px}
+.card:hover,.card.focus{background:var(--card2);border-color:transparent}
+.card.focus{box-shadow:inset 0 0 0 2px var(--line2)}
+.card.on{background:var(--card2);box-shadow:inset 0 0 0 2px var(--hv)}
+.tick{border-radius:2px}
+.tick b{background:var(--hv)}
+.card.on .tick{border-color:var(--hv)}
+.card .peek{border-radius:2px;color:var(--hv)}
+.stage{border-radius:4px}
+.st-top h3{font-family:var(--f-sign);text-transform:uppercase;font-size:32px;font-weight:800;letter-spacing:.02em;line-height:.95}
+.seg{border-radius:3px}.seg .knob{border-radius:2px}
+.seg button{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.node .ic{border-radius:3px}
+.gainline{border-radius:3px}
+.timer .val{font-family:var(--f-sign);font-size:30px;text-transform:uppercase;letter-spacing:.02em}
+.extra{border-radius:4px}.extra h2{font-family:var(--f-sign);text-transform:uppercase;font-size:34px;letter-spacing:.02em}
+.extra textarea{border-radius:3px}.extra textarea:focus{border-color:var(--hv)}
+.dock{border-radius:4px}
+.wall i{border-radius:1px}.wall i.f{background:var(--hv)}
+.sheet2{border-radius:4px}.sheet2 h3{font-family:var(--f-sign);text-transform:uppercase;font-size:40px;letter-spacing:.02em}
+.plist li{border-radius:2px}
+.okwall i{border-radius:2px}
+.owner{border-radius:4px}
+@media (max-width:860px){.hero-legend{display:none}}
+</style>
+<style>html,body{margin:0}body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+</head>
+<body>
+<nav id="nav" class="gut scrolled"><div class="wrap nav-in">
+  <div class="mark"><i><b></b><b></b><b></b><b></b></i>Checklist</div>
+  <a class="nav-pill" href="#pick" id="navSend"><span><strong id="navN">0</strong> ticked</span><span class="go">Submit</span></a>
+</div></nav>
+
+
+<header class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="gut"><div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="mono">Tiling · Waterproofing · Flooring · Repairs</div>
+      <h1>Checklist</h1>
+      <p>Your business keeps water out of buildings. Leaks of another kind slip into it every day: missed calls, slow quotes, late payments, forgotten warranties. Each automation below seals one of them. <span class="hv">Hover</span><span class="tp">Tap</span> one to see your process today and after, tick what you want, and send.</p>
+      <div class="hero-ctas"><a class="btn solid" href="#pick">Open the checklist <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="hero-legend">
+      <div><span class="sw" style="background:var(--aqua)"></span>Membrane: the automations</div>
+      <div><span class="sw" style="background:#4a6273"></span>Tiles: your business</div>
+      <div><span class="sw" style="background:#9fb7c6"></span>Rain: missed calls, delays, unpaid bills</div>
+    </div>
+  </div></div>
+</header>
+
+<main class="gut"><div class="wrap">
+  
+  <section id="pick" class="checklist" aria-label="Automation checklist">
+    <div class="filters" id="filters" role="group" aria-label="Filter by area"></div>
+    <div class="picker">
+      <div class="cards" id="cards"></div>
+      <aside class="stage" id="stage" aria-live="polite">
+        <button class="closer" id="closer" type="button" aria-label="Close preview">×</button>
+        <div class="st-top">
+          <div class="mono" id="stArea"></div>
+          <h3 id="stTitle"></h3>
+          <div class="seg" id="seg" data-mode="today"><span class="knob"></span><button type="button" data-m="today">Today</button><button type="button" data-m="auto">With automation</button></div>
+        </div>
+        <div class="flow" id="flow" data-mode="today">
+          <div class="sweep" id="sweep"></div>
+          <div class="timer"><span class="lbl" id="tLbl">How long it takes</span><span class="val" id="tVal"></span></div>
+          <ol class="nodes" id="nodes"></ol>
+        </div>
+        <div class="st-foot">
+          <div class="gainline"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="stGain"></span></div>
+          <div class="st-actions"><button class="btn" id="replay" type="button">↻ Replay</button><button class="btn solid" id="stPick" type="button">Add to my picks</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="extra" aria-labelledby="extra-h">
+    <div>
+      <div class="mono">Anything we missed?</div>
+      <h2 id="extra-h">Other processes you want automated</h2>
+      <p>Write a line for each process that eats your time. We'll suggest automations for them along with your picks.</p>
+    </div>
+    <div class="xform">
+      <textarea id="extra" rows="5" aria-labelledby="extra-h" placeholder="For example: every month we send rate cards to 30 builders by hand. Or: site engineers fill measurement sheets on paper."></textarea>
+      <div class="xrow"><button class="btn solid" id="xSubmit" type="button">Submit everything</button><span class="xstatus">Sends your ticked automations and these notes together.</span></div>
+    </div>
+  </section>
+
+
+
+  <footer>Time notes are typical for small Indian contractors and are estimates. Each automation is set up on tools that fit what you already use, such as WhatsApp Business, a CRM, cloud telephony, Zoho or Tally.</footer>
+</div></main>
+
+<div class="dock" role="region" aria-label="Your picks">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="cnt"><b id="dockN">0 ticked</b><span id="dockS">Tick a card to start</span></div>
+  <button class="btn solid" id="send" type="button" disabled>Submit</button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="scrim2" id="mScrim"></div>
+  <div class="sheet2" id="mBody"></div>
+</div>
+
+<script>
+const AREAS = [
+ {id:"sales",name:"Enquiries and sales calls",phase:"Win the job",blurb:"Capture every enquiry and know which ones are worth chasing.",items:[
+  {id:"lead-hub",t:"One inbox for every enquiry",gain:"No enquiry is missed, whether it comes by call, WhatsApp, JustDial, IndiaMART or the website",
+   today:[["Enquiries arrive on several phones, WhatsApp chats, JustDial, IndiaMART and the website form","Sales team"],["Some are noted in a diary or Excel; many stay only in call logs","Office admin"],["On busy days, enquiries are not called back and go to a competitor","",1],["No record of which source brings work","Owner"]],
+   auto:[["Every enquiry is logged automatically in one CRM, tagged by source","System"],["The customer gets an instant WhatsApp reply with your profile and recent work","System"],["The enquiry is assigned to a sales executive by area or service","System"],["If nobody calls back within 15 minutes, the sales head is alerted","System"]],tToday:"Hours, sometimes never",tAuto:"Under 1 minute"},
+  {id:"call-ai",t:"AI call notes and summaries",gain:"Every sales call is recorded, summarised and scored, and the summary reaches you by email",
+   today:[["The sales executive discusses the leak, area and budget on the phone","Sales executive"],["Notes are scribbled on paper or not taken at all","Sales executive"],["Key details are lost before the site visit or quote","",1],["You call the executive to find out what happened","Owner"]],
+   auto:[["Calls run through a business number and are recorded","System"],["AI transcribes the call, including Hindi, English and regional language mixes","AI"],["AI writes a summary: problem, location, area in sq ft, budget, urgency and a hot, warm or cold score","AI"],["The summary is emailed to you and the next step is added to the CRM","System"]],tToday:"Next day, if asked",tAuto:"2 minutes after the call"},
+  {id:"ai-reception",t:"24x7 WhatsApp and call assistant",gain:"Enquiries after hours and on Sundays are answered and a site visit is booked",
+   today:[["A customer calls at 9 PM about a seeping ceiling","Customer"],["Nobody answers after office hours","",1],["The customer calls the next contractor on JustDial","",1]],
+   auto:[["An AI assistant answers on WhatsApp or by phone, in the customer's language","AI"],["It collects the problem, location, approximate area and photos","AI"],["It books a site inspection slot from your team's calendar","System"],["You and the customer both get a confirmation","System"]],tToday:"Enquiry lost",tAuto:"Answered instantly"},
+  {id:"followups",t:"Automatic quotation follow-ups",gain:"Quotes are followed up on time, so fewer go cold",
+   today:[["A quotation is sent on WhatsApp or email","Sales executive"],["Follow-up depends on someone remembering","Sales executive"],["The customer signs with another contractor in the meantime","",1],["Nobody records why the job was lost","Owner"]],
+   auto:[["A follow-up sequence starts the moment the quote is sent","System"],["Day 1, 3 and 7 reminders on WhatsApp with similar completed jobs and reviews","System"],["The sales executive is alerted as soon as the customer replies","System"],["Lost jobs are closed with a reason: price, timing or competitor","Sales executive"]],tToday:"A week, or never",tAuto:"Day 1, 3 and 7, automatically"}
+ ]},
+ {id:"marketing",name:"Marketing and website",phase:"Win the job",blurb:"See where enquiries come from and which spend turns into paid jobs.",items:[
+  {id:"visitor",t:"Website visitor tracking and alerts",gain:"See which pages and services visitors look at, and get alerted when a known lead returns",
+   today:[["Ads and Google listings bring visitors to the website","Marketing"],["There is no record of who visited, from where, or what they viewed","",1],["Only phone calls are counted as interest","Owner"]],
+   auto:[["Each visit is recorded with source, city and pages viewed, with consent","System"],["When a visitor submits a form or taps WhatsApp, the lead arrives with that history","System"],["If a known lead returns to the pricing or warranty page, sales is alerted","System"],["The sales executive calls while interest is high","Sales executive"]],tToday:"No visibility",tAuto:"Live alerts"},
+  {id:"ad-roi",t:"Marketing spend to revenue report",gain:"Know which channel brings paying jobs, not just enquiries",
+   today:[["Money is spent on Google, Facebook, JustDial and IndiaMART","Owner"],["The source of each enquiry is rarely recorded","",1],["Budget decisions are based on gut feel","Owner"]],
+   auto:[["Every lead is tagged with its source and campaign","System"],["Each lead is linked to the final job value once invoiced","System"],["A monthly report shows cost per enquiry and cost per paid job by channel","System"]],tToday:"Guesswork",tAuto:"Monthly report"},
+  {id:"content",t:"Before and after content from site photos",gain:"Completed jobs become regular posts on Google, Instagram and Facebook",
+   today:[["Good before and after photos stay on crew phones","Crew"],["The Google Business profile and social pages are rarely updated","",1]],
+   auto:[["Site photos are collected automatically for each job","System"],["The best before and after pairs are selected and branded","AI"],["Posts are scheduled to Google Business, Instagram and Facebook after your approval","System"]],tToday:"Rarely",tAuto:"Every week"}
+ ]},
+ {id:"quote",name:"Site inspection and quotation",phase:"Win the job",blurb:"Inspect once, measure accurately and quote the same day.",items:[
+  {id:"inspection",t:"Digital site inspection report",gain:"The customer gets a professional inspection report the same day",
+   today:[["The supervisor measures with a tape and notes it on paper","Site supervisor"],["Photos of cracks and damp patches sit unsorted in the phone gallery","Site supervisor"],["A report is typed at the office days later, or never","",1]],
+   auto:[["A mobile checklist for terrace, bathroom, basement, tank or external wall","Site supervisor"],["Measurements, moisture readings and photos are tagged by area, with time and location","App"],["The likely cause of the leak and the recommended system are recorded","Site supervisor"],["A branded inspection report PDF is sent to the customer before you leave the site","System"]],tToday:"1 to 3 days",tAuto:"Same visit"},
+  {id:"quote-engine",t:"Quotations in minutes from your rate card",gain:"Faster, consistent quotes with your margin protected",
+   today:[["Back at the office, rates are worked out from memory or old quotes","Owner"],["The quote is typed in Excel or sent as a WhatsApp message","Owner"],["Similar jobs get different rates; margin varies","",1],["The customer waits 1 to 3 days","",1]],
+   auto:[["Select the area, sq ft and waterproofing or tiling system","Site supervisor"],["Material, labour and margin are calculated from your approved rate card","System"],["A branded quote with good, better and best options and warranty terms is generated","System"],["The customer approves on the phone and pays the advance through a UPI link","Customer"]],tToday:"1 to 3 days",tAuto:"About 10 minutes"},
+  {id:"photo-estimate",t:"Photo-based pre-qualification",gain:"Fewer wasted site visits for very small or price-only enquiries",
+   today:[["Every enquiry needs a site visit before a price can be given","Site supervisor"],["Many visits are for very small jobs or customers only comparing prices","",1]],
+   auto:[["The customer sends photos and dimensions through a guided WhatsApp form","Customer"],["AI sorts the photos and suggests the likely problem type","AI"],["Your team shares an indicative price range, and visits only when the job is qualified","Site supervisor"]],tToday:"A visit for every enquiry",tAuto:"Visit only when qualified"}
+ ]},
+ {id:"site",name:"Scheduling and site work",phase:"Plan · Execute",blurb:"Know what is happening on every site without travelling to it.",items:[
+  {id:"crew",t:"Crew scheduling and digital job cards",gain:"Each crew knows where to go and what to do, without morning phone calls",
+   today:[["The owner or supervisor calls each team leader every morning","Owner"],["Address, scope and materials are explained again on the phone","Owner"],["The customer is unsure when the team will arrive","",1]],
+   auto:[["Jobs are scheduled on one calendar by crew skill and location","System"],["Each team leader gets a job card on WhatsApp: address, scope, photos and materials","System"],["The customer gets a message the day before with the team's arrival time","System"]],tToday:"An hour of calls daily",tAuto:"Sent automatically"},
+  {id:"progress",t:"Daily progress reports with photos",gain:"Customers and builders see progress without having to call you",
+   today:[["Crews send random photos on WhatsApp, if they remember","Crew"],["You cannot tell which site is behind schedule","",1],["Customers and builders call for updates","Customer"]],
+   auto:[["The crew uploads location-tagged photos at each stage: prep, primer, coats, tiling","Crew"],["A daily progress report (DPR) is compiled automatically","System"],["The report goes to the customer or the builder's engineer every evening","System"]],tToday:"Only on request",tAuto:"Every evening"},
+  {id:"qa",t:"Stage-wise quality checklists",gain:"Critical steps are never skipped, so fewer leaks return after the monsoon",
+   today:[["Quality depends on the supervisor's experience and memory","Site supervisor"],["Steps such as crack filling, coving and mesh at drain outlets are sometimes skipped","",1],["The leak returns after the first heavy rain","",1]],
+   auto:[["Each stage has a checklist that needs photo proof","Crew"],["The 48-hour ponding test is timed and its result recorded with photos","App"],["The next stage can start only after the checks are passed and signed off","System"]],tToday:"Based on memory",tAuto:"Checked with proof"},
+  {id:"variations",t:"Extra work approvals on site",gain:"Extra work is approved in writing and always billed",
+   today:[["On site, the customer asks for extra work such as one more bathroom or skirting","Customer"],["It is agreed verbally, without a price in writing","Site supervisor"],["It is missed in the final bill or disputed at payment time","",1]],
+   auto:[["The supervisor raises an extra-work request with photos and a price in the app","Site supervisor"],["The customer approves it on WhatsApp with one tap","Customer"],["The approved amount is added to the final invoice automatically","System"]],tToday:"Often unbilled",tAuto:"Approved and billed"},
+  {id:"attendance",t:"Crew attendance and wages",gain:"Accurate wages without disputes, and real labour cost per job",
+   today:[["Attendance is kept in a paper register","Site supervisor"],["Disputes arise at the weekly payout","",1]],
+   auto:[["Crew check in with a selfie and location at the site","Crew"],["Hours are recorded against the job automatically","System"],["The weekly wage sheet is ready for payment","System"]],tToday:"Paper register",tAuto:"Automatic"}
+ ]},
+ {id:"material",name:"Materials and stock",phase:"Plan",blurb:"The right material at the right site, with nothing expiring in the godown.",items:[
+  {id:"bom",t:"Material list from the approved quote",gain:"Correct quantities on day one, without extra trips to the dealer",
+   today:[["The supervisor estimates quantities from experience","Site supervisor"],["Material runs short and the crew waits","",1],["Extra trips are made to the dealer","Site supervisor"]],
+   auto:[["The approved quote creates the material list, with coverage and wastage built in","System"],["A purchase order is sent to your dealer","System"],["Delivery to site is tracked and confirmed","System"]],tToday:"Half a day lost",tAuto:"Ready before day one"},
+  {id:"stock",t:"Stock, batch and expiry tracking",gain:"No expired chemicals and no surprise shortages",
+   today:[["Nobody knows exactly what stock is in the godown or at each site","Owner"],["Opened chemicals and adhesives expire unused","",1]],
+   auto:[["Stock is tracked per godown and per site","System"],["Batch numbers and expiry dates are recorded on receipt","System"],["WhatsApp alerts for low stock and products nearing expiry","System"]],tToday:"Unknown",tAuto:"Live"}
+ ]},
+ {id:"billing",name:"Billing and payments",phase:"Close",blurb:"Invoice faster and get paid sooner.",items:[
+  {id:"invoice",t:"Invoices from the approved quote",gain:"The GST invoice goes out the day the job is completed",
+   today:[["The job is completed","Crew"],["The accountant re-enters details into Tally days later","Accountant"],["The invoice reaches the customer late and payment is delayed","",1]],
+   auto:[["The supervisor marks the job complete","Site supervisor"],["A GST invoice is created from the quote, measurements and approved extra work","System"],["The invoice is sent with a UPI payment link and synced to your accounts","System"]],tToday:"3 to 7 days",tAuto:"Same day"},
+  {id:"collections",t:"Automatic payment reminders",gain:"Payments come in sooner, with fewer awkward calls",
+   today:[["The owner calls customers repeatedly about pending payments","Owner"],["Some dues are forgotten altogether","",1]],
+   auto:[["Polite reminders go out on WhatsApp and email on a fixed schedule","System"],["An ageing report shows who owes what and for how long","System"],["Long-overdue accounts are flagged for a personal call","Owner"]],tToday:"Manual follow-up",tAuto:"On schedule"},
+  {id:"retention",t:"Running bills and retention tracking",gain:"Builder retention money is claimed on time",
+   today:[["Running account (RA) bills are tracked in Excel","Accountant"],["Retention release dates are forgotten","",1]],
+   auto:[["Each RA bill, certification and payment is logged","System"],["The retention release date is calculated from the defect liability period","System"],["You are reminded to claim it when the period ends","System"]],tToday:"Often forgotten",tAuto:"Tracked to release"},
+  {id:"costing",t:"Profit per job",gain:"Know which jobs, crews and services actually make money",
+   today:[["Profit is known only at the year-end accounts","Accountant"],["Loss-making job types keep being repeated","",1]],
+   auto:[["Quoted versus actual material and labour is tracked for each job","System"],["Margin is shown by job, crew and service line","System"]],tToday:"Once a year",tAuto:"Every job"}
+ ]},
+ {id:"care",name:"Customer care and warranty",phase:"Care",blurb:"Turn completed jobs into reviews, referrals and repeat work.",items:[
+  {id:"handover",t:"Digital handover and warranty certificate",gain:"A professional handover, with every warranty on record",
+   today:[["Handover is verbal","Site supervisor"],["The warranty is given on paper, if at all","Office admin"],["When a complaint comes, there is no record of what was applied","",1]],
+   auto:[["A handover report is generated: before and after photos, products used and batch numbers","System"],["The customer signs off on the phone","Customer"],["A warranty certificate is sent and the warranty register is updated","System"]],tToday:"Paper, if any",tAuto:"Digital record"},
+  {id:"monsoon",t:"Pre-monsoon check-ins and AMC renewals",gain:"Repeat business from customers you have already served",
+   today:[["There is no contact after the final payment","",0],["Customers call only when a leak returns","Customer"]],
+   auto:[["Customers get a message before and after the monsoon","System"],["A check-up visit is offered and booked","System"],["Annual maintenance contract (AMC) renewals are reminded automatically","System"]],tToday:"No contact",tAuto:"Twice a year"},
+  {id:"complaints",t:"Complaint and warranty claim tracking",gain:"Every complaint is closed on time, with proof",
+   today:[["A complaint comes in by phone","Customer"],["It is forgotten in a busy week","",1]],
+   auto:[["The customer raises a ticket with photos on WhatsApp","Customer"],["It is checked against the warranty register and assigned with a deadline","System"],["It is closed with a photo of the repair and the customer's confirmation","Technician"]],tToday:"Untracked",tAuto:"Tracked to closure"},
+  {id:"reviews",t:"Google review and referral requests",gain:"More 5-star reviews and more referrals",
+   today:[["Satisfied customers are rarely asked for a review or referral","",0]],
+   auto:[["A feedback request goes out 7 days after handover","System"],["Satisfied customers get your Google review link","System"],["Referrals are tracked with a code and rewards are recorded","System"]],tToday:"Rarely",tAuto:"After every job"}
+ ]},
+ {id:"owner",name:"Owner dashboard and reports",phase:"All phases",blurb:"The whole business on one screen.",items:[
+  {id:"dashboard",t:"Business dashboard and daily summary",gain:"The state of the business without five phone calls",
+   today:[["You call sales, site and accounts to get the status","Owner"],["Numbers are spread across Excel files and notebooks","",1]],
+   auto:[["Enquiries, conversion rate, running jobs, receivables and open complaints on one screen","System"],["A live dashboard on your phone and laptop","System"],["A daily WhatsApp summary at 8 PM","System"]],tToday:"Five phone calls",tAuto:"One screen"},
+  {id:"tenders",t:"Tender and project alerts",gain:"Matching tenders and new projects reach you before the deadline",
+   today:[["Someone checks tender portals occasionally","Office admin"],["Relevant tenders are found after the deadline","",1]],
+   auto:[["Keyword alerts from GeM, CPPP and state portals for waterproofing and tiling work","System"],["A daily digest with values and submission deadlines","System"]],tToday:"Occasional",tAuto:"Daily"},
+  {id:"brand",t:"Brand warranty and scheme tracking",gain:"Every brand warranty registered on time and every dealer scheme claimed",
+   today:[["Brand warranty registrations, which are often needed before application, are missed","",1],["Dealer schemes and volume rebates go unclaimed","",1]],
+   auto:[["Purchases are matched to brand schemes and targets","System"],["Reminders for warranty registration and brand inspections","System"],["A claim list is ready every month","System"]],tToday:"Often missed",tAuto:"Tracked"}
+ ]}
+];
+const PHASES=[
+ {n:"01",t:"Win the job",d:"Enquiry, first call, site inspection, quote, follow-up, order and advance.",areas:["sales","marketing","quote"]},
+ {n:"02",t:"Plan",d:"Crew dates, material from the dealer, delivery to site, society notices.",areas:["site","material"]},
+ {n:"03",t:"Execute",d:"Surface prep, primer, coats or tiles, daily photos, ponding and tap tests.",areas:["site"]},
+ {n:"04",t:"Close",d:"Handover, GST invoice, payment, running bills and retention release.",areas:["billing"]},
+ {n:"05",t:"Care",d:"Warranty, post-monsoon check, complaints, reviews, referrals, AMC renewals.",areas:["care"]}
+];
+const ICON={
+ person:'<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 17c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ bolt:'<svg viewBox="0 0 20 20" fill="none"><path d="M11 2L4 11.5h5L8.5 18 16 8.5h-5L11 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ ai:'<svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="5" width="13" height="10" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="7.8" cy="10" r="1.2" fill="currentColor"/><circle cx="12.2" cy="10" r="1.2" fill="currentColor"/><path d="M10 2.5V5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ warn:'<svg viewBox="0 0 20 20" fill="none"><path d="M10 3l7.5 13h-15L10 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="13.8" r="1" fill="currentColor"/></svg>'
+};
+const all=AREAS.flatMap(a=>a.items.map(i=>Object.assign({},i,{area:a})));
+const byId=Object.fromEntries(all.map(i=>[i.id,i]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let picks=[];try{const s=JSON.parse(localStorage.getItem("am-picks")||"[]");if(Array.isArray(s))picks=s.filter(id=>byId[id])}catch(e){}
+const savePicks=()=>{try{localStorage.setItem("am-picks",JSON.stringify(picks))}catch(e){}};
+// Supabase Edge Function that stores a submission (filled in once the project is set up).
+const SUBMIT_URL="https://iyqbvkzufqdmshdnyaer.supabase.co/functions/v1/checklist-submit";
+const payload=()=>{const o={sid,items:picks.slice(),titles:picks.map(id=>byId[id].t),extra:extraTxt().slice(0,1500),at:new Date().toISOString()};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+let filter="all",current=null;
+let sid=null;try{sid=localStorage.getItem("am-sid")}catch(e){}
+if(!sid){sid="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("am-sid",sid)}catch(e){}}
+async function saveRow(){try{const db=await Promise.race([getDb(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!db)return false;
+  await db.collection("submissions").doc(sid).set({items:picks.slice(),titles:picks.map(id=>byId[id].t),count:picks.length,extra:extraTxt().slice(0,4000),at:Date.now()});return true}catch(e){return false}}
+const extraTxt=()=>{const x=document.getElementById("extra");return x?x.value.trim():""};
+
+
+
+
+/* filters */
+function renderFilters(){
+  const f=$("#filters");f.replaceChildren();
+  const mk=(id,label,n)=>{const b=el("button","chip");b.type="button";b.setAttribute("aria-pressed",String(filter===id));b.append(label);b.append(el("small",null,String(n)));b.addEventListener("click",()=>setFilter(id));f.append(b)};
+  mk("all","All",all.length);AREAS.forEach(a=>mk(a.id,a.name,a.items.length));
+}
+let phaseSet=null;
+function setFilter(id,set){filter=id;phaseSet=(id==="all"&&set)?set:null;renderFilters();renderCards()}
+
+/* cards */
+function renderCards(){
+  const c=$("#cards");c.replaceChildren();
+  AREAS.filter(a=>filter==="all"?(!phaseSet||phaseSet.includes(a.id)):a.id===filter).forEach(a=>{
+    const g=el("div","group");const h=el("h3");h.append(el("span",null,a.name));
+    const allOn=a.items.every(i=>picks.includes(i.id));
+    const tb=el("button",null,allOn?"Untick all":"Tick all");tb.type="button";
+    tb.addEventListener("click",()=>{a.items.forEach(i=>{const has=picks.includes(i.id);if(allOn&&has)picks=picks.filter(x=>x!==i.id);if(!allOn&&!has)picks.push(i.id)});commit()});
+    h.append(tb);g.append(h);
+    const l=el("div","group-list");
+    a.items.forEach(raw=>{const it=byId[raw.id];
+      const card=el("div","card"+(picks.includes(it.id)?" on":"")+(current&&current.id===it.id?" focus":""));card.dataset.id=it.id;
+      const hit=el("button","hit");hit.type="button";hit.setAttribute("aria-pressed",String(picks.includes(it.id)));hit.setAttribute("aria-label",(picks.includes(it.id)?"Untick ":"Tick ")+it.t);
+      const tk=el("span","tick");for(let k=0;k<4;k++)tk.append(el("b"));
+      const ct=el("span","ct");ct.append(el("strong",null,it.t),el("span",null,it.gain));
+      const pk=el("button","peek","See how it changes");pk.type="button";
+      ct.append(pk);
+      card.append(hit,tk,ct);
+      hit.addEventListener("click",()=>toggle(it.id));
+      pk.addEventListener("click",e=>{e.stopPropagation();show(it,true)});
+      let hv;card.addEventListener("mouseenter",()=>{if(matchMedia("(max-width:980px)").matches)return;clearTimeout(hv);hv=setTimeout(()=>show(it),110)});
+      card.addEventListener("mouseleave",()=>clearTimeout(hv));
+      hit.addEventListener("focus",()=>{if(!matchMedia("(max-width:980px)").matches)show(it)});
+      l.append(card);
+    });
+    g.append(l);c.append(g);
+  });
+}
+function toggle(id){if(picks.includes(id))picks=picks.filter(x=>x!==id);else picks.push(id);commit()}
+function commit(){savePicks();renderCards();renderDock();if(current)syncStagePick()}
+
+/* dock */
+(()=>{const w=$("#wall");for(let i=0;i<all.length;i++)w.append(el("i"))})();
+function renderDock(){
+  const n=picks.length;
+  [...$("#wall").children].forEach((t,i)=>t.classList.toggle("f",i<n));
+  $("#dockN").textContent=n+" ticked";
+  $("#dockS").textContent=(!n&&extraTxt())?"Plus your extra processes":n?new Set(picks.map(id=>byId[id].area.id)).size+" of 8 areas":"Tick a card to start";
+  $("#send").disabled=!n&&!extraTxt();$("#navN").textContent=n;
+}
+
+/* stage */
+let runId=0;
+function show(it,sheet,instant){
+  current=it;
+  document.querySelectorAll(".card.focus").forEach(c=>c.classList.remove("focus"));
+  const cd=document.querySelector(`.card[data-id="${it.id}"]`);if(cd)cd.classList.add("focus");
+  $("#stArea").textContent=it.area.name;$("#stTitle").textContent=it.t;$("#stGain").textContent=it.gain;
+  syncStagePick();
+  if(sheet){$("#stage").classList.add("sheet");$("#scrim").hidden=false}
+  play("today",true,instant);
+}
+function syncStagePick(){const on=picks.includes(current.id);const b=$("#stPick");b.textContent=on?"✓ In my picks":"Add to my picks";b.classList.toggle("on",on);b.classList.toggle("solid",!on)}
+function closeSheet(){$("#stage").classList.remove("sheet");$("#scrim").hidden=true}
+$("#closer").addEventListener("click",closeSheet);$("#scrim").addEventListener("click",closeSheet);
+$("#stPick").addEventListener("click",()=>{if(current)toggle(current.id)});
+$("#replay").addEventListener("click",()=>{if(current)play("today",true)});
+$("#seg").addEventListener("click",e=>{const m=e.target.closest("button")?.dataset.m;if(m&&current)play(m,false)});
+
+function setMode(m){$("#seg").dataset.mode=m;$("#flow").dataset.mode=m}
+function draw(mode){
+  const it=current,steps=mode==="today"?it.today:it.auto;
+  const ol=$("#nodes");ol.replaceChildren();
+  ol.append(el("span","rail-line"));const pk=el("span","packet");ol.append(pk);
+  steps.forEach(s=>{
+    const li=el("li","node"+(s[2]===1?" bad":""));
+    const ic=el("span","ic");
+    const who=(s[1]||"").toLowerCase();
+    ic.innerHTML=s[2]===1?ICON.warn:(who==="ai"?ICON.ai:(mode==="auto"&&(who==="system"||who==="app")?ICON.bolt:ICON.person));
+    const tx=el("div","tx",s[0]);if(s[1])tx.append(el("div","who",s[1]));
+    li.append(ic,tx);ol.append(li);
+  });
+  $("#tLbl").textContent=mode==="today"?"Today it takes":"With automation";
+  $("#tVal").textContent=mode==="today"?it.tToday:it.tAuto;
+  return {nodes:[...ol.querySelectorAll(".node")],pk};
+}
+function play(mode,chain,instant){
+  const id=++runId;const wait=ms=>new Promise(r=>setTimeout(r,ms));const alive=()=>id===runId;
+  setMode(mode);const {nodes,pk}=draw(mode);
+  if(reduce){nodes.forEach(n=>n.classList.add("in","lit"));return}
+  (async()=>{
+    if(mode==="today"){
+      if(instant){nodes.forEach(n=>n.classList.add("in"));await wait(1600);if(!alive())return}else for(const n of nodes){await wait(520);if(!alive())return;n.classList.add("in")}
+      if(chain){await wait(1100);if(!alive())return;const sw=$("#sweep");sw.classList.remove("go");void sw.offsetWidth;sw.classList.add("go");await wait(330);if(!alive())return;play("auto",false)}
+    }else{
+      nodes.forEach(n=>n.classList.add("in"));pk.style.opacity="1";
+      for(const n of nodes){if(!alive())return;pk.style.top=(n.offsetTop+12)+"px";await wait(330);if(!alive())return;n.classList.add("lit")}
+      await wait(400);if(alive())pk.style.opacity="0";
+    }
+  })();
+}
+
+/* send */
+const fmtSummary=()=>{const L=["Automation checklist: "+picks.length+" ticked",""];AREAS.forEach(a=>{const its=a.items.filter(i=>picks.includes(i.id));if(its.length){L.push(a.name+":");its.forEach(i=>L.push("  - "+i.t))}});if(extraTxt())L.push("","Other processes to automate:",extraTxt());return L.join("\n")};
+function openModal(){renderModal();$("#modal").hidden=false;document.body.style.overflow="hidden"}
+function closeModal(){$("#modal").hidden=true;document.body.style.overflow=""}
+$("#mScrim").addEventListener("click",closeModal);
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeSheet()}});
+$("#send").addEventListener("click",openModal);
+$("#navSend").addEventListener("click",e=>{if(picks.length||extraTxt()){e.preventDefault();openModal()}});
+function renderModal(){
+  const b=$("#mBody");b.replaceChildren();
+  b.append(el("div","mono","Review"),el("h3",null,"Your checklist"),el("p",null,"Remove anything you changed your mind about, then submit. Nothing else is asked."));
+  const pl=el("div","plist");
+  AREAS.forEach(a=>{const its=a.items.filter(i=>picks.includes(i.id));if(!its.length)return;const d=el("div");d.append(el("h4",null,a.name));const ul=el("ul");
+    its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.addEventListener("click",()=>{toggle(i.id);if(picks.length||extraTxt())renderModal();else closeModal()});li.append(x);ul.append(li)});
+    d.append(ul);pl.append(d)});
+  b.append(pl);
+  if(extraTxt()){const d=el("div","plist");const w=el("div");w.append(el("h4",null,"Other processes to automate"),el("div","xnote",extraTxt()));d.append(w);b.append(d)}
+  const act=el("div","m-actions");
+  let go;
+  if(SUBMIT_URL){go=el("button","btn solid","Submit");go.type="button";go.addEventListener("click",async()=>{go.disabled=true;go.textContent="Submitting…";let sent=false;try{await fetch(SUBMIT_URL+"?d="+payload(),{mode:"no-cors",cache:"no-store"});sent=true}catch(e){}submit(go,sent)})}
+  else{go=el("button","btn solid","Submit");go.type="button";go.addEventListener("click",()=>submit(go,false))}
+  const back=el("button","btn","Keep picking");back.type="button";back.addEventListener("click",closeModal);
+  act.append(go,back);b.append(act);
+}
+let dbP=null;const getDb=()=>dbP||(dbP=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null));
+async function submit(btn,sent){
+  if(btn.tagName==="BUTTON"){btn.disabled=true;btn.textContent="Submitting…"}
+  const saved=await saveRow();
+  const b=$("#mBody");b.replaceChildren();
+  const ok=el("div","ok");const w=el("div","okwall");for(let i=0;i<9;i++){const t=el("i");t.style.animationDelay=(i*60)+"ms";w.append(t)}
+  ok.append(w);b.append(ok);
+  if(sent||saved){ok.append(el("h3",null,"Submitted"),el("p",null,"Thank you. We have your checklist and will start with exactly what you ticked."))}
+  else{
+    ok.append(el("h3",null,"Not sent yet"),el("p",null,"Your checklist could not be saved from this page. Copy it and send it to us."));
+    const txt=fmtSummary();const fb=el("div","fallback");const pre=el("pre",null,txt);
+    const cp=el("button","btn solid","Copy text");cp.type="button";cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(txt);cp.textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent="Selected, press Ctrl+C"}});
+    fb.append(pre,cp);b.append(fb);
+  }
+  const done=el("button","btn","Close");done.type="button";done.addEventListener("click",closeModal);b.append(done);
+}
+
+
+
+/* hero canvas: rain on tiles, stopped by the membrane */
+(()=>{
+  const cv=$("#rain"),ctx=cv.getContext("2d");let W=0,H=0,dpr=1,tiles=[],drops=[],splash=[],mx=-999,my=-999,run=true,memY=0;
+  const T=38,G=4;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    memY=Math.round(H*(W>860?0.42:0.8));tiles=[];const x0=W>860?W*0.5:0;
+    for(let y=memY+14;y<H+T;y+=T+G)for(let x=x0+((Math.floor((y-memY)/(T+G))%2)?-(T/2):0);x<W+T;x+=T+G)tiles.push({x,y,l:0,s:Math.random()});}
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    const x0=W>860?W*0.5:0;
+    for(const tl of tiles){const cx=tl.x+T/2,cy=tl.y+T/2;const d=Math.hypot(cx-mx,cy-my);const target=d<120?1-d/120:0;tl.l+=(target-tl.l)*.12;
+      const base=.16+.05*Math.sin(t/1400+tl.s*6);
+      ctx.fillStyle=`rgba(74,98,115,${base+tl.l*.5})`;ctx.beginPath();ctx.roundRect(tl.x,tl.y-tl.l*4,T,T,4);ctx.fill();
+      if(tl.l>.05){ctx.strokeStyle=`rgba(79,217,199,${tl.l*.8})`;ctx.lineWidth=1.2;ctx.stroke()}}
+    const g=ctx.createLinearGradient(x0,0,W,0);g.addColorStop(0,"rgba(79,217,199,0)");g.addColorStop(.15,"rgba(79,217,199,.9)");g.addColorStop(1,"rgba(79,217,199,.9)");
+    ctx.fillStyle=g;ctx.fillRect(x0,memY,W-x0,3);ctx.fillStyle="rgba(79,217,199,.08)";ctx.fillRect(x0,memY-10,W-x0,10);
+    if(drops.length<(W>860?70:40)&&Math.random()<.9)drops.push({x:x0+Math.random()*(W-x0),y:-20,v:4+Math.random()*4,len:10+Math.random()*12});
+    ctx.strokeStyle="rgba(159,183,198,.55)";ctx.lineWidth=1.2;ctx.beginPath();
+    for(const d of drops){d.y+=d.v;ctx.moveTo(d.x,d.y);ctx.lineTo(d.x,d.y-d.len);if(d.y>=memY){d.dead=1;for(let k=0;k<3;k++)splash.push({x:d.x,y:memY,vx:(Math.random()-.5)*3,vy:-1.5-Math.random()*2,a:1})}}
+    ctx.stroke();drops=drops.filter(d=>!d.dead);
+    for(const p of splash){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.a-=.04;ctx.fillStyle=`rgba(79,217,199,${Math.max(0,p.a)})`;ctx.fillRect(p.x,p.y,2,2)}
+    splash=splash.filter(p=>p.a>0);
+    if(run&&!reduce)requestAnimationFrame(frame);
+  }
+  size();addEventListener("resize",size);
+  const hero=document.querySelector(".hero");
+  hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  hero.addEventListener("pointerleave",()=>{mx=my=-999});
+  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was&&!reduce)requestAnimationFrame(frame)}).observe(hero);
+  requestAnimationFrame(frame);
+})();
+try{document.getElementById("extra").value=localStorage.getItem("am-extra")||""}catch(e){}
+document.getElementById("extra").addEventListener("input",()=>{try{localStorage.setItem("am-extra",document.getElementById("extra").value)}catch(e){};renderDock()});
+
+$("#xSubmit").addEventListener("click",()=>{if(!picks.length&&!extraTxt()){const t=$("#extra");t.focus();t.placeholder="Tick at least one automation above, or write a process here, then submit.";return}openModal()});
+renderFilters();renderCards();renderDock();
+show(all[1],false,true);
+</script>
+</body>
+</html>
