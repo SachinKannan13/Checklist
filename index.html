@@ -124,13 +124,40 @@ nav.s{border-bottom-color:var(--line)}
 .cls{display:none}
 @media(max-width:1000px){
 .pk{grid-template-columns:1fr}
-.vwr{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;border-radius:24px 24px 0 0;max-height:88svh;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
-.vwr.open{display:block;animation:up .4s var(--ease)}
-@keyframes up{from{transform:translateY(100%)}}
-.cls{display:grid;place-items:center;position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1}
-.scr{position:fixed;inset:0;background:rgba(42,35,29,.45);z-index:60}
+.vwr{display:none;position:relative;top:auto;margin:-2px 0 14px;border-radius:18px;box-shadow:0 18px 40px -26px rgba(60,40,20,.5)}
+.vwr.inl{display:block;animation:drop .45s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+.cls{display:grid;place-items:center;position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;z-index:2}
+.it.f{border-color:var(--water);border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.scr{display:none}
 }
-@media(max-width:560px){.it{grid-template-columns:auto minmax(0,1fr);padding:14px}.it .vw{grid-column:2;justify-self:start}}
+@media(max-width:600px){
+.nv{height:56px}.logo{font-size:16px}#navGo{padding:9px 14px;font-size:14px}
+.tabs{top:56px;padding:8px 0}
+.hw{margin-top:6px}.wall{height:auto;min-height:0;aspect-ratio:3/4;max-height:520px;border-radius:22px;gap:4px;padding:4px}
+.hc{left:10px;right:10px;bottom:10px;max-width:none;padding:20px;border-radius:18px}
+.hc h1{font-size:32px}.hc p{font-size:15px;margin:8px 0 16px}.hc .btn{width:100%}
+.about{padding-block:44px 8px;gap:16px}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps div{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:0;border-radius:18px;padding:18px}
+.cl{padding-block:40px 24px}.clh h2{font-size:32px}.clh p{font-size:15px}
+.grp{margin-bottom:24px}.gh h3{font-size:19px}
+.it{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:13px 14px;margin-bottom:6px;border-radius:14px}
+.it strong{font-size:15.5px}.it .gn{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .vw{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center}
+.it .vw::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s var(--ease)}
+.it.f .vw::before{transform:rotate(-135deg) translateY(-2px)}
+.it:active{transform:scale(.985)}
+.vt{padding:18px 18px 14px}.vt h3{font-size:21px;padding-right:40px}
+.fl{padding:16px 18px 4px;min-height:0}.tm b{font-size:19px}
+.ns{gap:12px}.nd .tx{font-size:14.5px}
+.vf{padding:12px 18px 18px}.gl{font-size:14px}
+.est,.ex{border-radius:20px;margin-inline:calc(-1*max(5vw,18px)+8px)}
+.tot{gap:18px}.tot b{font-size:24px}
+.dk{left:10px;right:10px;transform:none;max-width:none;justify-content:space-between;padding:8px 8px 8px 18px}
+footer{padding-bottom:130px}
+}
 /* estimate */
 .est{margin-top:24px;background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(22px,3vw,36px)}
 .eh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:22px}
@@ -148,6 +175,7 @@ nav.s{border-bottom-color:var(--line)}
 @keyframes rowin{from{opacity:0;transform:translateX(-8px)}}
 .est .emp td{opacity:.6;text-align:center;padding:24px}
 .est tfoot td{font-weight:600;border:0;padding-top:14px}
+.ind{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor;opacity:.7;vertical-align:middle;margin-left:8px}
 .fine{margin:16px 0 0;font-size:13.5px;opacity:.6}
 @media(max-width:820px){.eh{grid-template-columns:1fr}}
 @media(max-width:600px){.est table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(243,236,226,.12)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);opacity:.6;text-align:left}.est .emp td::before{content:none}}
@@ -160,7 +188,8 @@ nav.s{border-bottom-color:var(--line)}
 @media(max-width:820px){.ex{grid-template-columns:1fr;gap:18px}}
 footer{padding-block:56px 150px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:72px}
 /* dock */
-.dk{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 20px 50px -20px rgba(42,35,29,.7);max-width:calc(100% - 28px)}
+.dk.off{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
+.dk{transition:opacity .25s,transform .25s;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 20px 50px -20px rgba(42,35,29,.7);max-width:calc(100% - 28px)}
 .mini{display:grid;grid-template-columns:repeat(14,7px);gap:2px}
 .mini i{width:7px;height:7px;border-radius:1.5px;background:rgba(243,236,226,.18);transition:background .3s,transform .3s var(--ease)}
 .mini i.f{background:#7fc0c2;transform:scale(1.1)}
@@ -182,6 +211,8 @@ footer{padding-block:56px 150px;color:var(--mut);font-size:14px;border-top:1px s
 .xn{background:var(--bg);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
 .mt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}.mt span{color:var(--mut)}.mt b{font-family:var(--f-d);font-size:22px;color:var(--clay)}
 .ma{display:flex;gap:10px;flex-wrap:wrap}
+.ok.fail .okw{display:none}
+.ok.fail pre{text-align:left;max-height:180px;overflow:auto;width:100%}
 .ok{display:grid;justify-items:center;text-align:center;gap:14px;padding:12px 0}
 .okw{display:grid;grid-template-columns:repeat(3,26px);gap:4px}
 .okw i{width:26px;height:26px;border-radius:5px;background:var(--bg2);animation:fil .45s var(--ease) forwards}
@@ -232,10 +263,10 @@ pre.fb{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px
     </div>
 
     <div class="est" id="est">
-      <div class="eh"><div><h2>Your estimate</h2><p>Market prices in India for building each automation, based on what freelancers charge on Upwork, Fiverr and Freelancer for the same kind of work. Agencies typically charge 2 to 4 times more.</p></div>
-        <div class="tot"><div><span>One-time build</span><b id="tB">₹0</b></div><div><span>Monthly upkeep</span><b id="tM">₹0</b></div><div><span>Build time</span><b id="tD">0 days</b></div></div></div>
+      <div class="eh"><div><h2>Your estimate <small class="ind">Indicative</small></h2><p>These are indicative figures, not a quote. They are based on market prices in India for building each automation, based on what freelancers charge on Upwork, Fiverr and Freelancer for the same kind of work. Agencies typically charge 2 to 4 times more.</p></div>
+        <div class="tot"><div><span>One-time build</span><b id="tB">₹0</b></div><div><span>Monthly upkeep</span><b id="tM">₹0</b></div><div><span>Delivery, in phases</span><b id="tD">–</b></div></div></div>
       <div class="scroll"><table class="stack"><thead><tr><th>Automation</th><th>Type</th><th>AI work</th><th>Build</th><th class="r">Price</th><th class="r">Per month</th></tr></thead><tbody id="eb"></tbody></table></div>
-      <p class="fine">Prices are before 18% GST. Software and WhatsApp message charges, usually ₹5,000 to ₹15,000 a month, are paid directly by you. Several automations built together share setup work, so the final quote is often lower.</p>
+      <p class="fine">Prices are before 18% GST. Software and WhatsApp message charges, usually ₹5,000 to ₹15,000 a month, are paid directly by you. Several automations built together share setup work, so the final quote is often lower. Build days per item are estimates; several automations are built in parallel, so delivery runs in phases. Your final price and timeline are confirmed after we discuss your selection.</p>
     </div>
 
     <div class="ex">
@@ -257,13 +288,13 @@ const AREAS = [
  {id:"sales",name:"Enquiries and sales calls",phase:"Win the job",blurb:"Capture every enquiry and know which ones are worth chasing.",items:[
   {id:"lead-hub",t:"One inbox for every enquiry",gain:"No enquiry is missed, whether it comes by call, WhatsApp, JustDial, IndiaMART or the website",
    today:[["Enquiries arrive on several phones, WhatsApp chats, JustDial, IndiaMART and the website form","Sales team"],["Some are noted in a diary or Excel; many stay only in call logs","Office admin"],["On busy days, enquiries are not called back and go to a competitor","",1],["No record of which source brings work","Owner"]],
-   auto:[["Every enquiry is logged automatically in one CRM, tagged by source","System"],["The customer gets an instant WhatsApp reply with your profile and recent work","System"],["The enquiry is assigned to a sales executive by area or service","System"],["If nobody calls back within 15 minutes, the sales head is alerted","System"]],tToday:"Hours, sometimes never",tAuto:"Under 1 minute"},
+   auto:[["Every enquiry is logged automatically in one CRM, tagged by source","System"],["The customer gets an automatic WhatsApp reply with your profile and recent work","System"],["The enquiry is assigned to a sales executive by area or service","System"],["If nobody calls back within 15 minutes, the sales head is alerted","System"]],tToday:"Hours, sometimes never",tAuto:"Within minutes"},
   {id:"call-ai",t:"AI call notes and summaries",gain:"Every sales call is recorded, summarised and scored, and the summary reaches you by email",
    today:[["The sales executive discusses the leak, area and budget on the phone","Sales executive"],["Notes are scribbled on paper or not taken at all","Sales executive"],["Key details are lost before the site visit or quote","",1],["You call the executive to find out what happened","Owner"]],
    auto:[["Calls run through a business number and are recorded","System"],["AI transcribes the call, including Hindi, English and regional language mixes","AI"],["AI writes a summary: problem, location, area in sq ft, budget, urgency and a hot, warm or cold score","AI"],["The summary is emailed to you and the next step is added to the CRM","System"]],tToday:"Next day, if asked",tAuto:"2 minutes after the call"},
   {id:"ai-reception",t:"24x7 WhatsApp and call assistant",gain:"Enquiries after hours and on Sundays are answered and a site visit is booked",
    today:[["A customer calls at 9 PM about a seeping ceiling","Customer"],["Nobody answers after office hours","",1],["The customer calls the next contractor on JustDial","",1]],
-   auto:[["An AI assistant answers on WhatsApp or by phone, in the customer's language","AI"],["It collects the problem, location, approximate area and photos","AI"],["It books a site inspection slot from your team's calendar","System"],["You and the customer both get a confirmation","System"]],tToday:"Enquiry lost",tAuto:"Answered instantly"},
+   auto:[["An AI assistant answers on WhatsApp or by phone, in the customer's language","AI"],["It collects the problem, location, approximate area and photos","AI"],["It books a site inspection slot from your team's calendar","System"],["You and the customer both get a confirmation","System"]],tToday:"Enquiry lost",tAuto:"Answered after hours too"},
   {id:"followups",t:"Automatic quotation follow-ups",gain:"Quotes are followed up on time, so fewer go cold",
    today:[["A quotation is sent on WhatsApp or email","Sales executive"],["Follow-up depends on someone remembering","Sales executive"],["The customer signs with another contractor in the meantime","",1],["Nobody records why the job was lost","Owner"]],
    auto:[["A follow-up sequence starts the moment the quote is sent","System"],["Day 1, 3 and 7 reminders on WhatsApp with similar completed jobs and reviews","System"],["The sales executive is alerted as soon as the customer replies","System"],["Lost jobs are closed with a reason: price, timing or competitor","Sales executive"]],tToday:"A week, or never",tAuto:"Day 1, 3 and 7, automatically"}
@@ -275,9 +306,9 @@ const AREAS = [
   {id:"ad-roi",t:"Marketing spend to revenue report",gain:"Know which channel brings paying jobs, not just enquiries",
    today:[["Money is spent on Google, Facebook, JustDial and IndiaMART","Owner"],["The source of each enquiry is rarely recorded","",1],["Budget decisions are based on gut feel","Owner"]],
    auto:[["Every lead is tagged with its source and campaign","System"],["Each lead is linked to the final job value once invoiced","System"],["A monthly report shows cost per enquiry and cost per paid job by channel","System"]],tToday:"Guesswork",tAuto:"Monthly report"},
-  {id:"social",t:"Social media posting and message capture",gain:"Regular posts on Instagram, Facebook and WhatsApp Status, and every message turned into a tracked enquiry",
+  {id:"social",t:"Social media posting and message capture",gain:"Regular posts on Instagram, Facebook and WhatsApp Status, and messages turned into tracked enquiries",
    today:[["Posting happens only when someone finds time, so pages go quiet for months","Owner"],["Instagram and Facebook messages are seen late or not at all","",1],["Comments asking for a price get no reply and the person moves on","",1],["No seasonal push before the monsoon, the busiest season for leak repairs","Owner"]],
-   auto:[["A monthly calendar of posts is prepared from your job photos, customer reviews and tips such as how to spot a terrace leak","AI"],["Posts go out on schedule to Instagram, Facebook, YouTube Shorts and WhatsApp Status after your approval","System"],["Messages and price-question comments get an instant reply and land in your enquiry inbox","System"],["A pre-monsoon campaign runs automatically every April and May","System"]],tToday:"Irregular, messages missed",tAuto:"Every week, every message logged"},
+   auto:[["A monthly calendar of posts is prepared from your job photos, customer reviews and tips such as how to spot a terrace leak","AI"],["Posts go out on schedule to Instagram, Facebook, YouTube Shorts and WhatsApp Status after your approval","System"],["Messages and price-question comments get an automatic first reply and land in your enquiry inbox","System"],["A pre-monsoon campaign runs automatically every April and May","System"]],tToday:"Irregular, messages missed",tAuto:"Regular posts, messages logged"},
   {id:"content",t:"Before and after content from site photos",gain:"Completed jobs become regular posts on Google, Instagram and Facebook",
    today:[["Good before and after photos stay on crew phones","Crew"],["The Google Business profile and social pages are rarely updated","",1]],
    auto:[["Site photos are collected automatically for each job","System"],["The best before and after pairs are selected and branded","AI"],["Posts are scheduled to Google Business, Instagram and Facebook after your approval","System"]],tToday:"Rarely",tAuto:"Every week"}
@@ -285,10 +316,10 @@ const AREAS = [
  {id:"quote",name:"Site inspection and quotation",phase:"Win the job",blurb:"Inspect once, measure accurately and quote the same day.",items:[
   {id:"inspection",t:"Digital site inspection report",gain:"The customer gets a professional inspection report the same day",
    today:[["The supervisor measures with a tape and notes it on paper","Site supervisor"],["Photos of cracks and damp patches sit unsorted in the phone gallery","Site supervisor"],["A report is typed at the office days later, or never","",1]],
-   auto:[["A mobile checklist for terrace, bathroom, basement, tank or external wall","Site supervisor"],["Measurements, moisture readings and photos are tagged by area, with time and location","App"],["The likely cause of the leak and the recommended system are recorded","Site supervisor"],["A branded inspection report PDF is sent to the customer before you leave the site","System"]],tToday:"1 to 3 days",tAuto:"Same visit"},
+   auto:[["A mobile checklist for terrace, bathroom, basement, tank or external wall","Site supervisor"],["Measurements, moisture readings and photos are tagged by area, with time and location","App"],["The likely cause of the leak and the recommended system are recorded","Site supervisor"],["A branded inspection report PDF can be sent to the customer from the site","System"]],tToday:"1 to 3 days",tAuto:"Usually the same day"},
   {id:"quote-engine",t:"Quotations in minutes from your rate card",gain:"Faster, consistent quotes with your margin protected",
    today:[["Back at the office, rates are worked out from memory or old quotes","Owner"],["The quote is typed in Excel or sent as a WhatsApp message","Owner"],["Similar jobs get different rates; margin varies","",1],["The customer waits 1 to 3 days","",1]],
-   auto:[["Select the area, sq ft and waterproofing or tiling system","Site supervisor"],["Material, labour and margin are calculated from your approved rate card","System"],["A branded quote with good, better and best options and warranty terms is generated","System"],["The customer approves on the phone and pays the advance through a UPI link","Customer"]],tToday:"1 to 3 days",tAuto:"About 10 minutes"},
+   auto:[["Select the area, sq ft and waterproofing or tiling system","Site supervisor"],["Material, labour and margin are calculated from your approved rate card","System"],["A branded quote with good, better and best options and warranty terms is generated","System"],["The customer approves on the phone and pays the advance through a UPI link","Customer"]],tToday:"1 to 3 days",tAuto:"Usually the same day"},
   {id:"photo-estimate",t:"Photo-based pre-qualification",gain:"Fewer wasted site visits for very small or price-only enquiries",
    today:[["Every enquiry needs a site visit before a price can be given","Site supervisor"],["Many visits are for very small jobs or customers only comparing prices","",1]],
    auto:[["The customer sends photos and dimensions through a guided WhatsApp form","Customer"],["AI sorts the photos and suggests the likely problem type","AI"],["Your team shares an indicative price range, and visits only when the job is qualified","Site supervisor"]],tToday:"A visit for every enquiry",tAuto:"Visit only when qualified"}
@@ -303,7 +334,7 @@ const AREAS = [
   {id:"qa",t:"Stage-wise quality checklists",gain:"Critical steps are never skipped, so fewer leaks return after the monsoon",
    today:[["Quality depends on the supervisor's experience and memory","Site supervisor"],["Steps such as crack filling, coving and mesh at drain outlets are sometimes skipped","",1],["The leak returns after the first heavy rain","",1]],
    auto:[["Each stage has a checklist that needs photo proof","Crew"],["The 48-hour ponding test is timed and its result recorded with photos","App"],["The next stage can start only after the checks are passed and signed off","System"]],tToday:"Based on memory",tAuto:"Checked with proof"},
-  {id:"variations",t:"Extra work approvals on site",gain:"Extra work is approved in writing and always billed",
+  {id:"variations",t:"Extra work approvals on site",gain:"Extra work is approved in writing so it gets billed",
    today:[["On site, the customer asks for extra work such as one more bathroom or skirting","Customer"],["It is agreed verbally, without a price in writing","Site supervisor"],["It is missed in the final bill or disputed at payment time","",1]],
    auto:[["The supervisor raises an extra-work request with photos and a price in the app","Site supervisor"],["The customer approves it on WhatsApp with one tap","Customer"],["The approved amount is added to the final invoice automatically","System"]],tToday:"Often unbilled",tAuto:"Approved and billed"},
   {id:"attendance",t:"Crew attendance and wages",gain:"Accurate wages without disputes, and real labour cost per job",
@@ -313,7 +344,7 @@ const AREAS = [
  {id:"material",name:"Materials and stock",phase:"Plan",blurb:"The right material at the right site, with nothing expiring in the godown.",items:[
   {id:"bom",t:"Material list from the approved quote",gain:"Correct quantities on day one, without extra trips to the dealer",
    today:[["The supervisor estimates quantities from experience","Site supervisor"],["Material runs short and the crew waits","",1],["Extra trips are made to the dealer","Site supervisor"]],
-   auto:[["The approved quote creates the material list, with coverage and wastage built in","System"],["A purchase order is sent to your dealer","System"],["Delivery to site is tracked and confirmed","System"]],tToday:"Half a day lost",tAuto:"Ready before day one"},
+   auto:[["The approved quote creates the material list, with coverage and wastage built in","System"],["A purchase order is sent to your dealer","System"],["Delivery to site is tracked and confirmed","System"]],tToday:"Half a day lost",tAuto:"Planned before work starts"},
   {id:"stock",t:"Stock, batch and expiry tracking",gain:"No expired chemicals and no surprise shortages",
    today:[["Nobody knows exactly what stock is in the godown or at each site","Owner"],["Opened chemicals and adhesives expire unused","",1]],
    auto:[["Stock is tracked per godown and per site","System"],["Batch numbers and expiry dates are recorded on receipt","System"],["WhatsApp alerts for low stock and products nearing expiry","System"]],tToday:"Unknown",tAuto:"Live"}
@@ -384,7 +415,7 @@ buildWall();let rw;addEventListener("resize",()=>{clearTimeout(rw);rw=setTimeout
 let filter="all",cur=null;
 function tabs(){const t=$("#tabs");t.replaceChildren();const mk=(id,n,c)=>{const b=el("button","tab",n);b.type="button";b.setAttribute("aria-pressed",String(filter===id));b.append(el("small",null,String(c)));b.onclick=()=>{filter=id;tabs();list()};t.append(b)};mk("all","All",all.length);AREAS.forEach(a=>mk(a.id,a.name,a.items.length))}
 const CK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function list(){const box=$("#items");box.replaceChildren();
+function list(){const box=$("#items");const v=$("#vwr");if(box.contains(v))$(".pk").append(v);box.replaceChildren();
   AREAS.filter(a=>filter==="all"||a.id===filter).forEach(a=>{const g=el("div","grp");const h=el("div","gh");const l=el("div");l.append(el("h3",null,a.name));h.append(l);
     const on=a.items.every(i=>picks.includes(i.id));const tb=el("button",null,on?"Clear area":"Select all");tb.type="button";tb.onclick=()=>{a.items.forEach(i=>{const has=picks.includes(i.id);if(on&&has)picks=picks.filter(x=>x!==i.id);if(!on&&!has)picks.push(i.id)});commit()};h.append(tb);g.append(h);
     a.items.forEach(r=>{const it=byId[r.id];const sel=picks.includes(it.id);const d=el("div","it"+(sel?" on":"")+(cur&&cur.id===it.id?" f":""));d.dataset.id=it.id;
@@ -394,19 +425,19 @@ function list(){const box=$("#items");box.replaceChildren();
       const vw=el("button","vw","How it changes");vw.type="button";
       d.append(ck,tx,vw,hit);
       ck.onclick=e=>{e.stopPropagation();tog(it.id)};
-      hit.onclick=()=>show(it,mob());vw.onclick=e=>{e.stopPropagation();show(it,mob())};
+      const tapV=()=>{if(mob()&&open&&cur&&cur.id===it.id){closeV();return}open=true;show(it,mob())};hit.onclick=tapV;vw.onclick=e=>{e.stopPropagation();tapV()};
       let hv;d.onmouseenter=()=>{if(mob())return;clearTimeout(hv);hv=setTimeout(()=>{if(!cur||cur.id!==it.id)show(it)},140)};d.onmouseleave=()=>clearTimeout(hv);
       g.append(d)});
     box.append(g)})}
 function tog(id){picks=picks.includes(id)?picks.filter(x=>x!==id):[...picks,id];commit()}
-function commit(){try{localStorage.setItem("am-picks",JSON.stringify(picks))}catch(e){}list();dock();est();if(cur)syncPk()}
+function commit(){try{localStorage.setItem("am-picks",JSON.stringify(picks))}catch(e){}const v=$("#vwr");$(".pk").append(v);list();dock();est();if(mob()&&open)place(false);if(cur)syncPk()}
 
 let prevE=new Set();
 function est(){const b=$("#eb");b.replaceChildren();let B=0,M=0,D=0;const sel=all.filter(i=>picks.includes(i.id));
   if(!sel.length){const tr=el("tr","emp");const td=el("td",null,"Tick automations above and the estimate builds here.");td.colSpan=6;tr.append(td);b.append(tr)}
   sel.forEach(i=>{const p=PR[i.id];B+=p[0];M+=p[1];D+=p[2];const tr=el("tr",prevE.has(i.id)?"":"nw");
     [["Automation",i.t,""],["Type",p[3],""],["AI work",p[4],""],["Build",p[2]+" days",""],["Price",inr(p[0]),"r"],["Per month",inr(p[1]),"r"]].forEach(([l,v,c])=>{const td=el("td",c,v);td.dataset.l=l;tr.append(td)});b.append(tr)});
-  prevE=new Set(sel.map(i=>i.id));count($("#tB"),B,inr);count($("#tM"),M,inr);count($("#tD"),D,n=>Math.round(n)+" days");return [B,M]}
+  prevE=new Set(sel.map(i=>i.id));count($("#tB"),B,inr);count($("#tM"),M,inr);const wk=sel.length?Math.max(1,Math.ceil(Math.max(Math.max(...sel.map(i=>PR[i.id][2])),D*.5)/5)):0;count($("#tD"),wk,n=>{n=Math.round(n);return n?"About "+n+(n>1?" weeks":" week"):"–"});return [B,M]}
 function count(e,to,f){const from=+e.dataset.v||0;e.dataset.v=to;if(RM||from===to){e.textContent=f(to);return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/600);e.textContent=f(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 /* dock */
 for(let i=0;i<all.length;i++)$("#mini").append(el("i"));
@@ -417,9 +448,12 @@ function dock(){const n=picks.length;[...$("#mini").children].forEach((t,i)=>t.c
 let run=0;
 function show(it,sheet){cur=it;document.querySelectorAll(".it.f").forEach(x=>x.classList.remove("f"));const c=document.querySelector(`.it[data-id="${it.id}"]`);if(c)c.classList.add("f");
   $("#vAr").textContent=it.area.name;$("#vTi").textContent=it.t;$("#vGn").textContent=it.gain;syncPk();
-  if(sheet){$("#vwr").classList.add("open");$("#scr").hidden=false}play("t",true)}
+  place(sheet);play("t",true)}
+function place(scroll){const v=$("#vwr");if(!mob()){v.classList.remove("inl");if(v.parentNode!==$(".pk"))$(".pk").append(v);return}
+  const c=cur&&document.querySelector(`.it[data-id="${cur.id}"]`);if(!c||!open){v.classList.remove("inl");return}c.after(v);v.classList.add("inl");if(scroll)setTimeout(()=>c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),60)}
+let open=false;
 function syncPk(){const on=picks.includes(cur.id);const b=$("#vPk");b.textContent=on?"Added to checklist":"Add to my checklist";b.classList.toggle("p",!on);b.classList.toggle("in",on)}
-function closeV(){$("#vwr").classList.remove("open");$("#scr").hidden=true}
+function closeV(){open=false;$("#vwr").classList.remove("inl");document.querySelectorAll(".it.f").forEach(x=>x.classList.remove("f"))}
 $("#cls").onclick=closeV;$("#scr").onclick=closeV;$("#vPk").onclick=()=>cur&&tog(cur.id);$("#rp").onclick=()=>cur&&play("t",true);
 $("#sw").onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v&&cur)play(v,false)};
 function draw(m){const st=m==="t"?cur.today:cur.auto;const ol=$("#ns");ol.replaceChildren(el("span","ln"),el("span","lf"));
@@ -439,20 +473,22 @@ $("#dGo").onclick=openM;$("#navGo").onclick=openM;$("#xGo").onclick=()=>{if(!pic
 function rM(){const b=$("#mb");b.replaceChildren(el("h3",null,"Review your checklist"),el("p",null,"Remove anything you no longer need, then submit."));
   const pl=el("div","pl");AREAS.forEach(a=>{const its=a.items.filter(i=>picks.includes(i.id));if(!its.length)return;pl.append(el("h4",null,a.name));const ul=el("ul");
     its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.onclick=()=>{tog(i.id);(picks.length||ext())?rM():closeM()};li.append(x);ul.append(li)});pl.append(ul)});
-  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);if(picks.length){const B=picks.reduce((a,id)=>a+PR[id][0],0),M=picks.reduce((a,id)=>a+PR[id][1],0);const t=el("div","mt");t.append(el("span",null,"Estimated total"),el("b",null,inr(B)+" + "+inr(M)+"/month"));b.append(t)}
+  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);if(picks.length){const B=picks.reduce((a,id)=>a+PR[id][0],0),M=picks.reduce((a,id)=>a+PR[id][1],0);const t=el("div","mt");t.append(el("span",null,"Indicative total, final quote after we talk"),el("b",null,inr(B)+" + "+inr(M)+"/month"));b.append(t)}
   const a=el("div","ma");const go=el("button","btn p","Submit");go.type="button";const bk=el("button","btn","Keep choosing");bk.type="button";bk.onclick=closeM;
   go.onclick=async()=>{go.disabled=true;go.textContent="Submitting…";const u=SUBMIT_URL+"?d="+payload();let sent=false;
-    try{await fetch(u,{mode:"no-cors",cache:"no-store"});sent=true}catch(e){try{sent=!!window.open(u,"_blank","noopener")||true}catch(_){}}done(sent)};
+    try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);const r=await fetch(u,{cache:"no-store",signal:ctl.signal});clearTimeout(tm);sent=r.ok}catch(e){sent=false}done(sent)};
   a.append(go,bk);b.append(a)}
 function done(sent){const b=$("#mb");b.replaceChildren();const ok=el("div","ok");const w=el("div","okw");for(let i=0;i<9;i++){const t=el("i");t.style.animationDelay=(i*70)+"ms";w.append(t)}ok.append(w);
   if(sent)ok.append(el("h3",null,"Thank you"),el("p",null,"Your checklist has been received. We will start with exactly what you selected."));
-  else{const txt=picks.map(id=>"- "+byId[id].t).join("\n")+(ext()?"\n\nOther processes:\n"+ext():"");ok.append(el("h3",null,"Not sent yet"),el("p",null,"Please copy this and send it to us."),el("pre","fb",txt))}
+  else{const txt=picks.map(id=>"- "+byId[id].t).join("\n")+(ext()?"\n\nOther processes:\n"+ext():"");ok.classList.add("fail");ok.append(el("h3",null,"Not sent. Your picks are safe"),el("p",null,"We could not reach our server, so nothing was saved yet. Your selection is kept on this device. Check your connection and try again, or copy it and send it to us."),el("pre","fb",txt));
+    const rt=el("button","btn p","Try again");rt.type="button";rt.onclick=()=>{rM();$("#mb .ma .btn.p").click()};const cp=el("button","btn","Copy");cp.type="button";cp.onclick=()=>{try{navigator.clipboard.writeText(txt);cp.textContent="Copied"}catch(e){}};const ra=el("div","ma");ra.append(rt,cp);ok.append(ra)}
   b.append(ok);const c=el("button","btn","Close");c.type="button";c.onclick=closeM;b.append(c)}
 
 $("#extra").value=(()=>{try{return localStorage.getItem("am-extra")||""}catch(e){return""}})();
 $("#extra").addEventListener("input",()=>{try{localStorage.setItem("am-extra",$("#extra").value)}catch(e){}dock()});
-addEventListener("scroll",()=>$("#nav").classList.toggle("s",scrollY>8),{passive:true});
+addEventListener("resize",()=>{clearTimeout(window._pz);window._pz=setTimeout(()=>place(false),150)});addEventListener("scroll",()=>$("#nav").classList.toggle("s",scrollY>8),{passive:true});
 tabs();list();dock();est();show(all[1],false);
+if("IntersectionObserver"in window){const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$(".dk").classList.toggle("off",matchMedia("(max-width:820px)").matches&&vis.size>0)},{threshold:0,rootMargin:"0px 0px -15% 0px"});["#est",".ex"].forEach(q=>{const n=document.querySelector(q);if(n)io.observe(n)})}
 }
 </script>
 </body>
