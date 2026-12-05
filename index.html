@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Automation checklist for tiling and waterproofing contractors</title>
-<meta name="description" content="Pick the parts of your business you want running on their own. See how each one changes your day, and what it costs, before you decide.">
+<title>Checklist: automations for your industry</title>
+<meta name="description" content="An independent automation studio. Pick your industry, see how each automation changes your day and what it costs, and send your own checklist.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://site-automation-checklist.vercel.app/">
-<meta property="og:title" content="Automation checklist for tiling and waterproofing contractors">
-<meta property="og:description" content="29 automations, from missed calls to warranty reminders. See how each one changes your day and what it costs.">
+<meta property="og:title" content="Checklist: automations for your industry">
+<meta property="og:description" content="Pick your industry and department, and see how each automation changes your day and what it costs. Now open: tiling and waterproofing, real estate, healthcare and logistics.">
 <meta property="og:image" content="https://site-automation-checklist.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,15 +17,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE calm, warm, premium: a contractor's own sample board
-   IDEA a tile sample board: each automation is a tile you lay into your wall
-   PICTURE a full-width wall of warm tiles laying themselves, a water line running through the grout
+/* VOICE calm, warm, premium: an independent automation studio
+   IDEA a sample board: each automation is a tile you lay into your business; each industry has its own board
    COLOUR limestone ground, deep umber ink, clay for actions, water teal for automation only
    TYPE Schibsted Grotesk + Inter
-   LAYOUT title and short intro across the top, tile band beneath, then list left and a sticky process viewer right; phone stacks */
-:root{color-scheme:light;--bg:#f3ece2;--bg2:#ebe2d5;--card:#fbf8f3;--ink:#2a231d;--mut:#75695d;--line:#dfd3c3;--clay:#b6532b;--clay2:#9c4422;--water:#2b6f75;--water2:#d8e9e8;--loss:#b23a2a;--f-d:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-b:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+   MOTION ease-out for entries, ease-in-out for things already on screen; transform and opacity only; reduced motion respected */
+:root{color-scheme:light;--bg:#f3ece2;--bg2:#ebe2d5;--card:#fbf8f3;--ink:#2a231d;--mut:#75695d;--line:#dfd3c3;--clay:#b6532b;--clay2:#9c4422;--water:#2b6f75;--water2:#d8e9e8;--aqua:#7fc0c2;--loss:#b23a2a;--f-d:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-b:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--f-d);margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -33,109 +32,208 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .g{padding-left:max(5vw,18px,env(safe-area-inset-left));padding-right:max(5vw,18px,env(safe-area-inset-right))}
 .w{max-width:1200px;margin:0 auto}
+.eyb{font-size:14px;color:var(--water);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+/* scroll reveal (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:var(--rd,0ms)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+/* nav */
 nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.s{border-bottom-color:var(--line)}
 .nv{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:700;font-size:18px}
-.logo i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:700;font-size:18px;text-decoration:none;color:inherit}
+.logo i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px;transition:transform .5s var(--ease)}
+.logo:hover i{transform:rotate(90deg)}
 .logo i b{border-radius:2px;background:var(--clay)}.logo i b:nth-child(2),.logo i b:nth-child(3){background:#d9a07f}.logo i b:nth-child(4){background:var(--water)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
-.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.nr{display:flex;align-items:center;gap:8px}
+.nind{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);transition:opacity .3s var(--ease),transform .3s var(--ease),border-color .2s}
+.nind.off{opacity:0;transform:translateY(-6px) scale(.96);pointer-events:none}
+.nind:hover{border-color:var(--ink)}
+.nind .im{width:14px;height:14px}
+.nind .sh{display:none}
+.navc{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;transition:border-color .2s}.navc:hover{border-color:var(--ink)}.navc .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--water);color:#fff;font-size:12.5px;font-variant-numeric:tabular-nums}
+.cnt.bump{animation:bump .35s var(--ease)}
+@keyframes bump{40%{transform:scale(1.25)}}
+/* tile icon used by industries */
+.im{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px;flex:none}
+.im b{border-radius:2px;background:var(--a)}.im b:nth-child(2),.im b:nth-child(3){background:var(--b)}.im b:nth-child(4){background:var(--c)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);transition:transform .16s var(--ease),background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
 .btn.p{background:var(--clay);border-color:var(--clay);color:#fff8f2;box-shadow:0 6px 18px -8px rgba(182,83,43,.7)}
-.btn.p:hover{background:var(--clay2)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.navc{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;transition:border-color .2s}.navc:hover{border-color:var(--ink)}.navc .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--water);color:#fff;font-size:12.5px}
-.cnt{font-variant-numeric:normal}
+@media(hover:hover) and (pointer:fine){.btn:hover{border-color:var(--ink)}.btn.p:hover{background:var(--clay2);border-color:var(--clay2)}}
+.btn .ar{transition:transform .25s var(--ease)}
+@media(hover:hover) and (pointer:fine){.btn:hover .ar{transform:translateX(3px)}}
 /* hero */
 .hw{position:relative;margin-top:12px}
-.wall{position:relative;height:min(64svh,560px);min-height:420px;overflow:hidden;border-radius:28px;background:#d6c8b6;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:5px;padding:5px}
-.wall i{border-radius:6px;background:var(--t);opacity:0;transform:scale(.7) translateY(12px);animation:lay .8s var(--ease) forwards;animation-delay:var(--d);position:relative}
-.wall i.sl{background:#7fbfc1;animation:lay .8s var(--ease) forwards}
-.wall i.sl::after{background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 45%),linear-gradient(transparent 0,transparent 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.wall i{transition:background .6s var(--ease)}
+.wall{position:relative;height:min(66svh,580px);min-height:440px;overflow:hidden;border-radius:28px;background:#d6c8b6;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:5px;padding:5px}
+.wall i{border-radius:6px;background:var(--t);opacity:0;transform:scale(.7) translateY(12px);animation:lay .8s var(--ease) forwards;animation-delay:var(--d);position:relative;transition:background .6s var(--ease)}
 .wall i::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.4),transparent 50%)}
+.wall i.sl{background:var(--aqua)}
 .wall i.a{animation:lay .8s var(--ease) forwards,glow 5s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1s)}
 @keyframes lay{to{opacity:1;transform:none}}
 @keyframes glow{0%,100%{background:var(--t)}50%{background:#6fb3b6}}
-.hc{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,40px);max-width:min(520px,calc(100% - 28px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px rgba(60,40,20,.5);animation:pop .9s var(--ease) .5s both}
-.kick{font-size:14px;color:var(--water);font-weight:600;margin-bottom:10px}
-.hc h1{font-size:clamp(34px,4.4vw,52px);font-weight:800}
+.hc{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,40px);max-width:min(560px,calc(100% - 28px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px rgba(60,40,20,.5);animation:pop .9s var(--ease) .5s both}
+.hc h1{font-size:clamp(34px,4.4vw,54px);font-weight:800}
+.hc h1 em{font-style:normal;color:var(--water);position:relative;white-space:nowrap}
+.hc h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.1em;border-radius:3px;background:var(--aqua);opacity:.55;transform:scaleX(0);transform-origin:left;animation:ul .9s var(--ease) 1.3s forwards}
+@keyframes ul{to{transform:none}}
 .hc p{margin:12px 0 22px;color:var(--mut);font-size:16.5px}
-@media(max-width:620px){.wall{min-height:540px}}
-/* what we do */
-
-
-.about{padding-block:88px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--water);position:relative}
+.live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--water);opacity:0;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{opacity:.6;transform:scale(.5)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+/* tools marquee */
+.tools{margin-top:22px;display:flex;align-items:center;gap:18px}
+.tools>span{flex:none;font-size:13.5px;color:var(--mut)}
+.mq{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq b{font-weight:500;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about + steps */
+.about{padding-block:88px 16px}
+.abh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:end;margin-bottom:40px}
 .about h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.03em}
-.ab-l p{margin:16px 0 0;color:var(--mut);font-size:17px}
+.abh p{margin:0;color:var(--mut);font-size:17px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--water);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-io) .2s}
+.steps.in::after{transform:none}
+.steps li{position:relative;padding-top:56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-d);font-weight:700;background:var(--card);border:1.5px solid var(--line);transition:background .4s var(--ease),border-color .4s,color .4s;transition-delay:calc(var(--i)*320ms + 300ms)}
+.steps.in li::before{background:var(--water);border-color:var(--water);color:#fff}
+.steps h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+/* industry picker */
+.ind{padding-block:72px 8px;text-align:center}
+.ind h2{font-size:clamp(32px,4vw,48px);font-weight:800}
+.ind>p{margin:10px auto 0;color:var(--mut);max-width:52ch}
+.ibw{display:flex;justify-content:center;margin-top:30px}
+.ibar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(900px,100%);gap:6px;background:var(--ink);border-radius:26px;padding:8px;box-shadow:0 30px 60px -28px rgba(42,35,29,.75),0 0 0 1px rgba(255,255,255,.04) inset;animation:float 6s ease-in-out infinite}
+.ibar.done{animation:none}
+@keyframes float{50%{transform:translateY(-6px)}}
+.ich{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:20px;padding:14px 18px 14px 14px;background:rgba(243,236,226,.08);color:var(--bg);transition:background .3s var(--ease),transform .16s var(--ease)}
+.ich:active{transform:scale(.97)}
+.ich .im{width:40px;height:40px;gap:3px;padding:0;transition:transform .5s var(--ease)}
+.ich .im b{border-radius:4px}
+.ich b.n{display:block;font-family:var(--f-d);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.ich small{display:block;font-size:13px;opacity:.7}
+.ich .go{margin-left:10px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 12px;background:var(--clay);color:#fff8f2;transition:background .3s}
+.ich .go svg{transition:transform .35s var(--ease)}
+.ich::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 3.6s var(--ease) 1.5s infinite}
+@keyframes sheen{40%,100%{transform:translateX(100%)}}
+.ich[aria-pressed=true]{background:rgba(127,192,194,.2)}
+.ich[aria-pressed=true]::after{animation:none;opacity:0}
+.ich[aria-pressed=true] .go{background:var(--water)}
+.ich[aria-pressed=true] .go svg{transform:rotate(90deg)}
+@media(hover:hover) and (pointer:fine){.ich:hover{background:rgba(243,236,226,.14)}.ich:hover .im{transform:rotate(90deg)}}
+.ich.gh{grid-column:1/-1;justify-content:center;border:1.5px dashed rgba(243,236,226,.28);background:none;padding:10px 18px;text-decoration:none}
+.ich.gh .pl{width:30px;height:30px;font-size:18px;border-radius:9px}
+.ich.gh b.n{font-size:16px;display:inline}.ich.gh small{display:inline;margin-left:8px}
+.ich>span:nth-child(2){flex:1;min-width:0}
+.ich.gh::after{content:none}
+.ich.gh .pl{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1.5px dashed rgba(243,236,226,.35);font-size:22px;line-height:1;flex:none}
+.ihint{margin:18px auto 0;font-size:14px;color:var(--mut)}
+.ihint a{color:var(--clay);font-weight:600}
+/* industry panel */
+.panel{padding-top:40px}
+.panel.reveal{animation:reveal .9s var(--ease) both}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0 round 28px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:24px 8px}
+.ph h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.03em}
+.ph .bl{margin:14px 0 0;color:var(--mut);font-size:17px}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{display:grid}.stats b{font-family:var(--f-d);font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.stats span{font-size:13.5px;color:var(--mut);margin-top:4px}
+/* story */
 .story{background:var(--ink);color:var(--bg);border-radius:26px;padding:22px 22px 20px;box-shadow:0 40px 70px -40px rgba(42,35,29,.6);position:relative;overflow:hidden}
 .story::before{content:"";position:absolute;inset:auto -40% -60% auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(127,192,194,.22),transparent 70%)}
-.sh{display:flex;align-items:center;gap:10px;font-size:13.5px;opacity:.75;margin-bottom:14px}
-.sh .dot{width:8px;height:8px;border-radius:50%;background:#7fc0c2;box-shadow:0 0 0 4px rgba(127,192,194,.2)}
-.rp2{margin-left:auto;background:none;border:1px solid rgba(243,236,226,.25);color:inherit;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+.sh2{display:flex;align-items:center;gap:10px;font-size:13.5px;opacity:.75;margin-bottom:14px}
+.sh2 .dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(127,192,194,.2)}
+.rp2{margin-left:auto;background:none;border:1px solid rgba(243,236,226,.25);color:inherit;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer;transition:transform .16s var(--ease)}.rp2:active{transform:scale(.96)}
 .story ol{list-style:none;margin:0;padding:0 0 0 18px;display:grid;gap:12px;position:relative}
 .story li:not(:last-child)::after{content:"";position:absolute;left:-14px;top:24px;bottom:-36px;width:2px;background:rgba(243,236,226,.12);transition:background .6s}
-.story li:has(+ li.in)::after{background:#7fc0c2}
+.story li:has(+ li.in)::after{background:var(--aqua)}
 .story li{display:grid;grid-template-columns:62px 1fr;gap:12px;background:rgba(243,236,226,.06);border-radius:14px;padding:12px 14px;opacity:.12;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease),background .5s;position:relative}
-.story li::before{content:"";position:absolute;z-index:1;box-sizing:border-box;left:-19px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid rgba(243,236,226,.3);transition:all .4s}
+.story li::before{content:"";position:absolute;z-index:1;box-sizing:border-box;left:-19px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid rgba(243,236,226,.3);transition:background .4s,border-color .4s}
 .story li.in{opacity:1;transform:none}
-.story li.in::before{border-color:#7fc0c2;background:#7fc0c2}
+.story li.in::before{border-color:var(--aqua);background:var(--aqua)}
 .story li.bad.in::before{border-color:#e07a5f;background:#e07a5f}
 .story li.good.in{background:rgba(127,192,194,.16)}
-.story time{font-size:13px;opacity:.65;padding-top:2px;font-variant-numeric:normal}
+.story time{font-size:13px;opacity:.65;padding-top:2px}
 .story b{display:block;font-size:15.5px;font-weight:600;margin-bottom:2px}
 .story li span{font-size:14px;opacity:.75;line-height:1.45}
 .sf{margin-top:14px;font-size:13.5px;opacity:0;transition:opacity .6s;color:#f0b8a3}
 .story.done .sf{opacity:.9}
-@media(max-width:900px){.about{grid-template-columns:1fr;gap:24px;padding-block:52px 8px}}
-@media(max-width:600px){.story{padding:18px 16px;border-radius:22px}.story li{grid-template-columns:1fr;gap:2px;padding:10px 12px}.about h2{font-size:28px}}
-.steps{display:none}
-.steps div{border-top:2px solid var(--ink);padding-top:16px}
-.steps h3{font-size:19px;font-weight:700;margin-bottom:6px}
-.steps p{margin:0;color:var(--mut);font-size:15.5px}
-.steps .ic{width:34px;height:34px;margin-bottom:12px;color:var(--clay)}
-
-@media(max-width:620px){.steps{grid-template-columns:1fr}}
 /* checklist */
-.cl{padding-block:64px 40px}
+.cl{padding-block:56px 40px}
 .clh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .clh h2{font-size:clamp(32px,4vw,48px);font-weight:800}
 .clh p{margin:8px 0 0;color:var(--mut);max-width:56ch}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;position:sticky;top:64px;z-index:20;background:linear-gradient(var(--bg) 80%,transparent)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:500;color:var(--mut);transition:all .2s}
-.tab:hover{color:var(--ink);border-color:#c9bba8}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:500;color:var(--mut);transition:color .2s,background .2s,border-color .2s,transform .16s var(--ease)}
+.tab:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){.tab:hover{color:var(--ink);border-color:#c9bba8}}
 .tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tab small{margin-left:6px;opacity:.6;font-variant-numeric:tabular-nums}
 .pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:32px;align-items:start;margin-top:10px}
 .grp{margin-bottom:34px}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .gh h3{font-size:22px;font-weight:700}
-.gh span{font-size:14px;color:var(--mut)}
 .gh button{background:none;border:0;padding:0;font-size:14px;font-weight:600;color:var(--clay)}
 .it{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;margin-bottom:8px;background:var(--card);border:1px solid transparent;border-radius:16px;transition:border-color .25s,background .25s,transform .25s var(--ease),box-shadow .25s}
-.it:hover,.it.f{border-color:var(--line);box-shadow:0 10px 30px -18px rgba(60,40,20,.35)}
-.it.f{border-color:#c9bba8}
+#items.intro .it{animation:itin .55s var(--ease) both;animation-delay:calc(var(--i)*35ms + 250ms)}
+@keyframes itin{from{opacity:0;transform:translateY(12px)}}
+@media(hover:hover) and (pointer:fine){.it:hover{border-color:var(--line);box-shadow:0 10px 30px -18px rgba(60,40,20,.35)}}
+.it.f{border-color:#c9bba8;box-shadow:0 10px 30px -18px rgba(60,40,20,.35)}
 .it.on{background:#fff;border-color:var(--water)}
-.ck{width:28px;height:28px;border-radius:8px;border:1.5px solid #bfae98;display:grid;place-items:center;background:var(--card);transition:all .25s var(--ease);position:relative;z-index:2;padding:0}
+.ck{width:28px;height:28px;border-radius:8px;border:1.5px solid #bfae98;display:grid;place-items:center;background:var(--card);transition:background .25s var(--ease),border-color .25s,transform .16s var(--ease);position:relative;z-index:2;padding:0}
+.ck:active{transform:scale(.9)}
 .ck svg{width:16px;height:16px;stroke:#fff;stroke-width:2.6;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ease) .05s}
 .it.on .ck{background:var(--water);border-color:var(--water)}
 .it.on .ck svg{stroke-dashoffset:0}
+.it.pop .ck{animation:ckpop .4s var(--ease)}
+@keyframes ckpop{45%{transform:scale(1.18)}}
 .it strong{display:block;font-size:16.5px;font-weight:600;line-height:1.35}
 .it .gn{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}
-.it .vw{position:relative;z-index:2;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--mut);transition:all .2s}
-.it .vw:hover,.it.f .vw{color:var(--ink);border-color:var(--ink)}
+.it .vw{position:relative;z-index:2;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--mut);transition:color .2s,border-color .2s}
+.it.f .vw{color:var(--ink);border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.it .vw:hover{color:var(--ink);border-color:var(--ink)}}
 .it .hit{position:absolute;inset:0;border:0;background:none;border-radius:16px;z-index:1}
+.fly{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:3px;background:var(--water);z-index:120;pointer-events:none;box-shadow:0 4px 12px rgba(43,111,117,.4)}
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.dc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .2s var(--ease),box-shadow .25s,border-color .25s,background .3s var(--ease),color .3s}
+.js .panel.reveal .dc{animation:itin .55s var(--ease) both;animation-delay:calc(var(--k)*45ms + 300ms)}
+.dc:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.dc:hover{transform:translateY(-2px);border-color:#c9bba8;box-shadow:0 14px 30px -20px rgba(60,40,20,.45)}.dc:hover .di{transform:rotate(-6deg) scale(1.06)}}
+.di{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--clay);transition:transform .35s var(--ease),background .3s,color .3s}
+.di svg{width:22px;height:22px}
+.dt2 b{display:block;font-family:var(--f-d);font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.dt2 small{display:block;font-size:13px;color:var(--mut);margin-top:2px;transition:color .3s}
+.dt2 em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:8px;line-height:1.4;transition:color .3s}
+.dp{min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--water);color:#fff;opacity:0;transform:scale(.8);transition:opacity .25s,transform .3s var(--ease)}
+.dp.on{opacity:1;transform:none}
+.dc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:0 18px 36px -22px rgba(42,35,29,.8)}
+.dc[aria-pressed=true] .di{background:rgba(127,192,194,.18);color:var(--aqua)}
+.dc[aria-pressed=true] small,.dc[aria-pressed=true] em{color:rgba(243,236,226,.7)}
+.dhint{margin:18px 0 0;padding:22px;border:1.5px dashed var(--line);border-radius:18px;text-align:center;color:var(--mut)}
+.tabs[hidden]{display:none!important}
 /* viewer */
 .vwr{position:sticky;top:124px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(60,40,20,.45)}
 .vt{padding:22px 24px 16px;border-bottom:1px solid var(--line)}
 .vt .ar{font-size:13.5px;color:var(--mut)}
 .vt h3{font-size:26px;font-weight:700;margin-top:4px}
+.vt h3.sw-in{animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;filter:blur(3px);transform:translateY(4px)}}
 .sw{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;background:var(--bg2);border-radius:999px;padding:4px;position:relative}
 .sw button{border:0;background:none;padding:8px 0;font-size:14px;font-weight:600;color:var(--mut);position:relative;z-index:1;transition:color .35s}
-.sw .kn{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(60,40,20,.12);transition:transform .5s var(--ease)}
+.sw .kn{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(60,40,20,.12);transition:transform .45s var(--ease-io)}
 .sw[data-m=a] .kn{transform:translateX(100%)}
-.sw[data-m=t] [data-v=t],.sw[data-m=a] [data-v=a]{color:var(--ink)}
+.sw[data-m=t] [data-v=t]{color:var(--ink)}
 .sw[data-m=a] [data-v=a]{color:var(--water)}
 .fl{padding:20px 24px 8px;min-height:310px;position:relative}
 .tm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px}
@@ -147,7 +245,7 @@ nav.s{border-bottom-color:var(--line)}
 .ns .lf{position:absolute;left:15px;top:16px;width:2px;height:0;background:var(--water);transition:height .38s linear}
 .nd{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
 .nd.in{opacity:1;transform:none}
-.dt{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid #cdbfac;display:grid;place-items:center;position:relative;z-index:1;font-size:13px;font-weight:600;color:var(--mut);transition:all .35s var(--ease)}
+.dt{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid #cdbfac;display:grid;place-items:center;position:relative;z-index:1;font-size:13px;font-weight:600;color:var(--mut);transition:background .35s var(--ease),border-color .35s,color .35s,box-shadow .35s}
 .fl[data-m=a] .nd.lit .dt{background:var(--water);border-color:var(--water);color:#fff;box-shadow:0 0 0 6px var(--water2)}
 .nd.bad .dt{border-color:var(--loss);color:var(--loss);background:#f8e6e1}
 .nd .tx{font-size:15px;line-height:1.45;padding-top:4px}
@@ -159,28 +257,118 @@ nav.s{border-bottom-color:var(--line)}
 .va{display:flex;gap:10px}.va .btn{flex:1}
 .btn.in{background:#fff;border-color:var(--water);color:var(--water)}
 .cls{display:none}
+/* estimate */
+.est{margin-top:24px;background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.eh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:22px}
+.eh h2{font-size:28px;font-weight:700;margin-bottom:8px}
+.eh p{margin:0;opacity:.72;max-width:56ch;font-size:15px}
+.tot{display:flex;gap:28px;flex-wrap:wrap}
+.tot div{display:grid}.tot span{font-size:13.5px;opacity:.7}.tot b{font-family:var(--f-d);font-size:clamp(26px,3vw,36px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#tB{color:#f2b38f}
+.scroll{overflow-x:auto}
+.est table{width:100%;border-collapse:collapse;font-size:14.5px}
+.est th{text-align:left;font-weight:500;font-size:13px;opacity:.65;padding:8px 10px;border-bottom:1px solid rgba(243,236,226,.18)}
+.est td{padding:11px 10px;border-bottom:1px solid rgba(243,236,226,.1);vertical-align:top}
+.est .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.est tr.nw{animation:rowin .5s var(--ease)}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}}
+.est .emp td{opacity:.6;text-align:center;padding:24px}
+.ind-tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor;opacity:.7;vertical-align:middle;margin-left:8px}
+.fine{margin:16px 0 0;font-size:13.5px;opacity:.6}
+/* extra */
+.ex{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.ex h2{font-size:28px;font-weight:700;margin-bottom:8px}
+.ex p{margin:0;color:var(--mut)}
+.ex textarea{width:100%;min-height:140px;font:16px/1.5 var(--f-b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.ex textarea:focus{outline:none;border-color:var(--water);box-shadow:0 0 0 4px var(--water2)}
+.ex.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{20%{box-shadow:0 0 0 6px var(--water2);border-color:var(--water)}}
+/* faq */
+.faq{padding-block:80px 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.faq>div>p{color:var(--mut);margin:12px 0 0}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 2px;font-family:var(--f-d);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.qa button i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .35s var(--ease-io),background .25s,border-color .25s}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.8px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%)}
+.qa button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa[data-o] button i{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease-io)}
+.qa[data-o] .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden}
+.qa .an p{margin:0 0 20px;color:var(--mut);max-width:62ch;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s var(--ease)}
+.qa[data-o] .an p{opacity:1;transform:none;transition-delay:.08s}
+footer{padding-block:56px 150px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:72px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* dock */
+.dk{transition:opacity .25s,transform .25s var(--ease);position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 20px 50px -20px rgba(42,35,29,.7);max-width:calc(100% - 28px)}
+.dk.off{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
+.mini{display:grid;grid-template-columns:repeat(14,7px);gap:2px}
+.mini i{width:7px;height:7px;border-radius:1.5px;background:rgba(243,236,226,.18);transition:background .3s,transform .3s var(--ease)}
+.mini i.f{background:var(--aqua);transform:scale(1.1)}
+.dk .tx{display:grid;line-height:1.25;min-width:0;flex:1 1 auto}
+.dk .tx b{font-size:15px}.dk .tx span{font-size:13px;opacity:.7}
+.dk .tx b,.dk .tx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk .btn{flex:0 0 auto}
+/* modal */
+.md{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px}
+.md .bk{position:absolute;inset:0;background:rgba(42,35,29,.5);backdrop-filter:blur(3px);animation:fd .25s ease-out}
+@keyframes fd{from{opacity:0}}
+.mb{position:relative;width:min(560px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:26px;padding:30px;display:grid;gap:18px;animation:pop .35s var(--ease)}
+.mb h3{font-size:30px;font-weight:800}
+.mb p{margin:0;color:var(--mut)}
+.pl .ie{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--water);margin:0 0 8px}
+.pl h4{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px;letter-spacing:0}
+.pl ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.pl li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.pl li button{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:0 4px}
+.pl li button:hover{color:var(--loss)}
+.xn{background:var(--bg);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
+.mt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}.mt span{color:var(--mut)}.mt b{font-family:var(--f-d);font-size:22px;color:var(--clay)}
+.ma{display:flex;gap:10px;flex-wrap:wrap}
+.ok{display:grid;justify-items:center;text-align:center;gap:14px;padding:12px 0}
+.ok.fail .okw{display:none}
+.ok.fail pre{text-align:left;max-height:180px;overflow:auto;width:100%}
+.okw{display:grid;grid-template-columns:repeat(3,26px);gap:4px}
+.okw i{width:26px;height:26px;border-radius:5px;background:var(--bg2);animation:fil .45s var(--ease) forwards}
+@keyframes fil{to{background:var(--water)}}
+pre.fb{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font-size:13px;max-height:160px;overflow:auto;margin:0}
+/* responsive */
 @media(max-width:1000px){
 .pk{grid-template-columns:1fr}
 .vwr{display:none;position:relative;top:auto;margin:-2px 0 14px;border-radius:18px;box-shadow:0 18px 40px -26px rgba(60,40,20,.5)}
-.vwr.inl{display:block;animation:drop .45s var(--ease)}
+.vwr.inl{display:block;animation:drop .4s var(--ease)}
 @keyframes drop{from{opacity:0;transform:translateY(-10px)}}
 .cls{display:grid;place-items:center;position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;z-index:2}
 .it.f{border-color:var(--water);border-bottom-left-radius:6px;border-bottom-right-radius:6px}
-.scr{display:none}
+.ph,.abh,.faq{grid-template-columns:1fr;gap:24px}
+.depts{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr;row-gap:32px}.steps::before,.steps::after{display:none}
 }
+@media(max-width:820px){.eh{grid-template-columns:1fr}.ex{grid-template-columns:1fr;gap:18px}}
 @media(max-width:600px){
-.nv{height:56px}.logo{font-size:16px}#navGo{padding:9px 14px;font-size:14px}
+html{scroll-padding-top:112px}
+.nv{height:56px}.logo{font-size:16px}.navc{padding:8px 12px;font-size:14px}
+.nind{padding:7px 10px 7px 8px;font-size:13px}.nind .lg{display:none}.nind .sh{display:inline}
 .tabs{top:56px;padding:8px 0}
-.hw{margin-top:6px}.wall{height:auto;min-height:0;aspect-ratio:3/4;max-height:520px;border-radius:22px;gap:4px;padding:4px}
+.hw{margin-top:6px}.wall{height:auto;min-height:0;aspect-ratio:3/4;max-height:540px;border-radius:22px;gap:4px;padding:4px}
 .hc{left:10px;right:10px;bottom:10px;max-width:none;padding:20px;border-radius:18px}
-.hc h1{font-size:32px}.hc p{font-size:15px;margin:8px 0 16px}.hc .btn{width:100%}
-
-.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none}
+.hc h1{font-size:31px}.hc p{font-size:15px;margin:8px 0 16px}.hb .btn{width:100%}
+.tools{flex-direction:column;align-items:stretch;gap:8px}.tools>span{text-align:center}
+.about{padding-block:56px 8px}.about h2{font-size:28px}.abh{margin-bottom:28px}.abh p{font-size:15.5px}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none;padding-bottom:4px}
 .steps::-webkit-scrollbar{display:none}
-.steps div{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:0;border-radius:18px;padding:18px}
+.steps li{flex:0 0 76%;scroll-snap-align:start;background:var(--card);border-radius:18px;padding:70px 18px 18px}
+.steps li::before{top:18px;left:18px}
+.ind{padding-block:56px 4px}.ind h2{font-size:32px}.ind>p{font-size:15px}
+.ibar{width:100%;border-radius:22px;grid-template-columns:1fr;padding:6px;gap:5px}
+.ich{width:100%;padding:11px 12px;gap:12px;border-radius:17px}.ich .go{margin-left:auto;padding:7px 10px}.ich .go>span{display:none}.ich b.n{font-size:16px;line-height:1.2}.ich small{font-size:12.5px}.ich .im{width:32px;height:32px}
+.ich.gh{padding:10px 12px;justify-content:flex-start}.ich.gh .pl{width:32px;height:32px}.ich.gh small{display:block;margin-left:0}
+.depts{gap:8px}.dc{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px;border-radius:14px}.dc .di{grid-column:1;width:34px;height:34px;border-radius:10px}.dc .di svg{width:19px;height:19px}.dc .dt2{grid-column:1/-1}.dc .dp{grid-column:2;grid-row:1}.dt2 b{font-size:15px}.dt2 em{display:none}.dhint{padding:16px;font-size:14.5px}
+.ph{padding-top:8px}.ph h2{font-size:34px}.ph .bl{font-size:15.5px}.stats{gap:20px}.stats b{font-size:28px}
+.story{padding:18px 16px;border-radius:22px}.story li{grid-template-columns:1fr;gap:2px;padding:10px 12px}
 .cl{padding-block:40px 24px}.clh h2{font-size:32px}.clh p{font-size:15px}
 .grp{margin-bottom:24px}.gh h3{font-size:19px}
-.it{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:13px 14px;margin-bottom:6px;border-radius:14px}
+.it{gap:12px;padding:13px 14px;margin-bottom:6px;border-radius:14px}
 .it strong{font-size:15.5px}.it .gn{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it .vw{font-size:0;width:28px;height:28px;padding:0;display:grid;place-items:center;flex:none;align-self:center;border:0;background:rgba(42,35,29,.06);color:var(--ink);transition:background .25s,color .25s}
 .it.on .vw{background:rgba(45,106,112,.12);color:#2d6a70}
@@ -191,147 +379,122 @@ nav.s{border-bottom-color:var(--line)}
 .vt{padding:18px 18px 14px}.vt h3{font-size:21px;padding-right:40px}
 .fl{padding:16px 18px 4px;min-height:0}.tm b{font-size:19px}
 .ns{gap:12px}.nd .tx{font-size:14.5px}
-.vf{padding:12px 18px 18px}.gl{font-size:14px}
-.est,.ex{border-radius:20px;margin-inline:calc(-1*max(5vw,18px)+8px)}
+.vf{padding:12px 18px 18px}.gl{font-size:14px}.va .btn{padding:11px 12px;font-size:14.5px}
+@media(max-width:380px){.va .btn{font-size:13.5px;padding:10px 8px}.va .btn:first-child{flex:0 0 auto}}
+.est,.ex{border-radius:20px;margin-inline:calc(-1*max(5vw,18px) + 8px)}
 .tot{gap:18px}.tot b{font-size:24px}
-.dk{left:10px;right:10px;transform:none;max-width:none;justify-content:space-between;padding:8px 8px 8px 18px}
+.est table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(243,236,226,.12)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);opacity:.6;text-align:left}.est .emp td::before{content:none}
+.faq{padding-block:56px 0}.qa button{font-size:17px;padding:16px 2px}
 footer{padding-bottom:130px}
 }
-/* estimate */
-.est{margin-top:24px;background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(22px,3vw,36px)}
-.eh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:22px}
-.eh h2{font-size:28px;font-weight:700;margin-bottom:8px}
-.eh p{margin:0;opacity:.72;max-width:56ch;font-size:15px}
-.tot{display:flex;gap:28px;flex-wrap:wrap}
-.tot div{display:grid}.tot span{font-size:13.5px;opacity:.7}.tot b{font-family:var(--f-d);font-size:clamp(26px,3vw,36px);font-weight:700;white-space:nowrap;font-variant-numeric:normal;letter-spacing:-.01em}
-#tB{color:#f2b38f}
-.scroll{overflow-x:auto}
-.est table{width:100%;border-collapse:collapse;font-size:14.5px}
-.est th{text-align:left;font-weight:500;font-size:13px;opacity:.65;padding:8px 10px;border-bottom:1px solid rgba(243,236,226,.18)}
-.est td{padding:11px 10px;border-bottom:1px solid rgba(243,236,226,.1);vertical-align:top}
-.est .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.est tr.nw{animation:rowin .5s var(--ease)}
-@keyframes rowin{from{opacity:0;transform:translateX(-8px)}}
-.est .emp td{opacity:.6;text-align:center;padding:24px}
-.est tfoot td{font-weight:600;border:0;padding-top:14px}
-.ind{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor;opacity:.7;vertical-align:middle;margin-left:8px}
-.fine{margin:16px 0 0;font-size:13.5px;opacity:.6}
-@media(max-width:820px){.eh{grid-template-columns:1fr}}
-@media(max-width:600px){.est table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(243,236,226,.12)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);opacity:.6;text-align:left}.est .emp td::before{content:none}}
-/* extra */
-.ex{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
-.ex h2{font-size:28px;font-weight:700;margin-bottom:8px}
-.ex p{margin:0;color:var(--mut)}
-.ex textarea{width:100%;min-height:140px;font:16px/1.5 var(--f-b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;resize:vertical}
-.ex textarea:focus{outline:none;border-color:var(--water);box-shadow:0 0 0 4px var(--water2)}
-@media(max-width:820px){.ex{grid-template-columns:1fr;gap:18px}}
-footer{padding-block:56px 150px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:72px}
-/* dock */
-.dk.off{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
-.dk{transition:opacity .25s,transform .25s;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 20px 50px -20px rgba(42,35,29,.7);max-width:calc(100% - 28px)}
-.mini{display:grid;grid-template-columns:repeat(14,7px);gap:2px}
-.mini i{width:7px;height:7px;border-radius:1.5px;background:rgba(243,236,226,.18);transition:background .3s,transform .3s var(--ease)}
-.mini i.f{background:#7fc0c2;transform:scale(1.1)}
-.dk .tx{display:grid;line-height:1.25}
-.dk .tx b{font-size:15px}.dk .tx span{font-size:13px;opacity:.7;white-space:nowrap}
-@media(max-width:560px){.mini{display:none}}
-.dk .tx{min-width:0;flex:1 1 auto}.dk .tx b,.dk .tx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk .btn{flex:0 0 auto}
-@media(max-width:560px){.dk{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;gap:12px}.dk.off{transform:translateY(24px)}.dk .tx span{font-size:12px}}
-/* modal */
-.md{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px}
-.md .bk{position:absolute;inset:0;background:rgba(42,35,29,.5);backdrop-filter:blur(3px)}
-.mb{position:relative;width:min(560px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:26px;padding:30px;display:grid;gap:18px;animation:pop .4s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
-.mb h3{font-size:30px;font-weight:800}
-.mb p{margin:0;color:var(--mut)}
-.pl h4{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px;letter-spacing:0}
-.pl ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
-.pl li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
-.pl li button{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:0 4px}
-.pl li button:hover{color:var(--loss)}
-.xn{background:var(--bg);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:15px}
-.mt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}.mt span{color:var(--mut)}.mt b{font-family:var(--f-d);font-size:22px;color:var(--clay)}
-.ma{display:flex;gap:10px;flex-wrap:wrap}
-.ok.fail .okw{display:none}
-.ok.fail pre{text-align:left;max-height:180px;overflow:auto;width:100%}
-.ok{display:grid;justify-items:center;text-align:center;gap:14px;padding:12px 0}
-.okw{display:grid;grid-template-columns:repeat(3,26px);gap:4px}
-.okw i{width:26px;height:26px;border-radius:5px;background:var(--bg2);animation:fil .45s var(--ease) forwards}
-@keyframes fil{to{background:var(--water)}}
-pre.fb{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font-size:13px;max-height:160px;overflow:auto;margin:0}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wall i,.nd{opacity:1;transform:none}}
+@media(max-width:560px){.mini{display:none}.dk{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;gap:12px}.dk.off{transform:translateY(24px)}.dk .tx span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}.wall i,.nd,.js .rv{opacity:1;transform:none;filter:none}.hc h1 em::after{transform:none}.steps::after{transform:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <nav id="nav" class="g"><div class="w nv">
-  <div class="logo"><i><b></b><b></b><b></b><b></b></i>Checklist</div>
-  <a class="navc" id="navGo" href="#est"><span class="cnt" id="navN">0</span> selected</a>
+  <a class="logo" href="#top"><i><b></b><b></b><b></b><b></b></i>Checklist</a>
+  <div class="nr">
+    <a class="nind off" id="navInd" href="#ind" aria-label="Change industry"><span class="im" id="navIm"><b></b><b></b><b></b><b></b></span><span class="lg" id="navIndL"></span><span class="sh" id="navIndS"></span></a>
+    <a class="navc" id="navGo" href="#est"><span class="cnt" id="navN">0</span> selected</a>
+  </div>
 </div></nav>
 
-<header class="g"><div class="w hw">
+<header class="g" id="top"><div class="w hw">
   <div class="wall" id="wall" aria-hidden="true"></div>
   <div class="hc">
-    <div class="kick">For tiling and waterproofing contractors</div>
-    <h1>Automation checklist</h1>
-    <p>Pick the parts of your business you want running on their own. See how each one changes your day, and what it costs, before you decide.</p>
-    <a class="btn p" href="#list">Start choosing</a>
+    <div class="eyb">Independent automation studio</div>
+    <h1>The busywork in your business, <em>running itself</em></h1>
+    <p>Choose your industry, see exactly how each automation changes your day and what it costs, then send us your checklist.</p>
+    <div class="hb"><a class="btn p" href="#ind">Choose your industry <span class="ar">→</span></a><span class="live"><i></i>Now open for <span id="liveN"></span></span></div>
   </div>
-</div></header>
+</div>
+<div class="w tools rv"><span>Built on tools you already use</span><div class="mq" aria-hidden="true"><div id="mq"></div></div></div>
+</header>
 
 <main class="g"><div class="w">
   <section class="about" aria-labelledby="ab">
-    <div class="ab-l"><h2 id="ab">The work on site stays yours. The busywork around it runs itself.</h2>
-      <p>Here is one of the 29 automations below, on a real evening.</p></div>
-    <div class="story" id="story" aria-label="Example: a missed call at 9:14 PM becomes a booked site visit">
-      <div class="sh"><span class="dot"></span>Tuesday evening<button class="rp2" id="sRp" type="button">Replay</button></div>
-      <ol>
-        <li class="bad"><time>9:14 PM</time><div><b>Missed call</b><span>A homeowner calls about a damp ceiling. The office is closed.</span></div></li>
-        <li><time>9:14 PM</time><div><b>WhatsApp reply goes out</b><span>"Sorry we missed you. Can you share a photo of the problem and your location?"</span></div></li>
-        <li><time>9:16 PM</time><div><b>Photos and location arrive</b><span>Terrace leak, about 900 sq ft, saved in your enquiry inbox.</span></div></li>
-        <li class="good"><time>9:17 PM</time><div><b>Site visit booked</b><span>Saturday 10:30 AM, from your team's calendar. You both get a confirmation.</span></div></li>
-      </ol>
-      <div class="sf">Without it, this customer calls the next contractor.</div>
+    <div class="abh rv"><h2 id="ab">The real work stays yours. The calls, reminders and paperwork around it run on their own.</h2>
+      <p>Every automation here is written around how your industry actually works, with a clear before and after, so you only pay for what saves you time.</p></div>
+    <ol class="steps rv" id="steps">
+      <li style="--i:0"><h3>Pick your industry</h3><p>Each industry has its own checklist, written around how that work really runs.</p></li>
+      <li style="--i:1"><h3>Choose a department</h3><p>Sales, operations, finance and more. Each shows only the automations for that team.</p></li>
+      <li style="--i:2"><h3>See it, tick it, submit</h3><p>Every automation shows your day before and after. Your indicative estimate builds as you tick.</p></li>
+      <li style="--i:3"><h3>We talk, then build in phases</h3><p>We confirm scope and price together. The first automations go live while the rest are built.</p></li>
+    </ol>
+  </section>
+
+  <section class="ind" id="ind" aria-labelledby="indh">
+    <div class="rv"><div class="eyb" style="justify-content:center">Step 1</div><h2 id="indh">Pick your industry</h2></div>
+    <p class="rv" style="--rd:80ms">Tap your industry to see the automations built for it, grouped by department. More industries are being added.</p>
+    <div class="ibw rv" style="--rd:160ms"><div class="ibar" id="ibar" role="group" aria-label="Industries"></div></div>
+    <p class="ihint rv" style="--rd:220ms">Not listed? <a href="#extra-box" id="sugg">Tell us about your work</a> and we will suggest automations for it.</p>
+  </section>
+
+  <section class="panel" id="panel" hidden aria-live="polite">
+    <div class="ph">
+      <div><div class="eyb" id="pEy"></div><h2 id="pTi"></h2><p class="bl" id="pBl"></p>
+        <div class="stats"><div><b id="sA">0</b><span>automations</span></div><div><b id="sR">0</b><span>departments</span></div><div><b id="sP">0</b><span>you have picked</span></div></div>
+        <p class="bl" id="pSt" style="font-size:15px"></p></div>
+      <div class="story" id="story"><div class="sh2"><span class="dot"></span><span id="sWh"></span><button class="rp2" id="sRp" type="button">Replay</button></div><ol id="sOl"></ol><div class="sf" id="sFt"></div></div>
+    </div>
+
+    <div class="cl" id="list" aria-labelledby="clh">
+      <div class="clh"><div><div class="eyb">Step 2</div><h2 id="clh">Choose a department</h2><p>Pick the part of your business to look at first, then tick the automations you want. <span class="hv">Hover over</span> one to see your process today and with automation. You can add from other departments too.</p></div></div>
+      <div class="depts" id="depts" role="group" aria-label="Departments"></div>
+      <p class="dhint" id="dHint">Choose a department above to see its automations.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="Switch department" hidden></div>
+      <div class="pk" id="pkw" hidden>
+        <div id="items"></div>
+        <aside class="vwr" id="vwr" aria-live="polite">
+          <button class="cls" id="cls" type="button" aria-label="Close">×</button>
+          <div class="vt"><div class="ar" id="vAr"></div><h3 id="vTi"></h3>
+            <div class="sw" id="sw" data-m="t"><span class="kn"></span><button type="button" data-v="t">Today</button><button type="button" data-v="a">With automation</button></div></div>
+          <div class="fl" id="fl" data-m="t"><div class="tm"><span id="tL"></span><b id="tV"></b></div><ol class="ns" id="ns"></ol></div>
+          <div class="vf"><div class="gl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vGn"></span></div>
+            <div class="va"><button class="btn" id="rp" type="button">Replay</button><button class="btn p" id="vPk" type="button">Add to my checklist</button></div></div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="cl" id="list" aria-labelledby="clh">
-    <div class="clh"><div><h2 id="clh">Your checklist</h2><p><span class="hv">Hover over</span> an automation to see your process today and how it runs once automated. Tick the ones you want.</p></div></div>
-    <div class="tabs" id="tabs" role="group" aria-label="Filter by area"></div>
-    <div class="pk">
-      <div id="items"></div>
-      <aside class="vwr" id="vwr" aria-live="polite">
-        <button class="cls" id="cls" type="button" aria-label="Close">×</button>
-        <div class="vt"><div class="ar" id="vAr"></div><h3 id="vTi"></h3>
-          <div class="sw" id="sw" data-m="t"><span class="kn"></span><button type="button" data-v="t">Today</button><button type="button" data-v="a">With automation</button></div></div>
-        <div class="fl" id="fl" data-m="t"><div class="tm"><span id="tL"></span><b id="tV"></b></div><ol class="ns" id="ns"></ol></div>
-        <div class="vf"><div class="gl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vGn"></span></div>
-          <div class="va"><button class="btn" id="rp" type="button">Replay</button><button class="btn p" id="vPk" type="button">Add to my checklist</button></div></div>
-      </aside>
-    </div>
+  <div class="est" id="est">
+    <div class="eh"><div><div class="eyb" style="color:var(--aqua)">Step 3</div><h2>Your estimate <small class="ind-tag">Indicative</small></h2><p>These are indicative figures, not a quote. They are based on market prices in India for building each automation, based on what freelancers charge on Upwork, Fiverr and Freelancer for the same kind of work. Agencies typically charge 2 to 4 times more.</p></div>
+      <div class="tot"><div><span>One-time build</span><b id="tB">₹0</b></div><div><span>Monthly upkeep</span><b id="tM">₹0</b></div><div><span>Delivery, in phases</span><b id="tD">–</b></div></div></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Automation</th><th>Type</th><th>AI work</th><th>Build</th><th class="r">Price</th><th class="r">Per month</th></tr></thead><tbody id="eb"></tbody></table></div>
+    <p class="fine">Prices are before 18% GST. Software and WhatsApp message charges, usually ₹5,000 to ₹15,000 a month, are paid directly by you. Several automations built together share setup work, so the final quote is often lower. Build days per item are estimates; several automations are built in parallel, so delivery runs in phases. Your final price and timeline are confirmed after we discuss your selection.</p>
+  </div>
 
-    <div class="est" id="est">
-      <div class="eh"><div><h2>Your estimate <small class="ind">Indicative</small></h2><p>These are indicative figures, not a quote. They are based on market prices in India for building each automation, based on what freelancers charge on Upwork, Fiverr and Freelancer for the same kind of work. Agencies typically charge 2 to 4 times more.</p></div>
-        <div class="tot"><div><span>One-time build</span><b id="tB">₹0</b></div><div><span>Monthly upkeep</span><b id="tM">₹0</b></div><div><span>Delivery, in phases</span><b id="tD">–</b></div></div></div>
-      <div class="scroll"><table class="stack"><thead><tr><th>Automation</th><th>Type</th><th>AI work</th><th>Build</th><th class="r">Price</th><th class="r">Per month</th></tr></thead><tbody id="eb"></tbody></table></div>
-      <p class="fine">Prices are before 18% GST. Software and WhatsApp message charges, usually ₹5,000 to ₹15,000 a month, are paid directly by you. Several automations built together share setup work, so the final quote is often lower. Build days per item are estimates; several automations are built in parallel, so delivery runs in phases. Your final price and timeline are confirmed after we discuss your selection.</p>
-    </div>
+  <div class="ex" id="extra-box">
+    <div><h2>Anything else, or another industry?</h2><p>Write down any other process that takes up your time. If your industry is not listed yet, tell us what you do and where the time goes. We will suggest automations for it. This is optional.</p></div>
+    <div style="display:grid;gap:12px"><textarea id="extra" aria-label="Other processes" placeholder="For example: every month we send rate cards to 30 builders by hand."></textarea>
+    <div><button class="btn p" id="xGo" type="button">Review and submit</button></div></div>
+  </div>
 
-    <div class="ex">
-      <div><h2>Anything else?</h2><p>Write down any other process that takes up your time. We will suggest automations for it along with your selection. This is optional.</p></div>
-      <div style="display:grid;gap:12px"><textarea id="extra" placeholder="For example: every month we send rate cards to 30 builders by hand."></textarea>
-      <div><button class="btn p" id="xGo" type="button">Review and submit</button></div></div>
-    </div>
+  <section class="faq" aria-labelledby="fq">
+    <div class="rv"><div class="eyb">Good to know</div><h2 id="fq">Questions before you pick</h2><p>Anything else, write it in the box above and we will answer when we talk.</p></div>
+    <div class="rv" style="--rd:100ms" id="qas"></div>
   </section>
 
-  <footer>Time estimates are typical for small contractors in India. Each automation is built on tools you already use, such as WhatsApp Business, Tally or Zoho.</footer>
+  <footer><span>Checklist is an independent automation studio. Time estimates are typical for small businesses in India.</span><span>Each automation is built on tools you already use, such as WhatsApp Business, Tally or Zoho.</span></footer>
 </div></main>
 
-<div class="dk" role="region" aria-label="Your selection"><div class="mini" id="mini" aria-hidden="true"></div><div class="tx"><b id="dN">0 selected</b><span id="dS">Tick an automation to start</span></div><button class="btn p" id="dGo" type="button" disabled>Submit</button></div>
-<div class="scr" id="scr" hidden></div>
-<div class="md" id="md" hidden role="dialog" aria-modal="true"><div class="bk" id="bk"></div><div class="mb" id="mb"></div></div>
+<div class="dk" role="region" aria-label="Your selection"><div class="mini" id="mini" aria-hidden="true"></div><div class="tx"><b id="dN">0 selected</b><span id="dS">Pick your industry to start</span></div><button class="btn p" id="dGo" type="button" disabled>Submit</button></div>
+<div class="md" id="md" hidden role="dialog" aria-modal="true" aria-label="Review your checklist"><div class="bk" id="bk"></div><div class="mb" id="mb"></div></div>
 <script>
 {
-const AREAS = [
+/* ============================================================
+   INDUSTRY DATA
+   To add an industry, add one object to INDUSTRIES with the same
+   shape as "tiling": id, name, short, tones, blurb, story, prices and
+   depts: [{id, name, win, icon, items:[...]}]. Group automations by
+   department (Sales, Marketing, Survey and estimation, Site operations,
+   Procurement and stores, Finance and accounts, HR and labour,
+   Customer care and warranty, Management). Item ids must be unique
+   across ALL industries.
+   ============================================================ */
+const TILING_AREAS = [
  {id:"sales",name:"Enquiries and sales calls",phase:"Win the job",blurb:"Capture every enquiry and know which ones are worth chasing.",items:[
   {id:"lead-hub",t:"One inbox for every enquiry",gain:"No enquiry is missed, whether it comes by call, WhatsApp, JustDial, IndiaMART or the website",
    today:[["Enquiries arrive on several phones, WhatsApp chats, JustDial, IndiaMART and the website form","Sales team"],["Some are noted in a diary or Excel; many stay only in call logs","Office admin"],["On busy days, enquiries are not called back and go to a competitor","",1],["No record of which source brings work","Owner"]],
@@ -436,117 +599,490 @@ const AREAS = [
    auto:[["Purchases are matched to brand schemes and targets","System"],["Reminders for warranty registration and brand inspections","System"],["A claim list is ready every month","System"]],tToday:"Often missed",tAuto:"Tracked"}
  ]}
 ];
-const PR={"lead-hub":[45000,4000,10,"Workflow and CRM","Low"],"call-ai":[35000,3000,7,"AI voice","High"],"ai-reception":[75000,6000,15,"AI voice agent","High"],"followups":[15000,1500,3,"Workflow","Low"],"visitor":[15000,1500,3,"Tracking","Low"],"ad-roi":[25000,2000,5,"Reporting","Low"],"social":[30000,2500,6,"AI content and workflow","Medium"],"content":[20000,2000,4,"AI vision","High"],"inspection":[30000,2500,6,"Mobile app","Medium"],"quote-engine":[35000,2500,7,"Mobile app","Medium"],"photo-estimate":[30000,2500,6,"AI vision","High"],"crew":[45000,3500,10,"Mobile app","Low"],"progress":[25000,2000,5,"Mobile app","Medium"],"qa":[18000,1500,3,"Mobile app","Low"],"variations":[20000,1500,4,"Workflow","Low"],"attendance":[30000,2500,6,"Mobile app","Low"],"bom":[20000,1500,4,"Workflow","Medium"],"stock":[35000,2500,7,"Mobile app","Low"],"invoice":[25000,2000,5,"Workflow","Low"],"collections":[15000,1500,3,"Workflow","Low"],"retention":[25000,2000,5,"Workflow","Low"],"costing":[30000,2000,6,"Reporting","Low"],"handover":[18000,1500,3,"Workflow","Low"],"monsoon":[15000,1500,3,"Workflow","Low"],"complaints":[22000,2000,4,"Workflow","Low"],"reviews":[10000,1000,2,"Workflow","Low"],"dashboard":[40000,3000,8,"Reporting","Medium"],"tenders":[25000,2500,5,"Reporting","Medium"],"brand":[15000,1000,3,"Reporting","Low"]};
+const TILING_PR={"lead-hub":[45000,4000,10,"Workflow and CRM","Low"],"call-ai":[35000,3000,7,"AI voice","High"],"ai-reception":[75000,6000,15,"AI voice agent","High"],"followups":[15000,1500,3,"Workflow","Low"],"visitor":[15000,1500,3,"Tracking","Low"],"ad-roi":[25000,2000,5,"Reporting","Low"],"social":[30000,2500,6,"AI content and workflow","Medium"],"content":[20000,2000,4,"AI vision","High"],"inspection":[30000,2500,6,"Mobile app","Medium"],"quote-engine":[35000,2500,7,"Mobile app","Medium"],"photo-estimate":[30000,2500,6,"AI vision","High"],"crew":[45000,3500,10,"Mobile app","Low"],"progress":[25000,2000,5,"Mobile app","Medium"],"qa":[18000,1500,3,"Mobile app","Low"],"variations":[20000,1500,4,"Workflow","Low"],"attendance":[30000,2500,6,"Mobile app","Low"],"bom":[20000,1500,4,"Workflow","Medium"],"stock":[35000,2500,7,"Mobile app","Low"],"invoice":[25000,2000,5,"Workflow","Low"],"collections":[15000,1500,3,"Workflow","Low"],"retention":[25000,2000,5,"Workflow","Low"],"costing":[30000,2000,6,"Reporting","Low"],"handover":[18000,1500,3,"Workflow","Low"],"monsoon":[15000,1500,3,"Workflow","Low"],"complaints":[22000,2000,4,"Workflow","Low"],"reviews":[10000,1000,2,"Workflow","Low"],"dashboard":[40000,3000,8,"Reporting","Medium"],"tenders":[25000,2500,5,"Reporting","Medium"],"brand":[15000,1000,3,"Reporting","Low"]};
+/* Extra tiling automations from the Dec 4 processes doc, same shape as the rest */
+const TILING_NEW=[
+  {id:"safety",t:"Safety and permit checklist",gain:"Every risky job starts with safety checked and recorded, with photos",
+   today:[["Crews start work on terraces, parapets and water tanks without a written check","Crew"],["Harness, ladders and ventilation are checked only if the supervisor remembers","Site supervisor"],["After an accident there is no record of the precautions taken","",1]],
+   auto:[["Before work starts, the team lead opens a short pre-start checklist for heights, terraces or tanks","Crew"],["Photos of harness, ladder and ventilation are needed to finish it","App"],["The job cannot be marked started until the checklist is done","System"],["Records are saved per job, ready for builder audits","System"]],tToday:"Not recorded",tAuto:"Checked before every start"},
+  {id:"tools",t:"Tools and equipment register",gain:"Know where every grinder and moisture meter is, and when it needs service",
+   today:[["Grinders, moisture meters and scaffolding move between sites without a record","Crew"],["Tools go missing and are bought again","",1],["Moisture meters miss calibration, so readings may be wrong","",1]],
+   auto:[["Each tool gets a QR tag","System"],["The crew scans it out to a site and back with a phone","Crew"],["Service and calibration reminders go out on time","System"],["You see which site has which tool","Owner"]],tToday:"Often lost",tAuto:"Tracked by scan"},
+  {id:"petty",t:"Site expenses and petty cash",gain:"Every rupee spent on site is tagged to a job and approved",
+   today:[["Supervisors pay for travel, small purchases and labour advances in cash","Site supervisor"],["Bills are lost or handed in weeks later","",1],["Cash spent on site never reaches the job cost","",1]],
+   auto:[["The supervisor photographs the bill and picks the job","Site supervisor"],["The expense is tagged to the job and expense head","System"],["You approve it on your phone with one tap","Owner"],["Approved expenses flow into the job's cost","System"]],tToday:"Untracked cash",tAuto:"Tagged to each job"},
+  {id:"payables",t:"Dealer bills and credit tracking",gain:"Dealer bills paid on time, so credit and scheme eligibility stay intact",
+   today:[["Dealer bills pile up in a file or on WhatsApp","Accountant"],["Due dates are missed and dealers hold credit","",1],["Late payments can cost you scheme benefits","",1]],
+   auto:[["Dealer bills are captured into your books as they arrive","System"],["Reminders go out before each due date","System"],["Credit used against the credit limit is shown for each dealer","System"]],tToday:"Missed due dates",tAuto:"Paid on time"},
+  {id:"hiring",t:"Crew hiring and onboarding",gain:"New crew join faster in peak season, with documents collected once",
+   today:[["Applicants come through word of mouth and phone calls","Owner"],["ID, bank details and photos are collected on paper, if at all","Office admin"],["In the monsoon rush, hiring takes too long and jobs wait","",1]],
+   auto:[["Applicants fill a short WhatsApp form with their role and experience","Applicant"],["ID, bank details and photo are collected once and stored","System"],["A joining checklist goes to the supervisor","System"]],tToday:"Days of calls",tAuto:"One WhatsApp form"},
+  {id:"training",t:"Training and brand certification register",gain:"Know who is certified by which brand, and renew before it lapses",
+   today:[["Brand certificates sit in a file or on someone's phone","Office admin"],["Certifications expire without anyone noticing","",1],["Brand leads and warranties need a certified applicator on site","Owner"]],
+   auto:[["One register of each person's trainings and brand certificates","System"],["Reminders go out before a certificate expires","System"],["Supervisors can check who is certified for a job","Site supervisor"]],tToday:"Expiry unknown",tAuto:"Renewed on time"},
+  {id:"subcon",t:"Labour sub-contractor work orders and payments",gain:"Petty contractors are paid fairly and quickly, with no double billing",
+   today:[["Work given to petty contractors is agreed verbally","Owner"],["Measured work is noted in a diary, or not at all","Site supervisor"],["Payment disputes and double claims come up","",1]],
+   auto:[["Each sub-contractor gets a work order with agreed rates","System"],["Measured work is logged from the site app","Site supervisor"],["A weekly payment list is ready, matched to measured work","System"]],tToday:"Disputes at payment",tAuto:"Paid against measured work"},
+  {id:"compliance",t:"Compliance calendar",gain:"GST, TDS, PF, ESI, BOCW and insurance dates never missed",
+   today:[["Filing and renewal dates live in the accountant's memory","Accountant"],["A missed date means a penalty","",1],["Builder audits ask for safety and labour records nobody can find","",1]],
+   auto:[["All registration and filing dates are entered once","System"],["Reminders go out before each GST, TDS, PF/ESI, BOCW and insurance date","System"],["Safety records are filed per job, ready for audits","System"]],tToday:"Penalty risk",tAuto:"Reminded in advance"}
+];
+Object.assign(TILING_PR,{"safety":[15000,1000,3,"Mobile app","Low"],"tools":[20000,1500,4,"Mobile app","Low"],"petty":[18000,1500,3,"Mobile app","Low"],"payables":[15000,1000,3,"Workflow","Low"],"hiring":[15000,1000,3,"Workflow","Low"],"training":[10000,1000,2,"Workflow","Low"],"subcon":[30000,2500,6,"Mobile app","Low"],"compliance":[12000,1000,2,"Workflow","Low"]});
+/* Departments: the standard grouping for every industry (from the processes doc) */
+const ICONS={
+ sales:'<path d="M5 3h3l1.5 4-2 1.2a10 10 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+ marketing:'<path d="M3 8v4h3l6 4V4L6 8H3z"/><path d="M15 7.5a3.5 3.5 0 0 1 0 5"/>',
+ survey:'<rect x="2.5" y="7" width="15" height="6" rx="1"/><path d="M6 7v3M9 7v2M12 7v3M15 7v2"/>',
+ siteops:'<path d="M3 15h14M4.5 15a5.5 5.5 0 0 1 11 0"/><path d="M8 9.8V6.5h4v3.3"/>',
+ procure:'<path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5z"/><path d="M3 6.5 10 10l7-3.5M10 10v7"/>',
+ finance:'<path d="M6 4h9M6 8h9M9 4c4 0 4 8 0 8H6l7 5"/>',
+ hr:'<circle cx="7.5" cy="7" r="2.5"/><circle cx="14" cy="8" r="2"/><path d="M2.5 16a5 5 0 0 1 10 0M12 12.2A4 4 0 0 1 17.5 16"/>',
+ care:'<path d="M10 2.5 16 5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5z"/><path d="m7.3 10 2 2 3.6-3.8"/>',
+ mgmt:'<path d="M3 17V3M3 17h14"/><path d="M7 13V10M11 13V7M15 13V5"/>'
+};
+const TILING_DEPTS=[
+ ["sales","Sales","Instant lead reply and fast quotes",["lead-hub","ai-reception","call-ai","quote-engine","followups","tenders"]],
+ ["marketing","Marketing","Know which ads bring paid jobs",["visitor","ad-roi","social","content"]],
+ ["survey","Survey and estimation","Professional inspection reports, same day",["inspection","photo-estimate"]],
+ ["siteops","Site operations","Photo progress and quality gates on every site",["crew","safety","progress","qa","variations","handover"]],
+ ["procure","Procurement and stores","Material planned from the quote, nothing expired",["bom","stock","tools","brand"]],
+ ["finance","Finance and accounts","Same-day invoicing and payment reminders",["invoice","collections","petty","payables","retention","costing"]],
+ ["hr","HR and labour","Attendance, wages and crew records in order",["attendance","hiring","training","subcon","compliance"]],
+ ["care","Customer care and warranty","Warranty, AMC and reviews never forgotten",["monsoon","complaints","reviews"]],
+ ["mgmt","Management","The whole business on one screen",["dashboard"]]
+];
+const TILING_POOL=Object.fromEntries([...TILING_AREAS.flatMap(a=>a.items),...TILING_NEW].map(i=>[i.id,i]));
+const TILING_DEPT_LIST=TILING_DEPTS.map(([id,name,win,ids])=>({id,name,win,icon:ICONS[id],items:ids.map(x=>TILING_POOL[x])}));
+/* ---------- compact industry format ----------
+   item: [id, title, gain, today[], auto[], timeToday, timeAuto, [build ₹, monthly ₹, build days, type, AI work]]
+   today step: "text|who"  or  "!text" for a problem step.   auto step: "text|who"
+   dept: [id, name, biggest win, icon key, [items]]                                   */
+const mkStep=s=>s[0]==="!"?[s.slice(1),"",1]:s.split("|");
+function buildIndustry(meta,depts){const prices={};
+  meta.depts=depts.map(([id,name,win,icon,items])=>({id,name,win,icon:ICONS[icon]||"",items:items.map(([iid,t,gain,T,A,tT,tA,p])=>{prices[iid]=p;return {id:iid,t,gain,today:T.map(mkStep),auto:A.map(mkStep),tToday:tT,tAuto:tA}})}));
+  meta.prices=prices;return meta}
+Object.assign(ICONS,{
+ listings:'<path d="M3 9.5 10 4l7 5.5V17H3z"/><path d="M8 17v-4.5h4V17"/>',
+ developer:'<path d="M4 17V5h7v12M11 9h5v8M2.5 17h15"/><path d="M6.5 8h2M6.5 11h2M6.5 14h2"/>',
+ docs:'<path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/>',
+ commercial:'<path d="M3 17V7l7-4 7 4v10"/><path d="M7 17v-3h6v3M7 9h1.5M11.5 9H13M7 12h1.5M11.5 12H13"/>',
+ frontdesk:'<rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3M7 12h2M11 12h2"/>',
+ doctor:'<path d="M5 3v4a3.5 3.5 0 0 0 7 0V3"/><path d="M8.5 10.5V13a3.5 3.5 0 0 0 7 0v-1.5"/><circle cx="15.5" cy="10" r="1.6"/>',
+ lab:'<path d="M8 2.5h4M8.8 2.5v5L4 15.5a1.4 1.4 0 0 0 1.2 2h9.6a1.4 1.4 0 0 0 1.2-2l-4.8-8v-5"/><path d="M6.2 12h7.6"/>',
+ ward:'<path d="M2.5 15V5M2.5 11h15v4M17.5 11V9a2 2 0 0 0-2-2H9v4"/><circle cx="6" cy="8.5" r="1.6"/>',
+ lock:'<rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9M10 12.5v2"/>',
+ dispatch:'<path d="M2 5h10v9H2zM12 8h3.5l2.5 3v3h-6"/><circle cx="5.5" cy="15" r="1.6"/><circle cx="14.5" cy="15" r="1.6"/>',
+ fleet:'<path d="M12.5 3.5a3.5 3.5 0 0 0-4.3 4.3L3.5 12.5l2 2 4.7-4.7a3.5 3.5 0 0 0 4.3-4.3l-2 2-2-2z"/>',
+ warehouse:'<path d="M2.5 17V7L10 3l7.5 4v10"/><path d="M6 17v-6h8v6M6 14h8"/>',
+ lastmile:'<path d="M10 17.5s5.5-5 5.5-9.5a5.5 5.5 0 0 0-11 0c0 4.5 5.5 9.5 5.5 9.5z"/><circle cx="10" cy="8" r="2"/>',
+ service:'<path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z"/><path d="M7 8.5h6M7 11h4"/>'
+});
+
+const REAL_ESTATE=buildIndustry({id:"realestate",name:"Real Estate Brokerage",short:"Real estate",
+ tones:["#3f5d86","#c9a96b","#2b6f75"],
+ eyebrow:"For brokers, channel partners and rental agents",
+ blurb:"Every portal lead answered in a minute, every listing kept fresh, every developer payout chased to the last rupee.",
+ stories:"Here is one Sales automation on a real evening.",
+ story:{when:"Sunday evening",label:"Example: a portal lead at 8:40 PM becomes a booked site visit",steps:[
+  ["8:40 PM","Lead arrives from a portal","A buyer asks about 2 BHK flats near the metro. Three other brokers got the same lead.","bad"],
+  ["8:40 PM","WhatsApp reply goes out","Brochure, price range and three matching flats, sent in under a minute."],
+  ["8:43 PM","Buyer picks a slot","Saturday 11 AM visit booked from the agent's calendar, with a location pin."],
+  ["8:44 PM","Agent assigned and reminders set","The area agent gets the lead with notes. Reminders go to both a day and two hours before.","good"]],
+  foot:"Without it, the buyer visits with whichever broker replied first."}},[
+ ["re-sales","Sales and pre-sales","Instant reply and no lead left uncalled","sales",[
+  ["re-capture","One inbox for every portal and ad lead","No lead lost from 99acres, MagicBricks, Housing.com, ads, website or WhatsApp",["Leads land in portal dashboards, emails and agents' phones|Telecaller","!Some are copied into Excel days later, some never","Nobody knows the real cost per lead|Owner"],["Every lead flows into one CRM, tagged by portal and campaign|System","Duplicates are merged automatically|System","You see cost per lead by source|Owner"],"Scattered, often lost","One inbox, live",[40000,3500,7,"Workflow and CRM","Low"]],
+  ["re-reply","Instant WhatsApp reply to every lead","Buyers hear from you first, even on shared leads",["A telecaller calls back when free, often hours later|Telecaller","!The buyer has already spoken to two other brokers"],["The lead gets a WhatsApp reply within a minute|System","It carries the brochure, price range and a visit-booking link|System","Replies land in the lead's CRM record|System"],"Hours","Under a minute",[15000,1500,3,"Workflow","Low"]],
+  ["re-assign","Lead assignment with 10-minute alerts","Every lead goes to the right agent, and nobody sits on it",["Leads are shared on a WhatsApp group|Owner","!Two agents call the same buyer, or nobody does"],["Leads are assigned by area or round-robin|System","The agent gets the lead with details on WhatsApp|System","If no call is logged in 10 minutes, the owner is alerted|System"],"Whoever picks it","Assigned in seconds",[15000,1000,3,"Workflow","Low"]],
+  ["re-drip","Follow-ups that run for months","Buyers who take months to decide come back to you",["Follow-up depends on the agent remembering|Agent","!After two weeks, most leads are never called again"],["Messages go out on day 1, 3, 7, 15, 30 and 60|System","New launches and price drops trigger fresh messages|System","Replies alert the agent instantly|System"],"Stops after a week","60 days and beyond",[20000,1500,4,"Workflow","Low"]],
+  ["re-visit","Site visit booking, reminders and feedback","Fewer no-shows and wasted half-days",["Visits are fixed over several calls|Agent","!Buyers forget or cancel late; the agent waits at the site"],["The buyer books a slot from a link with the location pin|Buyer","Reminders go out a day and two hours before|System","A 3-question feedback form follows the visit|System"],"Many calls, many no-shows","Booked and reminded",[18000,1500,3,"Workflow","Low"]],
+  ["re-calls","Call tracking with number masking","Clients stay with the firm, and every call is measurable",["Agents use personal phones|Agent","!When an agent leaves, the clients leave with them"],["Agents call through virtual numbers that hide both sides|System","Every call is recorded and logged against the lead|System","You see calls per agent and per lead|Owner"],"Invisible","Every call on record",[20000,2500,4,"Telephony","Low"]],
+  ["re-summary","AI call notes and summaries","Every call is summarised: budget, BHK, area, objections and next step",["Notes are scribbled or not taken|Agent","!Key details are lost before the visit"],["Calls are transcribed, including Hindi and regional mixes|AI","AI writes a summary with budget, BHK, area, objections and next step|AI","The summary is saved to the CRM and sent to the agent|System"],"Next day, if asked","2 minutes after the call",[35000,3000,8,"AI voice","High"]],
+  ["re-bot","WhatsApp qualifier bot","Night and weekend leads are qualified and booked",["!Leads at night wait until the next morning","By then, the buyer has moved on|Buyer"],["A bot asks budget, area, BHK, timeline and loan need|AI","It shares matching options from your inventory|AI","It books a visit and hands hot leads to an agent|System"],"Next morning","Answered at once",[40000,3500,9,"AI chat","Medium"]],
+  ["re-match","Property matching and shortlists","A ranked shortlist in minutes, not hours",["The agent searches listings by memory and Excel|Agent","!Good options are missed; shortlists take hours"],["The buyer's needs are matched against all inventory|System","A ranked shortlist goes out as a WhatsApp carousel or PDF|System","New matches are sent as inventory changes|System"],"Hours","Minutes",[35000,2500,7,"Workflow","Medium"]],
+  ["re-voice","AI voice agent for new and cold leads","Five times the calling, without more telecallers",["Telecallers can call only so many leads a day|Telecaller","!Cold leads are never called back"],["A voice agent calls new and cold leads in Hindi or the local language|AI","It qualifies and books visits|AI","Serious buyers are handed to a human at once|System"],"Most leads never called","Every lead called",[90000,8000,20,"AI voice agent","High"]]]],
+ ["re-mkt","Marketing","Listings out the same day, ads that pay","marketing",[
+  ["re-content","AI listing descriptions and posts","Listings go live the same day, in English, Hindi and the local language",["Descriptions are typed one by one|Agent","!Listings wait days for content"],["Fill a short form with the property details|Agent","AI writes the listing, WhatsApp blurb and social posts|AI","The RERA number is added automatically|System"],"Days","Same day",[18000,1500,3,"AI content","Medium"]],
+  ["re-broadcast","New inventory broadcasts to past buyers","Old leads come back for new stock",["!New listings are shared only with a few remembered clients","Past enquiries are forgotten|Agent"],["New or price-dropped inventory is matched to buyers who opted in|System","Each buyer gets only what fits their budget and area|System","Replies go straight to the agent|System"],"Rarely","On every new listing",[15000,1500,3,"Workflow","Low"]],
+  ["re-reviews","Google reviews and referral requests","More trust and more free leads",["!Happy clients are rarely asked for a review or referral"],["After a closing, a review and referral request goes out|System","Referrals are thanked and tracked|System"],"Rarely","After every deal",[12000,1000,2,"Workflow","Low"]],
+  ["re-reels","Property reels and short videos","More reach on Instagram and YouTube without shooting every flat",["!Videos are made only for a few listings, if at all"],["Listing photos become short reels with captions and voice-over|AI","Videos are ready to post from your library|System","Each one links back to the enquiry form|System"],"Rarely","For every listing",[30000,2500,6,"AI content","Medium"]],
+  ["re-campaign","Campaign and portal spend tracking","Cut the portals and ads that don't bring bookings",["!Portal packages renew on habit, not results","Ad spend is checked only as a total|Owner"],["Cost per lead, per visit and per booking is shown by portal and campaign|System","A monthly report goes to the owner|System"],"Guesswork","Monthly report",[30000,2000,6,"Reporting","Low"]],
+  ["re-microsite","Project and locality landing pages","Your own leads instead of buying shared ones",["!Every lead comes from portals, shared with other brokers"],["A landing page per project or locality with RERA details|System","Leads from it flow straight into your CRM|System","A WhatsApp button starts the conversation|System"],"Shared leads only","Your own leads",[35000,2000,8,"Website","Low"]]]],
+ ["re-list","Listings and inventory","Every agent can sell everything, with no dead listings","listings",[
+  ["re-intake","Owner listing intake form","Faster listings, with papers checked up front",["Owners share details and photos over several calls|Agent","!Missing papers surface only when a buyer is ready"],["The owner fills a form with photos, papers and expected price|Owner","The listing is created automatically|System","Missing documents are flagged and chased|System"],"Days of calls","One form",[18000,1000,3,"Workflow","Low"]],
+  ["re-stale","Stale listing check","No sold or rented listings shown to buyers",["!Buyers are shown flats that were sold weeks ago"],["Every 15 days owners get 'Still available? Same price?' with Yes/No buttons|System","Listings update or archive from the answer|System"],"Often out of date","Checked every 15 days",[15000,1000,3,"Workflow","Low"]],
+  ["re-inventory","Central inventory database","One live list of every project and listing for every agent",["Inventory sits in Excel files and agents' phones|Agent","!Agents sell only what they personally know"],["All projects and listings in one database with price, BHK, area and photos|System","Agents see it on their phones|Agent","Status changes show up for everyone|System"],"Scattered","One live list",[40000,3000,9,"Mobile app","Low"]],
+  ["re-pricesheet","Developer price sheets read by AI","Hours of copying saved on every launch",["Price sheets arrive as PDFs, Excel and WhatsApp messages|Developer","!Someone retypes them, with mistakes"],["AI reads the sheet and fills the inventory database|AI","A person checks and approves|Agent"],"Hours per launch","Minutes",[35000,2500,7,"AI documents","Medium"]],
+  ["re-portal","Post once to every portal","One entry, many places",["!Each listing is typed again on every portal"],["The listing is pushed from your database to portals and your website|System","Updates and removals sync the same way|System"],"Typed many times","Entered once",[30000,2000,7,"Integration","Low"]]]],
+ ["re-dev","Developer and CP relations","Source disputes won, offers always current","developer",[
+  ["re-register","Lead registration with developers","Proof that the client is yours, so the commission is too",["Clients are registered by email when someone remembers|Agent","!Source disputes are lost without proof"],["One click sends the registration to the developer|Agent","The acknowledgement and time are saved|System","You are alerted before a registration expires|System"],"Often lost","Recorded with proof",[30000,2000,6,"Workflow","Low"]],
+  ["re-offers","Daily digest of launches and offers","Agents pitch the latest offers without reading 50 groups",["Offers are buried in developer WhatsApp groups and emails|Agent","!Agents pitch old prices"],["AI reads forwarded messages and emails|AI","A daily digest of launches, offers and price changes goes to the team|System"],"Missed","Daily digest",[25000,2000,5,"AI summary","Medium"]]]],
+ ["re-txn","Transactions and documents","No deal stalls over one missing paper","docs",[
+  ["re-deal","Deal tracker with reminders","Every deal moves from token to possession on time",["Deal status lives in the agent's head|Agent","!Deals stall quietly between token and registration"],["Each deal moves through token, agreement, loan, registration and possession|System","Due dates trigger WhatsApp reminders to every party|System","You see every deal's stage at once|Owner"],"Untracked","Every stage dated",[25000,2000,5,"Workflow","Low"]],
+  ["re-kyc","KYC and document checklist","Closings are not held up by one missing paper",["Documents are collected over WhatsApp, in pieces|Agent","!A missing paper delays the closing"],["Each party gets an upload link with their checklist|System","Missing items are tracked and nudged|System","Files are stored securely per deal|System"],"Chased by hand","Tracked to complete",[18000,1500,3,"Workflow","Low"]],
+  ["re-agreement","Agreement drafts from templates","Token receipts, MoUs and rent agreements drafted in minutes",["Agreements are typed from old files|Agent","!Names and amounts are copied wrong"],["Your lawyer-checked templates are filled from deal data|System","A draft is ready to review in minutes|Agent"],"An hour or more","Minutes",[18000,1000,3,"Workflow","Low"]],
+  ["re-rent","Online rent agreements with e-stamp","Rentals closed without office visits",["Tenant and owner must meet to sign|Agent","!Police verification is forgotten"],["Rent agreement with e-stamp and e-sign online|System","A police verification link is sent to the tenant|System"],"Office visits","Signed online",[20000,1500,4,"Integration","Low"]],
+  ["re-loan","Home-loan handoff to partners","Faster closings and extra referral income",["!Loan needs are passed on verbally, then forgotten"],["The buyer's loan need goes to your partner bank or DSA|System","Loan status is tracked in the deal|System","Referral fees are recorded|System"],"Untracked","Tracked to disbursal",[15000,1000,3,"Workflow","Low"]]]],
+ ["re-fin","Finance and commission","Every commission invoiced and chased","finance",[
+  ["re-invoice","Commission invoices on milestones","Invoices go out the day a deal hits its milestone",["!Invoices are raised late, when someone remembers"],["An invoice with GST and RERA number is raised on the milestone|System","It is sent with a payment link|System"],"Weeks late","Same day",[18000,1500,3,"Workflow","Low"]],
+  ["re-remind","Payment reminders","Faster cash, fewer awkward calls",["!The owner calls clients again and again about dues"],["Reminders with a payment link at 7, 15 and 30 days|System","Overdue accounts are flagged for a call|Owner"],"Manual chasing","On schedule",[12000,1000,2,"Workflow","Low"]],
+  ["re-payout","Developer payout tracker","Recover commissions stuck for 30 to 120 days",["Payouts are tracked in Excel, if at all|Accountant","!Some commissions are never claimed"],["Each booking shows slab, milestone, invoice, received, TDS and clawback risk|System","You are alerted when a payout is overdue|System"],"Often forgotten","Tracked to receipt",[35000,2500,7,"Reporting","Low"]],
+  ["re-split","Agent incentives and co-broker splits","No month-end arguments over who gets what",["Incentives are worked out by hand|Owner","!Mistakes lead to disputes"],["Each agent's incentive and co-broker share is calculated from closed deals|System","A statement goes to each person|System"],"Disputes","Calculated by rule",[30000,2000,6,"Workflow","Low"]],
+  ["re-tds","TDS reconciliation","Claim every rupee of TDS credit",["!TDS deducted by developers is rarely matched to 26AS"],["Each quarter, TDS is matched to Form 26AS and AIS|System","Gaps are flagged for follow-up|Accountant"],"Rarely checked","Every quarter",[30000,2000,6,"Workflow","Low"]]]],
+ ["re-hr","HR and team","Telecallers coached with facts, new agents productive fast","hr",[
+  ["re-tcdash","Telecaller performance dashboard","Coach the team with facts, daily",["!You ask each telecaller how the day went"],["Calls, talk time, visits booked and bookings per agent|System","A daily summary on WhatsApp|System"],"Guesswork","Daily numbers",[25000,1500,5,"Reporting","Low"]],
+  ["re-checkin","Field check-in at site visits","Proof that visits happened, which also helps payout claims",["!Visits are reported verbally"],["Agents check in with location at the site|Agent","The visit is linked to the lead|System"],"Unverified","Location-proofed",[18000,1500,3,"Mobile app","Low"]],
+  ["re-hire","Telecaller hiring pipeline","Seats filled faster in a high-churn job",["!Hiring takes weeks of calls and walk-ins"],["Job posts lead to a WhatsApp screening form|System","Shortlisted people book interview slots themselves|Applicant"],"Weeks","Days",[15000,1000,3,"Workflow","Low"]],
+  ["re-kbot","Project knowledge bot for agents","New agents productive in days, not weeks",["!New agents keep asking seniors about prices and specs"],["Agents ask a WhatsApp bot about any project|Agent","It answers from your brochures and price sheets|AI"],"Weeks to learn","Answers on demand",[35000,3000,8,"AI chat","Medium"]],
+  ["re-qa","AI call quality scoring","Coaching at scale, call by call",["!You can listen to only a few calls a week"],["Every recorded call is scored against your script|AI","Weak spots are shown per agent|System"],"A few calls","Every call",[30000,3000,6,"AI voice","High"]]]],
+ ["re-care","Customer care and after-sale","Repeat fees and referrals from past clients","care",[
+  ["re-renew","Rent renewal reminders","A repeat fee every 11 months",["!Agreements lapse and owners renew without you"],["At month 9 and 10, owner and tenant are reminded|System","Your renewal service is offered|System"],"Missed","Every renewal",[12000,1000,2,"Workflow","Low"]],
+  ["re-upkeep","Relationship upkeep","Repeat and referral business years later",["!There is no contact after the deal closes"],["Greetings and possession anniversaries|System","A yearly 'thinking of selling or renting?' check|System"],"No contact","All year",[12000,1000,2,"Workflow","Low"]],
+  ["re-complaint","Complaint tickets","Nothing forgotten, every issue closed",["!Complaints sit in WhatsApp chats and are forgotten"],["Each complaint becomes a ticket with an owner and due date|System","It is closed with confirmation|Agent"],"Untracked","Tracked to closure",[15000,1500,3,"Workflow","Low"]],
+  ["re-pm","Property management for owners","A new recurring income line",["!Rent, repairs and owner updates are handled by phone"],["Rent due reminders with UPI links to tenants|System","Repair requests are logged and tracked|System","Owners get a monthly statement|System"],"Phone calls","Monthly statement",[35000,3000,8,"Workflow","Low"]],
+  ["re-nri","Weekly updates for NRI clients","Trust from clients who can't visit",["!NRI clients chase you for updates across time zones"],["A weekly pack with photos, documents and next steps|System","Sent on WhatsApp and email|System"],"On request","Every week",[25000,2000,5,"Workflow","Low"]]]],
+ ["re-mgmt","Management and compliance","The firm on one screen, with no penalties","mgmt",[
+  ["re-rera","RERA and compliance reminders","No lapsed RERA registration, no penalties",["!Renewal and filing dates are tracked from memory"],["Alerts for RERA renewal, GST and TDS dates|System","RERA number checked on every ad|System"],"From memory","Reminded ahead",[12000,1000,2,"Workflow","Low"]],
+  ["re-dash","Owner dashboard","Leads, visits, bookings and commission due in one weekly view",["!Numbers are spread across portals, Excel and agents"],["Leads by source, cost per lead, visits and bookings|System","Commission earned and receivable|System","A weekly view on your phone|Owner"],"Five phone calls","One screen",[40000,3000,8,"Reporting","Low"]],
+  ["re-consent","Consent and DND handling","DPDP and TRAI compliant, with no WhatsApp bans",["!Leads are messaged without recorded consent"],["Consent is captured at every lead source|System","Opt-outs are honoured in every channel|System","Numbers are DND-checked before calls|System"],"At risk","Compliant",[30000,2000,6,"Workflow","Low"]]]],
+ ["re-comm","Commercial leasing","Renewals won and proposals in hours","commercial",[
+  ["re-lease","Lease expiry tracker","Win renewals and relocations",["!Lease ends are noticed when the client is already looking"],["Every client's lease end, escalation and lock-in is tracked|System","Renewal talks start 9 to 12 months ahead|System"],"Too late","A year ahead",[15000,1000,3,"Workflow","Low"]],
+  ["re-deck","AI options deck for occupiers","Proposals in hours, not days",["!Option decks take days of copying photos and rents"],["Requirement in, matching buildings out|AI","A deck with photos, rents and a map is ready to edit|System"],"Days","Hours",[35000,2500,7,"AI content","Medium"]]]]
+]);
+
+const CLINICS=buildIndustry({id:"clinics",name:"Clinics, Hospitals & Labs",short:"Healthcare",
+ tones:["#2b6f75","#9fd0c8","#d98b6a"],
+ eyebrow:"For clinics, nursing homes and diagnostic labs",
+ blurb:"Every call answered, every no-show reminded, every report delivered on time. Clinical decisions stay with your doctors.",
+ stories:"Here is one Front desk automation on a real morning.",
+ story:{when:"Monday morning",label:"Example: a 7:05 AM booking request becomes a delivered report",steps:[
+  ["7:05 AM","Booking request before opening","A patient WhatsApps to book a blood test. The front desk opens at 9.","bad"],
+  ["7:05 AM","Bot offers slots","Home collection at 8 AM is booked in two taps."],
+  ["7:06 AM","Instructions sent","Fasting rules and what to keep ready, in the patient's language."],
+  ["2:10 PM","Report delivered","Signed off by the pathologist and sent on WhatsApp as a PDF.","good"]],
+  foot:"Without it, the patient books with the lab that replied first."}},[
+ ["cl-front","Front desk and patient access","Bookings around the clock, fewer no-shows","frontdesk",[
+  ["cl-book","WhatsApp booking bot","Patients book 24x7 in English or their language",["Patients call during busy hours|Patient","!Calls go unanswered; patients book elsewhere"],["A WhatsApp bot shows doctors, tests and open slots|System","The patient picks a slot in a few taps|Patient","The booking lands in your schedule|System"],"Office hours only","24x7",[40000,3500,9,"AI chat","Medium"]],
+  ["cl-remind","Reminders and one-tap reschedule","Fewer no-shows and refilled slots",["!Patients forget; slots go empty","Staff call to confirm, if time allows|Front desk"],["Confirmation and reminders go out on WhatsApp|System","Patients reschedule or cancel with one tap|Patient","Freed slots are offered to others|System"],"Empty slots","Slots refilled",[15000,1500,3,"Workflow","Low"]],
+  ["cl-prep","Pre-visit instructions","Fewer repeat samples and wasted visits",["!Patients arrive without fasting or documents"],["Instructions per test or procedure go out on booking|System","A reminder the evening before|System"],"Wasted visits","Prepared patients",[12000,1000,2,"Workflow","Low"]],
+  ["cl-reg","Digital registration and e-consent","Faster check-in, with consent ready for DPDP",["Patients fill paper forms at the desk|Patient","!Queues build up and consent records are on paper"],["Patients scan a QR and register on their phone|Patient","Consent is signed digitally and stored|System","ABHA details are captured where used|System"],"Paper forms, queues","Minutes on a phone",[30000,2000,7,"Workflow","Low"]],
+  ["cl-queue","Live queue status on WhatsApp","A calmer waiting room",["!Patients crowd the desk asking 'how long?'"],["Each patient gets their token number|System","Live updates as the queue moves|System"],"Crowded desk","Wait from anywhere",[30000,2000,6,"Workflow","Low"]],
+  ["cl-voice","AI voice agent and missed-call callback","No lost calls at peak hours or after hours",["!Calls at peak hours ring out","Missed callers are never called back|Front desk"],["Missed calls get an automatic callback|System","A voice agent books slots and answers common questions|AI","Anything medical is passed to staff|System"],"Lost calls","Every call answered",[90000,8000,20,"AI voice agent","High"]]]],
+ ["cl-mkt","Marketing and growth","Repeat visits and leads that don't go cold","marketing",[
+  ["cl-leads","Lead capture with instant reply","No ad lead goes cold",["!Ad and website enquiries wait hours for a call"],["Leads from ads and forms flow into one CRM|System","An instant WhatsApp reply with booking options|System"],"Hours","Under a minute",[20000,2000,4,"Workflow and CRM","Low"]],
+  ["cl-nurture","Follow-ups for dental, eye, IVF and surgery plans","More patients go ahead with the plan",["!Patients who ask about a procedure are not followed up"],["A sequence of FAQs, testimonials and EMI options|System","Staff are alerted when the patient replies|System"],"One call","Planned follow-up",[30000,2500,6,"Workflow","Low"]],
+  ["cl-reviews","Google review requests and reply drafts","Better local ranking",["!Happy patients are rarely asked for a review"],["After the visit, a review link goes out|System","AI drafts replies to reviews for staff to approve|AI"],"Rarely","After every visit",[15000,1500,3,"Workflow","Medium"]],
+  ["cl-recall","Recall and repeat-test reminders","Repeat revenue from patients you already have",["!Patients due for a cleaning, eye check or HbA1c are not reminded"],["Rules per service decide who is due|System","Reminders with a booking link go out on time|System"],"Not reminded","On schedule",[30000,2500,6,"Workflow","Low"]],
+  ["cl-referral","Referral volume tracker and report copies","Know which doctors and channels send patients",["!Referral sources are not recorded"],["The referring doctor is captured on booking|System","Reports are copied to them automatically|System","A monthly volume report (volume only, no commissions)|System"],"Unknown","Monthly report",[30000,2000,6,"Reporting","Low"]],
+  ["cl-camps","Health camp and corporate lead capture","Camp footfall turns into visits",["!Camp sign-ups on paper are never followed up"],["People register at the camp by QR|Patient","Follow-ups with booking links go out automatically|System"],"Paper lists","Followed up",[15000,1000,3,"Workflow","Low"]]]],
+ ["cl-doc","Doctor's desk (admin only)","Less paperwork, faster plans and discharges","doctor",[
+  ["cl-scribe","AI scribe for notes and prescriptions","About an hour of typing saved per doctor per day",["!Doctors type notes and prescriptions after every patient"],["The consult audio is turned into a draft note and prescription|AI","The doctor edits and signs|Doctor","Templates fit each specialty|System"],"Hours of typing","Draft ready to sign",[90000,8000,20,"AI voice","High"]],
+  ["cl-estimate","Treatment plan and estimate generator","Faster, consistent quotes for procedures",["!Estimates are written by hand and vary"],["Pick the procedure; the rate card fills the estimate|Doctor","A branded PDF with e-sign and EMI options goes to the patient|System"],"Varies","Minutes",[35000,2500,7,"Workflow","Low"]],
+  ["cl-discharge","Discharge summary first draft","Faster discharges and freed beds",["!Discharge summaries are typed at the last minute"],["A first draft is filled from the case sheet and orders|AI","The doctor reviews and approves|Doctor"],"Hours","Draft in minutes",[40000,3500,9,"AI documents","High"]],
+  ["cl-faq","Report FAQ bot, no medical advice","Fewer 'is this normal?' calls to staff",["!Staff answer the same questions about tests all day"],["A bot answers what a test is, timings and preparation|AI","Medical questions go to the doctor, never answered by the bot|System"],"Constant calls","Answered 24x7",[30000,2500,6,"AI chat","Medium"]]]],
+ ["cl-lab","Lab operations","Reports on time, samples never lost","lab",[
+  ["cl-report","Auto report delivery on sign-off","No staff time spent sending reports",["!Staff send reports one by one on WhatsApp"],["When the pathologist signs off, the report goes to the patient|System","As a PDF and a secure link|System"],"By hand","Instant",[25000,2000,5,"Integration","Low"]],
+  ["cl-homecoll","Home collection routing","More collections per phlebotomist",["!Collections are assigned by phone each morning"],["Bookings are grouped by area and time|System","Each phlebotomist gets a route on their phone|System","Patients get the arrival time|System"],"Phone calls","Planned routes",[45000,3500,10,"Mobile app","Low"]],
+  ["cl-sample","Sample tracking to the hub","Fewer lost samples and disputes",["!Samples from collection centres are tracked on paper"],["Barcodes are scanned at pickup and arrival|Staff","Missing samples raise an alert|System"],"Paper","Scanned at each step",[35000,2500,8,"Mobile app","Low"]],
+  ["cl-critical","Critical value alerts","Faster action on dangerous results",["!Critical results wait in the report queue"],["A flagged result alerts the treating doctor at once|System","A callback list is created for the patient|System"],"Delayed","Immediate",[35000,2500,7,"Integration","Low"]],
+  ["cl-qc","QC log and out-of-range alerts","Audit-ready QC records",["!QC is logged in registers and checked late"],["Daily QC entries go into one log|Staff","Rule-based alerts when values go out of range|System"],"Paper registers","Alerted daily",[30000,2000,6,"Workflow","Low"]],
+  ["cl-tat","Turnaround time monitor","Promises kept to patients and referring doctors",["!Late reports are noticed when patients call"],["Each sample's time is tracked|System","Staff are alerted before the target is missed|System"],"Noticed late","Alerted in time",[20000,1500,4,"Reporting","Low"]]]],
+ ["cl-ward","Ward and inpatients","Fewer clashes and calmer families","ward",[
+  ["cl-bed","Bed board and OT scheduler","Fewer clashes, better bed use",["!Beds and OT slots are tracked on a whiteboard"],["A shared live board of beds and OT slots|System","Alerts for clashes and pending discharges|System"],"Whiteboard","Live board",[40000,3000,9,"Mobile app","Low"]],
+  ["cl-family","Family update messages","Fewer calls to nurses, happier families",["!Families keep calling the ward for updates"],["Admitted, surgery done and discharge time trigger WhatsApp messages|System"],"Constant calls","Updated automatically",[15000,1500,3,"Workflow","Low"]]]],
+ ["cl-bill","Billing, insurance and finance","Faster collections and fewer claim rejections","finance",[
+  ["cl-pay","Payment links and auto reconciliation","Faster collections, less cash handling",["!Payments are matched to bills by hand"],["Bills carry UPI and payment links|System","Payments are matched to bills automatically|System"],"Manual matching","Auto-matched",[18000,1500,3,"Workflow","Low"]],
+  ["cl-tpa","TPA pre-auth packs and claim tracker","Fewer rejections, faster cash",["!Claim documents are assembled by hand; queries are missed"],["A checklist per insurer builds the document pack|System","Claim status and queries are tracked|System"],"Rejections and delays","Tracked to payment",[90000,7000,20,"Workflow and AI","Medium"]],
+  ["cl-b2b","B2B invoices and statements","Corporates, franchisees and hospitals pay on time",["!Monthly B2B bills are compiled by hand"],["Monthly invoices are generated from test logs|System","Statements go out automatically|System"],"Days of work","Day 1 of the month",[18000,1500,3,"Workflow","Low"]],
+  ["cl-books","Sync to Tally or Zoho Books","Clean books, less CA time",["!Billing data is retyped into accounts"],["Daily export from billing to your accounts|System","GST and TDS reports ready|System"],"Retyped","Synced daily",[30000,2000,7,"Integration","Low"]]]],
+ ["cl-pharm","Pharmacy, procurement and equipment","No stock-outs, no surprise breakdowns","procure",[
+  ["cl-stock","Stock, expiry and reorder alerts","No stock-outs, less expiry waste",["!Drugs and reagents run out or expire unnoticed"],["Stock is tracked against use per test|System","Reorder and expiry alerts on WhatsApp|System"],"Surprises","Alerted ahead",[35000,2500,8,"Workflow","Low"]],
+  ["cl-equip","Equipment maintenance and calibration reminders","No surprise breakdowns, NABL-ready",["!AMC and calibration dates are missed"],["One asset list with AMC and calibration dates|System","Reminders before each date|System"],"Missed","Reminded",[12000,1000,2,"Workflow","Low"]]]],
+ ["cl-hr","HR and administration","Correct, quick doctor payouts","hr",[
+  ["cl-payout","Rosters, attendance and visiting doctor payouts","Correct, quick payouts with fewer disputes",["!Visiting doctor shares are worked out by hand each month"],["Attendance and rosters in one place|System","Each doctor's payout is calculated from billing data|System","A statement goes to each doctor|System"],"Days of work","Calculated by rule",[35000,2500,8,"Workflow","Low"]]]],
+ ["cl-quality","Quality, compliance and data protection","Audit-ready and DPDP-ready","lock",[
+  ["cl-compliance","Compliance register","No lapsed licences, audit-ready",["!Licence and NABH/NABL dates are tracked in files"],["One register with BMW and PCPNDT logs|System","Alerts before every renewal|System"],"Files","Alerted ahead",[15000,1000,3,"Workflow","Low"]],
+  ["cl-complaint","Complaint ticketing","Every grievance recorded and closed",["!Complaints are handled verbally and forgotten"],["Each complaint becomes a ticket with a deadline|System","Escalation if it is not closed in time|System"],"Untracked","Tracked to closure",[15000,1500,3,"Workflow","Low"]],
+  ["cl-dpdp","DPDP compliance kit","Ready for the data protection rules",["!Patient consent and data access are not recorded"],["A consent log and role-based access|System","Encrypted backups and a breach plan|System"],"At risk","Compliant",[40000,2500,9,"Workflow","Low"]]]],
+ ["cl-owner","Owner and management","The business on one screen, every day","mgmt",[
+  ["cl-mis","Daily MIS on WhatsApp","See footfall, revenue, collections and TAT without asking",["!You ask staff for numbers every evening"],["Footfall, revenue, collections, TAT, no-shows and lead sources|System","A daily WhatsApp summary and a live dashboard|System"],"Asked daily","Sent daily",[40000,3000,8,"Reporting","Low"]]]]
+]);
+
+const LOGISTICS=buildIndustry({id:"logistics",name:"Logistics & Transport",short:"Logistics",
+ tones:["#c96a2b","#e6b98a","#2a231d"],
+ eyebrow:"For transporters, fleet owners, brokers and 3PLs",
+ blurb:"Bookings, LRs and e-way bills without retyping, trucks visible on one screen, and invoices out the day goods are delivered.",
+ stories:"Here is one Finance automation on a real evening.",
+ story:{when:"Thursday evening",label:"Example: a 6:30 PM delivery becomes a same-day invoice",steps:[
+  ["6:30 PM","Goods delivered in Pune","Usually the paper POD comes back in two weeks, and so does the bill.","bad"],
+  ["6:32 PM","POD photo on WhatsApp","The driver sends a photo. AI reads the LR number and matches the trip."],
+  ["6:33 PM","Customer updated","\"Delivered, POD attached\" goes to the customer automatically."],
+  ["6:40 PM","Invoice raised","GST invoice with the POD attached, created in Tally and sent.","good"]],
+  foot:"Without it, the invoice waits for the paper POD, and your cash waits with it."}},[
+ ["lg-sales","Sales and marketing","Enquiries answered in a minute, quotes in minutes","sales",[
+  ["lg-leads","One inbox for every enquiry","No enquiry lost from IndiaMART, JustDial, calls or WhatsApp",["!Enquiries sit on several phones and portals"],["Every enquiry flows into one CRM|System","An instant WhatsApp reply goes out|System"],"Often lost","Under a minute",[35000,3000,6,"Workflow and CRM","Low"]],
+  ["lg-quote","Rate quotes in minutes","Consistent prices from your lane rate card",["Rate requests come by WhatsApp and email|Customer","!Quotes take hours and vary by who answers"],["AI reads origin, destination, truck type and weight|AI","Price is worked out from rate card, distance, diesel and tolls|System","A reply is drafted for your approval|Owner"],"Hours","Minutes",[40000,3500,9,"AI documents","Medium"]],
+  ["lg-lane","Lane pricing history","Stop underpricing; spot lanes that lose money",["!Past rates live in memory"],["Every quote and trip is logged by lane|System","Last rates, win rate and truck cost show before you quote|System"],"Memory","On screen",[30000,2000,7,"Reporting","Low"]],
+  ["lg-follow","Quote follow-ups and win-back","Revive open quotes and quiet customers",["!Open quotes and quiet customers are forgotten"],["Reminders for open quotes|System","Customers with no orders in 30 days get a message|System"],"Forgotten","Automatic",[15000,1500,3,"Workflow","Low"]],
+  ["lg-tender","Freight tender alerts","Never miss a freight tender",["!Tenders are found after the deadline"],["Keyword alerts from GeM, CPPP and corporate portals|System","A daily digest on WhatsApp|System"],"Missed","Daily",[15000,1500,3,"Reporting","Low"]],
+  ["lg-onboard","Customer onboarding with GST check","Faster onboarding, fewer bad-credit customers",["!GST, KYC and credit terms are collected over weeks"],["An online form verifies GSTIN instantly|System","KYC documents and an e-signed rate agreement|Customer"],"Weeks","A day",[20000,1500,4,"Workflow","Low"]]]],
+ ["lg-cs","Customer service","Fewer 'where is my truck?' calls","service",[
+  ["lg-eta","Automatic ETA and delivery updates","Customers informed at every milestone",["!Customers call for updates; staff call drivers"],["Dispatch message with LR and truck number|System","Updates near key points and destination|System","Delivered, with the POD photo|System"],"Phone calls","Sent automatically",[40000,3500,9,"Integration","Low"]],
+  ["lg-wimt","'Where is my truck' WhatsApp bot","Tracking answered 24x7 without staff",["!Staff answer tracking calls all day"],["The customer sends the LR number|Customer","The bot replies with location, ETA and documents|System"],"All day","Instant",[35000,3000,8,"Integration","Low"]],
+  ["lg-claims","Complaint and damage claim tickets","Nothing forgotten, fewer freight deductions",["!Damage complaints sit in chats"],["Each complaint becomes a ticket with photos and an SLA|System","A weekly summary to the owner|System"],"Untracked","Tracked",[15000,1500,3,"Workflow","Low"]],
+  ["lg-custrep","Customer tracking links and monthly MIS","Key accounts kept with professional reports",["!Corporate customers ask for reports you build by hand"],["A self-serve tracking link per customer|System","A monthly report: trips, on-time %, PODs pending|System"],"By hand","Automatic",[35000,2500,7,"Reporting","Low"]]]],
+ ["lg-ops","Operations and dispatch","Bookings, LRs and e-way bills without retyping","dispatch",[
+  ["lg-order","Orders read from WhatsApp and email","Order entry in seconds, fewer typing errors",["!Orders arrive as messages, Excel and photos and are retyped"],["AI reads the order into your booking sheet|AI","Staff only confirm|Dispatch"],"Minutes each","Seconds",[40000,3500,9,"AI documents","Medium"]],
+  ["lg-source","Market truck sourcing broadcast","Hours of calls cut to minutes, with better rates",["!Dispatch calls broker after broker for a truck"],["The load is posted once to your supplier list|System","A bot collects rates and truck numbers|System","Offers are ranked in one sheet|System"],"Hours of calls","Minutes",[40000,3000,9,"Workflow","Medium"]],
+  ["lg-verify","Vehicle and driver verification","Stop fraud and uninsured trucks",["!Truck papers and licences are checked by eye, if at all"],["Truck and licence numbers are checked against Vahan and Sarathi|System","Insurance, permit, fitness and licence validity confirmed|System"],"By eye","Verified online",[20000,2000,4,"Integration","Low"]],
+  ["lg-lr","LR and e-way bill from one entry","No retyping, fewer GST penalties",["!LR, e-way bill and Part-B are typed separately"],["One booking entry creates the LR PDF|System","The e-way bill is generated and Part-B updated|System"],"Typed three times","Entered once",[45000,3500,10,"Integration","Low"]],
+  ["lg-ewb","E-way bill expiry alerts","No penalties on delayed trips",["!Bills expire on delayed trucks"],["Alerts before an e-way bill expires|System","The extension is prepared|System"],"Penalties","Alerted ahead",[15000,1500,3,"Integration","Low"]],
+  ["lg-loadproof","Loading and unloading photo proof","Evidence ready in shortage and damage disputes",["!Loading proof is missing when a dispute starts"],["Geo-tagged photos, seal number and weight slip on a phone|Loader","Attached to the LR automatically|System"],"No proof","Proof on every LR",[20000,1500,4,"Mobile app","Low"]],
+  ["lg-track","All trucks on one screen with alerts","One screen instead of 50 calls",["!Own and hired trucks are tracked by calling drivers"],["Own GPS, SIM and FASTag tracking in one view|System","Alerts for long stops, route changes and late ETAs|System"],"50 calls","One screen",[45000,4000,10,"Integration","Low"]],
+  ["lg-checkcall","AI voice check calls to drivers","Status calls happen, even at night",["!Dispatch staff call drivers for status all day"],["A voice agent calls drivers in Hindi or the local language|AI","Answers and problems are logged|System"],"Staff calls","Automatic calls",[90000,8000,20,"AI voice agent","High"]],
+  ["lg-ptl","Load planning for part loads","Fewer trucks per day, higher fill",["!Part loads are planned by hand at the hub"],["Consignments are assigned to trucks by weight, volume and route|AI","The plan is ready for the hub team|System"],"Hours","Minutes",[90000,7000,20,"Optimisation","High"]],
+  ["lg-return","Return load alerts","Fewer empty return trips",["!Trucks wait a day or two for a return load"],["When a truck nears unloading, open orders near that city are listed|System","The load is posted on load apps|System"],"Empty returns","Planned ahead",[35000,2500,8,"Workflow","Low"]]]],
+ ["lg-fleet","Fleet, maintenance and procurement","No trucks stopped, no fuel leaks","fleet",[
+  ["lg-docs","Vehicle document renewals","No trucks stopped or fined at check posts",["!Insurance, permit and fitness expire unnoticed"],["A register per truck pulled from Vahan|System","Reminders 30, 15 and 3 days before expiry|System"],"Fines","Reminded ahead",[15000,1500,3,"Integration","Low"]],
+  ["lg-challan","Traffic challan alerts","Fines paid before they become court cases",["!Challans pile up unseen"],["Weekly check of pending e-challans per truck|System","Each is assigned to the driver|System"],"Unseen","Weekly",[15000,1500,3,"Integration","Low"]],
+  ["lg-pm","Preventive maintenance","Fewer breakdowns on the road",["!Service is done when something breaks"],["Service due by kilometres or days|System","Job cards on a phone and history per truck|Mechanic"],"After breakdowns","On schedule",[35000,2500,8,"Mobile app","Low"]],
+  ["lg-tyre","Tyre tracking by serial","Catch early failures in a top cost line",["!Tyre life and claims are not tracked"],["Each tyre tracked: fitment, km, rotation, retread and claims|System"],"Untracked","Every tyre",[35000,2500,8,"Mobile app","Low"]],
+  ["lg-fuel","Fuel efficiency and theft checks","Stop small diesel leaks that add up",["!Mileage is checked only when bills look high"],["Mileage per trip from fuel cards and GPS km|System","Trips below the norm are flagged|System"],"Rarely","Every trip",[35000,2500,8,"Reporting","Low"]],
+  ["lg-util","Fleet utilisation report","See trucks to sell or redeploy",["!Idle days per truck are unknown"],["Days running vs idle, km and revenue per truck|System","A weekly WhatsApp report|System"],"Unknown","Weekly",[18000,1500,3,"Reporting","Low"]],
+  ["lg-spares","Spares and tyre purchase approvals","Controlled spend, no inflated bills",["!Purchases are approved by phone without price history"],["Requests are raised on a phone|Mechanic","You approve on WhatsApp with past vendor prices shown|Owner"],"Unchecked","Approved with prices",[15000,1000,3,"Workflow","Low"]]]],
+ ["lg-wh","Warehouse and 3PL","Accurate stock and bills on day one","warehouse",[
+  ["lg-wms","Barcode receiving, picking and dispatch","Stock accuracy and faster picks",["!Stock is tracked on paper and Excel"],["Phone scanning for GRN, bin location and pick lists|Staff","Dispatch is scanned out|Staff"],"Paper","Scanned",[45000,3500,10,"Mobile app","Low"]],
+  ["lg-stockrep","Daily client stock reports","Fewer client calls, a professional look",["!Clients call for stock positions"],["A daily stock, ageing and movement report per client|System"],"On request","Daily",[15000,1500,3,"Reporting","Low"]],
+  ["lg-storebill","Storage and handling billing","No missed charges, bills on day one",["!Monthly bills are worked out by hand"],["Pallets or sq ft, inbound, outbound and extra services counted|System","The bill is pushed to Tally or Zoho Books|System"],"Missed charges","Day 1",[35000,2500,8,"Workflow","Low"]],
+  ["lg-ordersync","Marketplace order sync","No manual order downloads",["!Orders are downloaded and uploaded by hand"],["Orders flow from marketplaces or client ERP into the warehouse system|System","Labels and status flow back|System"],"Manual","Synced",[40000,3500,9,"Integration","Low"]]]],
+ ["lg-lm","Last-mile delivery","More drops per rider, no cash leaks","lastmile",[
+  ["lg-route","Route planning and rider allocation","More drops per rider, less fuel",["!Routes are planned by the supervisor's judgement"],["Daily routes optimised by address, slot and capacity|System","Each rider gets their route|System"],"By judgement","Optimised",[40000,3500,9,"Optimisation","Medium"]],
+  ["lg-ndr","Failed delivery confirmation bot","Fewer wasted re-attempts",["!Riders return with failed deliveries again and again"],["Before a re-attempt, the customer confirms time or address|System","Reasons are logged|System"],"Wasted trips","Confirmed first",[35000,3000,8,"Workflow","Low"]],
+  ["lg-cod","COD cash reconciliation","Stop cash leakage",["!COD collected vs deposited is checked loosely"],["Rider-wise COD collected vs remitted, daily|System","Alerts for short cash; UPI links at the door|System"],"Loose","Daily",[18000,1500,3,"Workflow","Low"]],
+  ["lg-epod","Digital proof of delivery","Proof without paper",["!Paper PODs get lost"],["OTP, photo or signature captured on the rider's phone|Rider","Sent to the client automatically|System"],"Paper","Instant",[35000,2500,8,"Mobile app","Low"]]]],
+ ["lg-fin","Finance and accounts","Invoices the day goods are delivered","finance",[
+  ["lg-pod","POD photo to invoice","Bills go out the day of delivery, not weeks later",["!Invoices wait for the paper POD"],["The POD photo arrives on WhatsApp|Driver","AI reads the LR number, matches the trip and flags shortages|AI","A GST invoice with the POD is created in Tally or Zoho|System"],"Weeks","Same day",[45000,4000,10,"AI documents","Medium"]],
+  ["lg-collect","Collections reminders","Fewer days of credit, less chasing",["!The owner chases payments personally"],["Reminders at due date, +7, +15 and +30 with invoice and POD|System","An ageing report and payment link|System"],"Manual","On schedule",[15000,1500,3,"Workflow","Low"]],
+  ["lg-truckpay","Market truck balance payments","No double or wrong payments",["!Balances are worked out by hand after each POD"],["Balance = freight minus advance, shortage and detention|System","TDS applied; payout ready for approval|Owner"],"Errors","Calculated",[35000,2500,8,"Workflow","Low"]],
+  ["lg-trip","Trip settlement and driver khata","Stop cash leakage, settle faster",["!Driver expenses are settled from crumpled bills"],["Bill photos are read by OCR|AI","Advance vs expenses settles into the driver khata|System"],"Crumpled bills","Settled",[35000,2500,8,"AI documents","Medium"]],
+  ["lg-diesel","Diesel and FASTag reconciliation","Catch misuse and wrong toll charges",["!Fuel and toll statements are never matched to trips"],["Statements are matched to trips|System","Charges with no trip, or double tolls, are flagged|System"],"Never checked","Every trip",[35000,2500,8,"Reporting","Low"]],
+  ["lg-audit","Freight bill audit for brokers","Stop carrier overbilling",["!Carrier bills are checked by eye"],["AI reads each bill|AI","It is checked against rate card, detention rules and POD|System"],"By eye","Every bill",[40000,3500,9,"AI documents","Medium"]],
+  ["lg-accounts","Bank reconciliation and returns prep","Fewer CA hours, on-time filings",["!Books are cleaned up at filing time"],["Bank feeds reconciled in Tally or Zoho|System","GST and TDS returns prepared for your CA|System"],"Last minute","Ready on time",[18000,1500,3,"Workflow","Low"]]]],
+ ["lg-hr","HR and drivers","Drivers hired, verified and paid fairly","hr",[
+  ["lg-dhire","Driver hiring bot","Seats filled faster in the driver shortage",["!Hiring is by word of mouth"],["Job posts on WhatsApp groups and job apps|System","A bot screens licence type, experience and routes|System"],"Slow","Screened automatically",[15000,1000,3,"Workflow","Low"]],
+  ["lg-donboard","Driver onboarding with licence check","Stop fake licences",["!Licences are photocopied, not verified"],["Licence verified against Sarathi; Aadhaar e-KYC|System","Bank details and documents stored|System"],"Photocopies","Verified",[18000,1500,3,"Integration","Low"]],
+  ["lg-bhatta","Trip allowances and incentives","Fair, fast pay with fewer disputes",["!Bhatta is worked out by hand from trip diaries"],["Trip days and halts calculate bhatta and incentives|System","A payroll sheet for Tally|System"],"Disputes","Calculated",[30000,2000,6,"Workflow","Low"]],
+  ["lg-safety","Driver training and safety scores","Fewer accidents and claims",["!Driver behaviour is unknown until an accident"],["Short lessons in Hindi or the local language on WhatsApp|System","Safety score from harsh braking and speeding|System"],"Unknown","Scored weekly",[30000,2500,7,"Reporting","Low"]]]],
+ ["lg-mgmt","Management","The business on one screen, every morning","mgmt",[
+  ["lg-mis","Daily MIS and morning summary","See the business without calling anyone",["!The owner calls dispatch, accounts and drivers"],["Trips today, idle trucks, PODs pending, bills raised, money due|System","A morning WhatsApp summary and a dashboard|System"],"Many calls","One message",[40000,3000,9,"Reporting","Low"]],
+  ["lg-profit","Trip, lane and customer profitability","Know which customers and lanes lose money",["!Profit is known only at year end"],["Every trip's revenue minus diesel, tolls, driver and hire cost|System","Rolled up by lane and customer|System"],"Year end","Every trip",[40000,3000,9,"Reporting","Low"]]]]
+]);
+
+const INDUSTRIES=[
+ {id:"tiling",name:"Tiling & Waterproofing",short:"Tiling",
+  tones:["#b6532b","#d9a07f","#2b6f75"],
+  eyebrow:"For tiling, waterproofing and flooring contractors",
+  blurb:"From the first missed call to the warranty reminder a year later: every enquiry answered, every site visible from your phone, every bill out on time.",
+  stories:"Here is one Sales automation on a real evening.",
+  story:{when:"Tuesday evening",label:"Example: a missed call at 9:14 PM becomes a booked site visit",steps:[
+   ["9:14 PM","Missed call","A homeowner calls about a damp ceiling. The office is closed.","bad"],
+   ["9:14 PM","WhatsApp reply goes out","\"Sorry we missed you. Can you share a photo of the problem and your location?\""],
+   ["9:16 PM","Photos and location arrive","Terrace leak, about 900 sq ft, saved in your enquiry inbox."],
+   ["9:17 PM","Site visit booked","Saturday 10:30 AM, from your team's calendar. You both get a confirmation.","good"]],
+   foot:"Without it, this customer calls the next contractor."},
+  depts:TILING_DEPT_LIST,prices:TILING_PR},
+ REAL_ESTATE,CLINICS,LOGISTICS
+];
+const TOOLS=["WhatsApp Business","Google Sheets","Google Calendar","Gmail","Zoho","Tally","UPI payment links","Instagram","Facebook","Google Business Profile","AI voice","AI vision"];
+const FAQ=[
+ ["Do I need to buy new software?","Usually not. Automations are built on what you already use, such as WhatsApp Business, Google Sheets, Tally or Zoho. If a new tool is needed, you will know before anything is built, and its charges are paid directly by you."],
+ ["Are these prices final?","No. They are indicative, based on what freelancers in India charge for similar work. Automations built together share setup work, so the final quote is often lower. Your price is confirmed only after we discuss your selection."],
+ ["How long does it take?","Each automation shows its build days in the estimate. Several are built in parallel, so delivery runs in phases: the first automations go live while the rest are being built."],
+ ["What happens after I submit?","We review your selection and your notes, then talk it through with you before anything is built. Submitting does not commit you to anything."],
+ ["My industry is not listed. Can you still help?","Yes. Write what your business does and which tasks take up your time in the box above, and submit. More industries are being added to this page."]
+];
+
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-const all=AREAS.flatMap(a=>a.items.map(i=>Object.assign({},i,{area:a})));
+const IND=Object.fromEntries(INDUSTRIES.map(d=>[d.id,d]));
+const all=INDUSTRIES.flatMap(d=>d.depts.flatMap(a=>a.items.map(i=>Object.assign({},i,{area:a,ind:d,p:d.prices[i.id]}))));
 const byId=Object.fromEntries(all.map(i=>[i.id,i]));
+if(Object.keys(byId).length!==all.length)console.warn("Duplicate automation ids across industries");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const SUBMIT_URL="https://iyqbvkzufqdmshdnyaer.supabase.co/functions/v1/checklist-submit";
 const mob=()=>matchMedia("(max-width:1000px)").matches;
-let picks=[];try{const s=JSON.parse(localStorage.getItem("am-picks")||"[]");if(Array.isArray(s))picks=s.filter(id=>byId[id])}catch(e){}
-let sid=null;try{sid=localStorage.getItem("am-sid")}catch(e){}
-if(!sid){sid="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("am-sid",sid)}catch(e){}}
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let picks=[];try{const s=JSON.parse(store.get("am-picks","[]"));if(Array.isArray(s))picks=s.filter(id=>byId[id])}catch(e){}
+let sid=store.get("am-sid",null);
+if(!sid){sid="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);store.set("am-sid",sid)}
+let ind=null;
 const ext=()=>$("#extra").value.trim();
-const payload=()=>{const o={sid,items:picks.slice(),titles:picks.map(id=>byId[id].t),extra:ext().slice(0,1500),at:new Date().toISOString()};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const pickedInds=()=>INDUSTRIES.filter(d=>picks.some(id=>byId[id].ind===d));
+const payload=()=>{const ins=pickedInds();const o={sid,industry:ins.map(d=>d.name).join(" | ")||(ind?ind.name:"Not listed"),industries:ins.map(d=>d.id),items:picks.slice(),titles:picks.map(id=>byId[id].t),extra:ext().slice(0,1500),at:new Date().toISOString()};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 if(matchMedia("(hover:none)").matches)document.querySelectorAll(".hv").forEach(h=>h.textContent="Tap");
+const tileIcon=(d,cls)=>{const s=el("span",cls||"im");s.style.setProperty("--a",d.tones[0]);s.style.setProperty("--b",d.tones[1]);s.style.setProperty("--c",d.tones[2]);for(let i=0;i<4;i++)s.append(el("b"));return s};
 
 /* hero wall */
 const wall=$("#wall");const tones=["#e7d8c4","#dcc6aa","#efe3d3","#d4b494","#e3cfb6","#c98f6b","#ead9c2"];
 function buildWall(){const W=wall.clientWidth;const c=Math.max(8,Math.round(W/62));const r=Math.max(3,Math.round(wall.clientHeight/62));wall.style.setProperty("--c",c);wall.style.gridTemplateRows=`repeat(${r},1fr)`;wall.replaceChildren();let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   for(let y=0;y<r;y++)for(let x=0;x<c;x++){const i=el("i");i.style.setProperty("--t",tones[Math.floor(rnd()*tones.length)]);i.style.setProperty("--d",((x+y)*45)+"ms");if(rnd()<.07)i.className="a";wall.append(i)}}
-/* live story */
-(()=>{const st=$("#story");if(!st)return;const lis=[...st.querySelectorAll("li")];let t=[];
-  const go=()=>{t.forEach(clearTimeout);t=[];st.classList.remove("done");lis.forEach(l=>l.classList.remove("in"));st.querySelector("ol").style.setProperty("--p","0%");
-    if(RM){lis.forEach(l=>l.classList.add("in"));st.classList.add("done");st.querySelector("ol").style.setProperty("--p","100%");return}
-    lis.forEach((l,i)=>t.push(setTimeout(()=>{l.classList.add("in");st.querySelector("ol").style.setProperty("--p",(i/(lis.length-1)*100)+"%")},400+i*1100)));
-    t.push(setTimeout(()=>st.classList.add("done"),400+lis.length*1100))};
-  $("#sRp").onclick=go;
-  if("IntersectionObserver"in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4});o.observe(st)}else go()})();
-/* tiles seal as you scroll */
 let sealOrder=[];function prepSeal(){const ts=[...wall.children];let s2=11;const r2=()=>(s2=s2*16807%2147483647)/2147483647;sealOrder=ts.map(n=>[r2(),n]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);seal()}
 function seal(){if(RM||!sealOrder.length)return;const h=wall.offsetHeight||1;const p=Math.min(1,Math.max(0,scrollY/(h*.9)));const n=Math.round(p*sealOrder.length*.55);sealOrder.forEach((t,i)=>t.classList.toggle("sl",i<n))}
-addEventListener("scroll",()=>requestAnimationFrame(seal),{passive:true});
-buildWall();prepSeal();let rw;addEventListener("resize",()=>{clearTimeout(rw);rw=setTimeout(()=>{buildWall();prepSeal()},200)});
+let sq=false;addEventListener("scroll",()=>{if(sq)return;sq=true;requestAnimationFrame(()=>{sq=false;seal();$("#nav").classList.toggle("s",scrollY>8)})},{passive:true});
+buildWall();prepSeal();let rw,lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rw);rw=setTimeout(()=>{buildWall();prepSeal()},200)});
+
+/* marquee + faq */
+const mq=$("#mq");[...TOOLS,...TOOLS].forEach(t=>mq.append(el("b",null,t)));
+FAQ.forEach(([q,a])=>{const d=el("div","qa");const b=el("button");b.type="button";b.setAttribute("aria-expanded","false");b.append(el("span",null,q),el("i"));const an=el("div","an");const inner=el("div");inner.append(el("p",null,a));an.append(inner);d.append(b,an);
+  b.onclick=()=>{const o=d.hasAttribute("data-o");d.toggleAttribute("data-o",!o);b.setAttribute("aria-expanded",String(!o))};$("#qas").append(d)});
+
+/* scroll reveal */
+if("IntersectionObserver"in window&&!RM){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});document.querySelectorAll(".rv").forEach(n=>ro.observe(n))}
+else document.querySelectorAll(".rv").forEach(n=>n.classList.add("in"));
+
+/* industry bar */
+$("#liveN").textContent=INDUSTRIES.length+" industries";
+function bar(){const b=$("#ibar");b.replaceChildren();
+  INDUSTRIES.forEach(d=>{const c=el("button","ich");c.type="button";c.setAttribute("aria-pressed",String(ind===d));c.setAttribute("aria-controls","panel");
+    const tx=el("span");tx.append(el("b","n",d.name),el("small",null,d.depts.reduce((a,x)=>a+x.items.length,0)+" automations · "+d.depts.length+" departments"));
+    const go=el("span","go");go.append(el("span",null,ind===d?"Open":"Show"));go.insertAdjacentHTML("beforeend",'<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    c.append(tileIcon(d),tx,go);c.onclick=()=>openInd(d.id,true);b.append(c)});
+  const g=el("a","ich gh");g.href="#extra-box";g.append(el("span","pl","+"));const gt=el("span");gt.append(el("b","n","Your industry"),el("small",null,"Tell us what you do"));g.append(gt);g.onclick=e=>{e.preventDefault();sugg()};b.append(g)}
+function sugg(){const x=$("#extra-box");x.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");setTimeout(()=>$("#extra").focus({preventScroll:true}),RM?0:600)}
+$("#sugg").onclick=e=>{e.preventDefault();sugg()};
+
+function openInd(id,user){const d=IND[id];if(!d)return;const same=ind===d;ind=d;store.set("am-ind",id);bar();$("#ibar").classList.add("done");
+  const nI=$("#navInd");nI.classList.remove("off");const ic=tileIcon(d);ic.id="navIm";$("#navIm").replaceWith(ic);$("#navIndL").textContent=d.name;$("#navIndS").textContent=d.short;
+  const p=$("#panel");
+  if(!same){run++;dept=null;const sd=store.get("am-dept-"+d.id,null);if(d.depts.some(x=>x.id===sd))dept=sd;cur=null;
+    $("#pEy").textContent=d.eyebrow;$("#pTi").textContent=d.name;$("#pBl").textContent=d.blurb;$("#pSt").textContent=d.stories;
+    const n=d.depts.reduce((a,x)=>a+x.items.length,0);
+    p.hidden=false;$("#est").hidden=false;
+    renderStory(d);renderDepts();tabs();list(false);
+    count($("#sA"),n,v=>String(Math.round(v)));count($("#sR"),d.depts.length,v=>String(Math.round(v)));statP();
+    if(dept)showFirst();
+    if(user&&!RM){p.classList.remove("reveal");void p.offsetWidth;p.classList.add("reveal")}}
+  dock();
+  if(user)setTimeout(()=>p.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),RM?0:120)}
+function statP(){if(!ind)return;count($("#sP"),picks.filter(id=>byId[id].ind===ind).length,v=>String(Math.round(v)))}
+
+/* story */
+let stT=[];
+function renderStory(d){const st=$("#story");const ol=$("#sOl");st.setAttribute("aria-label",d.story.label);$("#sWh").textContent=d.story.when;$("#sFt").textContent=d.story.foot;ol.replaceChildren();
+  d.story.steps.forEach(([tm,b,s,c])=>{const li=el("li",c||"");li.append(el("time",null,tm));const dv=el("div");dv.append(el("b",null,b),el("span",null,s));li.append(dv);ol.append(li)});
+  stT.forEach(clearTimeout);st.classList.remove("done");
+  if("IntersectionObserver"in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){playStory();o.disconnect()}},{threshold:.4});o.observe(st)}else playStory()}
+function playStory(){const st=$("#story");const lis=[...st.querySelectorAll("li")];stT.forEach(clearTimeout);stT=[];st.classList.remove("done");lis.forEach(l=>l.classList.remove("in"));
+  if(RM){lis.forEach(l=>l.classList.add("in"));st.classList.add("done");return}
+  lis.forEach((l,i)=>stT.push(setTimeout(()=>l.classList.add("in"),400+i*1100)));stT.push(setTimeout(()=>st.classList.add("done"),400+lis.length*1100))}
+$("#sRp").onclick=playStory;
 
 /* tabs and list */
-let filter="all",cur=null;
-function tabs(){const t=$("#tabs");t.replaceChildren();const mk=(id,n,c)=>{const b=el("button","tab",n);b.type="button";b.setAttribute("aria-pressed",String(filter===id));b.append(el("small",null,String(c)));b.onclick=()=>{filter=id;tabs();list()};t.append(b)};mk("all","All",all.length);AREAS.forEach(a=>mk(a.id,a.name,a.items.length))}
+let dept=null,cur=null,open=false;
+const curDept=()=>ind&&ind.depts.find(x=>x.id===dept);
+function showFirst(){const D=curDept();if(!D)return;const f=D.items[0];open=false;show(byId[f.id],false)}
+function pickDept(id,user){if(!ind)return;dept=id;store.set("am-dept-"+ind.id,id);closeV();renderDepts();tabs();list(user&&!RM);showFirst();
+  if(user)setTimeout(()=>{const n=$("#tabs");const y=n.getBoundingClientRect().top+scrollY-(mob()?56:64)+2;scrollTo({top:y,behavior:RM?"auto":"smooth"})},RM?0:80)}
+function renderDepts(){const g=$("#depts");g.replaceChildren();if(!ind)return;
+  ind.depts.forEach((D,k)=>{const n=D.items.filter(i=>picks.includes(i.id)).length;const b=el("button","dc");b.type="button";b.style.setProperty("--k",k);b.setAttribute("aria-pressed",String(dept===D.id));
+    const ic=el("span","di");ic.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(D.icon||"")+'</svg>';
+    const tx=el("span","dt2");tx.append(el("b",null,D.name),el("small",null,D.items.length+(D.items.length>1?" automations":" automation")),el("em",null,D.win));
+    const pk=el("span","dp"+(n?" on":""),n?String(n):"");pk.setAttribute("aria-label",n+" picked");
+    b.append(ic,tx,pk);b.onclick=()=>pickDept(D.id,true);g.append(b)});
+  $("#pkw").hidden=!dept;$("#tabs").hidden=!dept;$("#dHint").hidden=!!dept}
+function tabs(){const t=$("#tabs");t.replaceChildren();if(!ind||!dept)return;ind.depts.forEach(D=>{const b=el("button","tab",D.name);b.type="button";b.setAttribute("aria-pressed",String(dept===D.id));const n=D.items.filter(i=>picks.includes(i.id)).length;b.append(el("small",null,n?n+"/"+D.items.length:String(D.items.length)));b.onclick=()=>{if(dept!==D.id)pickDept(D.id,false)};t.append(b)});
+  const a=t.querySelector("[aria-pressed=true]");if(a)t.scrollLeft=a.offsetLeft-t.clientWidth/2+a.clientWidth/2}
 const CK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function list(){const box=$("#items");const v=$("#vwr");if(box.contains(v))$(".pk").append(v);box.replaceChildren();
-  AREAS.filter(a=>filter==="all"||a.id===filter).forEach(a=>{const g=el("div","grp");const h=el("div","gh");const l=el("div");l.append(el("h3",null,a.name));h.append(l);
+let popId=null;
+function list(intro){if(!ind||!dept){$("#items").replaceChildren();return}const box=$("#items");const v=$("#vwr");if(box.contains(v))$(".pk").append(v);box.replaceChildren();box.classList.toggle("intro",!!intro);if(intro)setTimeout(()=>box.classList.remove("intro"),2200);let k=0;
+  ind.depts.filter(a=>a.id===dept).forEach(a=>{const g=el("div","grp");const h=el("div","gh");h.append(el("h3",null,a.name));
     const on=a.items.every(i=>picks.includes(i.id));const tb=el("button",null,on?"Clear area":"Select all");tb.type="button";tb.onclick=()=>{a.items.forEach(i=>{const has=picks.includes(i.id);if(on&&has)picks=picks.filter(x=>x!==i.id);if(!on&&!has)picks.push(i.id)});commit()};h.append(tb);g.append(h);
-    a.items.forEach(r=>{const it=byId[r.id];const sel=picks.includes(it.id);const d=el("div","it"+(sel?" on":"")+(cur&&cur.id===it.id?" f":""));d.dataset.id=it.id;
+    a.items.forEach(r=>{const it=byId[r.id];const sel=picks.includes(it.id);const d=el("div","it"+(sel?" on":"")+(cur&&cur.id===it.id?" f":"")+(popId===it.id?" pop":""));d.dataset.id=it.id;d.style.setProperty("--i",Math.min(k++,14));
       const hit=el("button","hit");hit.type="button";hit.setAttribute("aria-label","See how "+it.t+" changes your process");
       const ck=el("button","ck");ck.type="button";ck.innerHTML=CK;ck.setAttribute("aria-pressed",String(sel));ck.setAttribute("aria-label",(sel?"Remove ":"Select ")+it.t);
       const tx=el("div");tx.append(el("strong",null,it.t),el("span","gn",it.gain));
       const vw=el("button","vw","How it changes");vw.type="button";
       d.append(ck,tx,vw,hit);
-      ck.onclick=e=>{e.stopPropagation();tog(it.id)};
+      ck.onclick=e=>{e.stopPropagation();tog(it.id,ck)};
       const tapV=()=>{if(mob()&&open&&cur&&cur.id===it.id){closeV();return}open=true;show(it,mob())};hit.onclick=tapV;vw.onclick=e=>{e.stopPropagation();tapV()};
       let hv;d.onmouseenter=()=>{if(mob())return;clearTimeout(hv);hv=setTimeout(()=>{if(!cur||cur.id!==it.id)show(it)},140)};d.onmouseleave=()=>clearTimeout(hv);
       g.append(d)});
-    box.append(g)})}
-function tog(id){picks=picks.includes(id)?picks.filter(x=>x!==id):[...picks,id];commit()}
-function commit(){try{localStorage.setItem("am-picks",JSON.stringify(picks))}catch(e){}const v=$("#vwr");$(".pk").append(v);list();dock();est();if(mob()&&open)place(false);if(cur)syncPk()}
+    box.append(g)});popId=null}
+function tog(id,from){const adding=!picks.includes(id);picks=adding?[...picks,id]:picks.filter(x=>x!==id);if(adding){popId=id;if(from)fly(from)}commit()}
+function commit(){store.set("am-picks",JSON.stringify(picks));const v=$("#vwr");$(".pk").append(v);list(false);dock();est();statP();renderDepts();tabs();if(mob()&&open)place(false);if(cur)syncPk()}
+
+/* a small tile flies from the checkbox to your selection */
+function fly(src){if(RM||!src.getBoundingClientRect)return;const a=src.getBoundingClientRect();const n=picks.length;const dk=$(".dk");
+  let tgt=null;const mi=$("#mini").children[Math.min(n,28)-1];
+  if(!dk.classList.contains("off")&&mi&&mi.offsetParent)tgt=mi;else if(!dk.classList.contains("off"))tgt=$("#dN");else tgt=$("#navN");
+  const b=tgt.getBoundingClientRect();const f=el("div","fly");document.body.append(f);
+  const x0=a.left+a.width/2-7,y0=a.top+a.height/2-7,x1=b.left+b.width/2-7,y1=b.top+b.height/2-7;const mx=(x0+x1)/2,my=Math.min(y0,y1)-80;
+  const an=f.animate([{transform:`translate(${x0}px,${y0}px) scale(1.6)`,opacity:.95},{transform:`translate(${mx}px,${my}px) scale(1.1) rotate(90deg)`,opacity:1,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.5) rotate(180deg)`,opacity:.9}],{duration:620,easing:"cubic-bezier(.45,0,.2,1)"});
+  an.onfinish=()=>{f.remove();const c=tgt.closest(".cnt")||(tgt.id==="navN"?tgt:null);if(c){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}}}
 
 let prevE=new Set();
 function est(){const b=$("#eb");b.replaceChildren();let B=0,M=0,D=0;const sel=all.filter(i=>picks.includes(i.id));
-  if(!sel.length){const tr=el("tr","emp");const td=el("td",null,"Tick automations above and the estimate builds here.");td.colSpan=6;tr.append(td);b.append(tr)}
-  sel.forEach(i=>{const p=PR[i.id];B+=p[0];M+=p[1];D+=p[2];const tr=el("tr",prevE.has(i.id)?"":"nw");
+  if(!sel.length){const tr=el("tr","emp");const td=el("td",null,"Choose a department and tick automations above. The estimate builds here.");td.colSpan=6;tr.append(td);b.append(tr)}
+  sel.forEach(i=>{const p=i.p;B+=p[0];M+=p[1];D+=p[2];const tr=el("tr",prevE.has(i.id)?"":"nw");
     [["Automation",i.t,""],["Type",p[3],""],["AI work",p[4],""],["Build",p[2]+" days",""],["Price",inr(p[0]),"r"],["Per month",inr(p[1]),"r"]].forEach(([l,v,c])=>{const td=el("td",c,v);td.dataset.l=l;tr.append(td)});b.append(tr)});
-  prevE=new Set(sel.map(i=>i.id));count($("#tB"),B,inr);count($("#tM"),M,inr);const wk=sel.length?Math.max(1,Math.ceil(Math.max(Math.max(...sel.map(i=>PR[i.id][2])),D*.5)/5)):0;count($("#tD"),wk,n=>{n=Math.round(n);return n?"About "+n+(n>1?" weeks":" week"):"–"});return [B,M]}
+  prevE=new Set(sel.map(i=>i.id));count($("#tB"),B,inr);count($("#tM"),M,inr);const wk=sel.length?Math.max(1,Math.ceil(Math.max(Math.max(...sel.map(i=>i.p[2])),D*.5)/5)):0;count($("#tD"),wk,n=>{n=Math.round(n);return n?"About "+n+(n>1?" weeks":" week"):"–"})}
 function count(e,to,f){const from=+e.dataset.v||0;e.dataset.v=to;if(RM||from===to){e.textContent=f(to);return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/600);e.textContent=f(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+
 /* dock */
-for(let i=0;i<all.length;i++)$("#mini").append(el("i"));
+for(let i=0;i<Math.min(all.length,28);i++)$("#mini").append(el("i"));
 function dock(){const n=picks.length;[...$("#mini").children].forEach((t,i)=>t.classList.toggle("f",i<n));$("#dN").textContent=n+" selected";$("#navN").textContent=n;
-  $("#dS").textContent=n?"About "+inr(picks.reduce((a,id)=>a+PR[id][0],0))+" to build":(ext()?"Plus your notes":"Tick an automation to start");$("#dGo").disabled=!n&&!ext()}
+  $("#dS").textContent=n?"About "+inr(picks.reduce((a,id)=>a+byId[id].p[0],0))+" to build":(ext()?"Plus your notes":(ind?"Tick an automation to start":"Pick your industry to start"));$("#dGo").disabled=!n&&!ext()}
 
 /* viewer */
 let run=0;
 function show(it,sheet){cur=it;document.querySelectorAll(".it.f").forEach(x=>x.classList.remove("f"));const c=document.querySelector(`.it[data-id="${it.id}"]`);if(c)c.classList.add("f");
-  $("#vAr").textContent=it.area.name;$("#vTi").textContent=it.t;$("#vGn").textContent=it.gain;syncPk();
+  $("#vAr").textContent=it.area.name;const h=$("#vTi");h.textContent=it.t;if(!RM){h.classList.remove("sw-in");void h.offsetWidth;h.classList.add("sw-in")}$("#vGn").textContent=it.gain;syncPk();
   place(sheet);play("t",true)}
 function place(scroll){const v=$("#vwr");if(!mob()){v.classList.remove("inl");if(v.parentNode!==$(".pk"))$(".pk").append(v);return}
   const c=cur&&document.querySelector(`.it[data-id="${cur.id}"]`);if(!c||!open){v.classList.remove("inl");return}c.after(v);v.classList.add("inl");if(scroll)setTimeout(()=>c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),60)}
-let open=false;
 function syncPk(){const on=picks.includes(cur.id);const b=$("#vPk");b.textContent=on?"Added to checklist":"Add to my checklist";b.classList.toggle("p",!on);b.classList.toggle("in",on)}
 function closeV(){open=false;$("#vwr").classList.remove("inl");document.querySelectorAll(".it.f").forEach(x=>x.classList.remove("f"))}
-$("#cls").onclick=closeV;$("#scr").onclick=closeV;$("#vPk").onclick=()=>cur&&tog(cur.id);$("#rp").onclick=()=>cur&&play("t",true);
+$("#cls").onclick=closeV;$("#vPk").onclick=e=>{if(!cur)return;const c=document.querySelector(`.it[data-id="${cur.id}"] .ck`);tog(cur.id,picks.includes(cur.id)?null:(c||e.currentTarget))};$("#rp").onclick=()=>cur&&play("t",true);
 $("#sw").onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v&&cur)play(v,false)};
 function draw(m){const st=m==="t"?cur.today:cur.auto;const ol=$("#ns");ol.replaceChildren(el("span","ln"),el("span","lf"));
   st.forEach((s,i)=>{const li=el("li","nd"+(s[2]===1?" bad":""));const dt=el("span","dt",s[2]===1?"!":String(i+1));const tx=el("div","tx",s[0]);if(s[1])tx.append(el("span","who",s[1]));li.append(dt,tx);ol.append(li)});
   $("#tL").textContent=m==="t"?"Today":"With automation";$("#tV").textContent=m==="t"?cur.tToday:cur.tAuto;return [...ol.querySelectorAll(".nd")]}
-function play(m,chain){const id=++run;const ok=()=>id===run;const wt=ms=>new Promise(r=>setTimeout(r,ms));$("#sw").dataset.m=m;$("#fl").dataset.m=m;const ns=draw(m);
+function play(m,chain){if(!cur)return;const id=++run;const ok=()=>id===run;const wt=ms=>new Promise(r=>setTimeout(r,ms));$("#sw").dataset.m=m;$("#fl").dataset.m=m;const ns=draw(m);
   if(RM){ns.forEach(n=>n.classList.add("in","lit"));return}
   (async()=>{if(m==="t"){for(const n of ns){await wt(380);if(!ok())return;n.classList.add("in")}if(chain){await wt(1300);if(ok())play("a",false)}}
     else{const lf=document.querySelector("#ns .lf");for(const n of ns){if(!ok())return;n.classList.add("in");await wt(120)}
       for(const n of ns){if(!ok())return;lf.style.height=(n.offsetTop)+"px";await wt(380);if(!ok())return;n.classList.add("lit")}}})()}
 
 /* submit */
-function openM(){if(!picks.length&&!ext()){location.hash="list";return}rM();$("#md").hidden=false;document.body.style.overflow="hidden"}
+function openM(){if(!picks.length&&!ext()){location.hash=ind?"list":"ind";return}rM();$("#md").hidden=false;document.body.style.overflow="hidden"}
 function closeM(){$("#md").hidden=true;document.body.style.overflow=""}
 $("#bk").onclick=closeM;addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeV()}});
 $("#dGo").onclick=openM;$("#xGo").onclick=()=>{if(!picks.length&&!ext()){$("#extra").focus();return}openM()};
 function rM(){const b=$("#mb");b.replaceChildren(el("h3",null,"Review your checklist"),el("p",null,"Remove anything you no longer need, then submit."));
-  const pl=el("div","pl");AREAS.forEach(a=>{const its=a.items.filter(i=>picks.includes(i.id));if(!its.length)return;pl.append(el("h4",null,a.name));const ul=el("ul");
-    its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.onclick=()=>{tog(i.id);(picks.length||ext())?rM():closeM()};li.append(x);ul.append(li)});pl.append(ul)});
-  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);if(picks.length){const B=picks.reduce((a,id)=>a+PR[id][0],0),M=picks.reduce((a,id)=>a+PR[id][1],0);const t=el("div","mt");t.append(el("span",null,"Indicative total, final quote after we talk"),el("b",null,inr(B)+" + "+inr(M)+"/month"));b.append(t)}
+  const pl=el("div","pl");const multi=true;
+  pickedInds().forEach(d=>{if(multi)pl.append(el("div","ie",d.name));d.depts.forEach(a=>{const its=a.items.filter(i=>picks.includes(i.id));if(!its.length)return;pl.append(el("h4",null,a.name));const ul=el("ul");
+    its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.onclick=()=>{tog(i.id);(picks.length||ext())?rM():closeM()};li.append(x);ul.append(li)});pl.append(ul)})});
+  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);if(picks.length){const B=picks.reduce((a,id)=>a+byId[id].p[0],0),M=picks.reduce((a,id)=>a+byId[id].p[1],0);const t=el("div","mt");t.append(el("span",null,"Indicative total, final quote after we talk"),el("b",null,inr(B)+" + "+inr(M)+"/month"));b.append(t)}
   const a=el("div","ma");const go=el("button","btn p","Submit");go.type="button";const bk=el("button","btn","Keep choosing");bk.type="button";bk.onclick=closeM;
   go.onclick=async()=>{go.disabled=true;go.textContent="Submitting…";const u=SUBMIT_URL+"?d="+payload();let sent=false;
     try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);const r=await fetch(u,{cache:"no-store",signal:ctl.signal});clearTimeout(tm);sent=r.ok}catch(e){sent=false}done(sent)};
   a.append(go,bk);b.append(a)}
 function done(sent){const b=$("#mb");b.replaceChildren();const ok=el("div","ok");const w=el("div","okw");for(let i=0;i<9;i++){const t=el("i");t.style.animationDelay=(i*70)+"ms";w.append(t)}ok.append(w);
-  if(sent)ok.append(el("h3",null,"Thank you"),el("p",null,"Your checklist has been received. We will start with exactly what you selected."));
-  else{const txt=picks.map(id=>"- "+byId[id].t).join("\n")+(ext()?"\n\nOther processes:\n"+ext():"");ok.classList.add("fail");ok.append(el("h3",null,"Not sent. Your picks are safe"),el("p",null,"We could not reach our server, so nothing was saved yet. Your selection is kept on this device. Check your connection and try again, or copy it and send it to us."),el("pre","fb",txt));
+  if(sent)ok.append(el("h3",null,"Thank you"),el("p",null,"Your checklist has been received. We will review it and get in touch to talk it through."));
+  else{const txt=(pickedInds().length?"Industry: "+pickedInds().map(d=>d.name).join(" | ")+"\n":"")+picks.map(id=>"- "+byId[id].t).join("\n")+(ext()?"\n\nOther processes:\n"+ext():"");ok.classList.add("fail");ok.append(el("h3",null,"Not sent. Your picks are safe"),el("p",null,"We could not reach our server, so nothing was saved yet. Your selection is kept on this device. Check your connection and try again, or copy it and send it to us."),el("pre","fb",txt));
     const rt=el("button","btn p","Try again");rt.type="button";rt.onclick=()=>{rM();$("#mb .ma .btn.p").click()};const cp=el("button","btn","Copy");cp.type="button";cp.onclick=()=>{try{navigator.clipboard.writeText(txt);cp.textContent="Copied"}catch(e){}};const ra=el("div","ma");ra.append(rt,cp);ok.append(ra)}
   b.append(ok);const c=el("button","btn","Close");c.type="button";c.onclick=closeM;b.append(c)}
 
-$("#extra").value=(()=>{try{return localStorage.getItem("am-extra")||""}catch(e){return""}})();
-$("#extra").addEventListener("input",()=>{try{localStorage.setItem("am-extra",$("#extra").value)}catch(e){}dock()});
-addEventListener("resize",()=>{clearTimeout(window._pz);window._pz=setTimeout(()=>place(false),150)});addEventListener("scroll",()=>$("#nav").classList.toggle("s",scrollY>8),{passive:true});
-tabs();list();dock();est();show(all[1],false);
+$("#extra").value=store.get("am-extra","");
+$("#extra").addEventListener("input",()=>{store.set("am-extra",$("#extra").value);dock()});
+addEventListener("resize",()=>{clearTimeout(window._pz);window._pz=setTimeout(()=>place(false),150)});
+/* steps line draws when seen */
+if("IntersectionObserver"in window){const so=new IntersectionObserver(e=>{if(e[0].isIntersecting){$("#steps").classList.add("in");so.disconnect()}},{threshold:.5});so.observe($("#steps"))}else $("#steps").classList.add("in");
+bar();dock();est();
+/* returning visitors land straight back in their industry */
+const saved=store.get("am-ind",null);const fromPicks=picks.length?byId[picks[0]].ind.id:null;
+if(IND[saved]||fromPicks)openInd(IND[saved]?saved:fromPicks,false);
+$("#est").hidden=!ind;
 if("IntersectionObserver"in window){const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$(".dk").classList.toggle("off",matchMedia("(max-width:820px)").matches&&vis.size>0)},{threshold:0,rootMargin:"0px 0px -15% 0px"});["#est",".ex"].forEach(q=>{const n=document.querySelector(q);if(n)io.observe(n)})}
 }
 </script>
