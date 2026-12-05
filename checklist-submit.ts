@@ -1,10 +1,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-// v7: "automations" = the automations the visitor CONFIRMED (ticked in Step 3).
-//     "not_confirmed" = on their list but unticked. "industry" = industries they picked from.
+// v7: one row per visitor PER INDUSTRY (visitor_id = "<visitor>-<industry id>").
+//     "automations" = the shortlist they sent for that industry; "industry" = its name.
 // Run this once in the Supabase SQL editor BEFORE deploying this version:
 //   alter table public.checklist_submissions add column if not exists industry text;
-//   alter table public.checklist_submissions add column if not exists not_confirmed text[];
 
 // CORS lets the checklist page read the reply and tell the client the truth:
 // "Thank you" only when the row was really saved.
@@ -31,12 +30,9 @@ Deno.serve(async (req) => {
     return text("This link is not valid.", 400);
   }
 
-  const visitor = String(p.sid ?? "").slice(0, 40);
+  const visitor = String(p.sid ?? "").slice(0, 60);
   const automations = Array.isArray(p.titles)
     ? p.titles.filter((x: unknown) => typeof x === "string").slice(0, 200).map((x: string) => x.slice(0, 120))
-    : [];
-  const notConfirmed = Array.isArray(p.not_confirmed)
-    ? p.not_confirmed.filter((x: unknown) => typeof x === "string").slice(0, 200).map((x: string) => x.slice(0, 120))
     : [];
   const industry = typeof p.industry === "string" && p.industry.trim() ? p.industry.slice(0, 200) : null;
   const other = typeof p.extra === "string" && p.extra.trim() ? p.extra.slice(0, 1500) : null;
@@ -44,7 +40,7 @@ Deno.serve(async (req) => {
 
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { error } = await sb.from("checklist_submissions").upsert(
-    { visitor_id: visitor, industry, automations, not_confirmed: notConfirmed, other_processes: other, submitted_at: new Date().toISOString() },
+    { visitor_id: visitor, industry, automations, other_processes: other, submitted_at: new Date().toISOString() },
     { onConflict: "visitor_id" },
   );
   if (error) return text("Sorry, something went wrong. Please try again.", 500);

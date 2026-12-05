@@ -275,6 +275,7 @@ nav.s{border-bottom-color:var(--line)}
 .cf{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(243,236,226,.06);border:1px solid rgba(243,236,226,.1);cursor:pointer;transition:background .25s,border-color .25s,transform .16s var(--ease),opacity .25s}
 .cf:active{transform:scale(.985)}
 .cf.nw{animation:rowin .5s var(--ease)}
+.cf.out{opacity:0;transform:scale(.97);transition:opacity .2s ease-out,transform .2s ease-out}
 @keyframes rowin{from{opacity:0;transform:translateY(8px)}}
 .cf input{position:absolute;opacity:0;pointer-events:none}
 .cf .bx{width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(243,236,226,.35);display:grid;place-items:center;transition:background .25s var(--ease),border-color .25s,transform .16s var(--ease)}
@@ -478,8 +479,8 @@ footer{padding-bottom:130px}
   </section>
 
   <div class="est" id="est">
-    <div class="eh"><div><div class="eyb" style="color:var(--aqua)">Step 3</div><h2>Confirm your shortlist</h2><p>Keep a tick on everything you would like us to set up, and untick anything you are not sure about yet. Send it over and we will come back to you shortly with a plan shaped around your business.</p></div>
-      <div class="tot"><div><span>Confirmed</span><b id="tC">0</b></div><div><span>Departments</span><b id="tDp">0</b></div></div></div>
+    <div class="eh"><div><div class="eyb" style="color:var(--aqua)">Step 3</div><h2>Confirm your shortlist</h2><p>Here is everything you picked for <span id="estInd">your industry</span>. Untick anything you do not need, then send it over. We will come back to you shortly with a plan shaped around your business.</p></div>
+      <div class="tot"><div><span>Picked</span><b id="tC">0</b></div><div><span>Departments</span><b id="tDp">0</b></div></div></div>
     <div class="cfl" id="eb" role="group" aria-label="Confirm automations"></div>
     <div class="cff"><p class="fine">Asking costs nothing and commits you to nothing. Scope, timeline and pricing are agreed with you after we talk.</p><button class="btn p" id="eGo" type="button" disabled>Send my shortlist <span class="ar">→</span></button></div>
   </div>
@@ -930,15 +931,14 @@ const SUBMIT_URL="https://iyqbvkzufqdmshdnyaer.supabase.co/functions/v1/checklis
 const mob=()=>matchMedia("(max-width:1000px)").matches;
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let picks=[];try{const s=JSON.parse(store.get("am-picks","[]"));if(Array.isArray(s))picks=s.filter(id=>byId[id])}catch(e){}
-let unc=new Set();try{const u=JSON.parse(store.get("am-unc","[]"));if(Array.isArray(u))unc=new Set(u)}catch(e){}
-const conf=()=>picks.filter(id=>!unc.has(id));
-const saveUnc=()=>store.set("am-unc",JSON.stringify([...unc].filter(id=>picks.includes(id))));
+/* each industry keeps its own shortlist; only the open industry's picks show, count and submit */
+const conf=()=>ind?picks.filter(id=>byId[id].ind===ind):[];
 let sid=store.get("am-sid",null);
 if(!sid){sid="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);store.set("am-sid",sid)}
 let ind=null;
 const ext=()=>$("#extra").value.trim();
-const pickedInds=()=>INDUSTRIES.filter(d=>conf().some(id=>byId[id].ind===d));
-const payload=()=>{const ins=pickedInds();const o={sid,industry:ins.map(d=>d.name).join(" | ")||(ind?ind.name:"Not listed"),industries:ins.map(d=>d.id),items:conf(),titles:conf().map(id=>byId[id].t),not_confirmed:picks.filter(id=>unc.has(id)).map(id=>byId[id].t),extra:ext().slice(0,1500),at:new Date().toISOString()};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const pickedInds=()=>ind&&conf().length?[ind]:[];
+const payload=()=>{const ins=pickedInds();const o={sid:ind?sid+"-"+ind.id:sid,industry:ins.map(d=>d.name).join(" | ")||(ind?ind.name:"Not listed"),industries:ins.map(d=>d.id),items:conf(),titles:conf().map(id=>byId[id].t),extra:ext().slice(0,1500),at:new Date().toISOString()};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 if(matchMedia("(hover:none)").matches)document.querySelectorAll(".hv").forEach(h=>h.textContent="Tap");
 const tileIcon=(d,cls)=>{const s=el("span",cls||"im");s.style.setProperty("--a",d.tones[0]);s.style.setProperty("--b",d.tones[1]);s.style.setProperty("--c",d.tones[2]);for(let i=0;i<4;i++)s.append(el("b"));return s};
 
@@ -976,14 +976,14 @@ function openInd(id,user){const d=IND[id];if(!d)return;const same=ind===d;ind=d;
   const nI=$("#navInd");nI.classList.remove("off");const ic=tileIcon(d);ic.id="navIm";$("#navIm").replaceWith(ic);$("#navIndL").textContent=d.name;$("#navIndS").textContent=d.short;
   const p=$("#panel");
   if(!same){run++;dept=null;const sd=store.get("am-dept-"+d.id,null);if(d.depts.some(x=>x.id===sd))dept=sd;cur=null;
-    $("#pEy").textContent=d.eyebrow;$("#pTi").textContent=d.name;$("#pBl").textContent=d.blurb;$("#pSt").textContent=d.stories;
+    $("#pEy").textContent=d.eyebrow;$("#estInd").textContent=d.name;$("#pTi").textContent=d.name;$("#pBl").textContent=d.blurb;$("#pSt").textContent=d.stories;
     const n=d.depts.reduce((a,x)=>a+x.items.length,0);
     p.hidden=false;$("#est").hidden=false;
     renderStory(d);renderDepts();tabs();list(false);
     count($("#sA"),n,v=>String(Math.round(v)));count($("#sR"),d.depts.length,v=>String(Math.round(v)));statP();
     if(dept)showFirst();
     if(user&&!RM){p.classList.remove("reveal");void p.offsetWidth;p.classList.add("reveal")}}
-  dock();
+  dock();est();
   if(user)setTimeout(()=>p.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),RM?0:120)}
 function statP(){if(!ind)return;count($("#sP"),picks.filter(id=>byId[id].ind===ind).length,v=>String(Math.round(v)))}
 
@@ -1029,11 +1029,11 @@ function list(intro){if(!ind||!dept){$("#items").replaceChildren();return}const 
       let hv;d.onmouseenter=()=>{if(mob())return;clearTimeout(hv);hv=setTimeout(()=>{if(!cur||cur.id!==it.id)show(it)},140)};d.onmouseleave=()=>clearTimeout(hv);
       g.append(d)});
     box.append(g)});popId=null}
-function tog(id,from){const adding=!picks.includes(id);unc.delete(id);saveUnc();picks=adding?[...picks,id]:picks.filter(x=>x!==id);if(adding){popId=id;if(from)fly(from)}commit()}
+function tog(id,from){const adding=!picks.includes(id);picks=adding?[...picks,id]:picks.filter(x=>x!==id);if(adding){popId=id;if(from)fly(from)}commit()}
 function commit(){store.set("am-picks",JSON.stringify(picks));const v=$("#vwr");$(".pk").append(v);list(false);dock();est();statP();renderDepts();tabs();if(mob()&&open)place(false);if(cur)syncPk()}
 
 /* a small tile flies from the checkbox to your selection */
-function fly(src){if(RM||!src.getBoundingClientRect)return;const a=src.getBoundingClientRect();const n=picks.length;const dk=$(".dk");
+function fly(src){if(RM||!src.getBoundingClientRect)return;const a=src.getBoundingClientRect();const n=conf().length;const dk=$(".dk");
   let tgt=null;const mi=$("#mini").children[Math.min(n,28)-1];
   if(!dk.classList.contains("off")&&mi&&mi.offsetParent)tgt=mi;else if(!dk.classList.contains("off"))tgt=$("#dN");else tgt=$("#navN");
   const b=tgt.getBoundingClientRect();const f=el("div","fly");document.body.append(f);
@@ -1043,20 +1043,19 @@ function fly(src){if(RM||!src.getBoundingClientRect)return;const a=src.getBoundi
 
 let prevE=new Set();
 const CK2='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function est(){const b=$("#eb");b.replaceChildren();const sel=all.filter(i=>picks.includes(i.id));
+function est(){const b=$("#eb");b.replaceChildren();const sel=all.filter(i=>conf().includes(i.id));
   if(!sel.length)b.append(el("div","emp","Your shortlist appears here as you tick automations above."));
-  sel.forEach(i=>{const l=el("label","cf"+(prevE.has(i.id)?"":" nw"));const inp=el("input");inp.type="checkbox";inp.checked=!unc.has(i.id);
-    const bx=el("span","bx");bx.innerHTML=CK2;const tx=el("span","cft");tx.append(el("b",null,i.t),el("small",null,(pickedIndsAll().length>1?i.ind.short+" · ":"")+i.area.name));
-    inp.onchange=()=>{inp.checked?unc.delete(i.id):unc.add(i.id);saveUnc();tally();dock()};l.append(inp,bx,tx);b.append(l)});
+  sel.forEach(i=>{const l=el("label","cf"+(prevE.has(i.id)?"":" nw"));const inp=el("input");inp.type="checkbox";inp.checked=true;
+    const bx=el("span","bx");bx.innerHTML=CK2;const tx=el("span","cft");tx.append(el("b",null,i.t),el("small",null,i.area.name));
+    inp.onchange=()=>{if(inp.checked)return;l.classList.add("out");setTimeout(()=>tog(i.id),RM?0:220)};l.append(inp,bx,tx);b.append(l)});
   prevE=new Set(sel.map(i=>i.id));tally()}
-const pickedIndsAll=()=>INDUSTRIES.filter(d=>picks.some(id=>byId[id].ind===d));
 function tally(){const c=conf();count($("#tC"),c.length,v=>String(Math.round(v)));count($("#tDp"),new Set(c.map(id=>byId[id].area)).size,v=>String(Math.round(v)));$("#eGo").disabled=!c.length&&!ext()}
 function count(e,to,f){const from=+e.dataset.v||0;e.dataset.v=to;if(RM||from===to){e.textContent=f(to);return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/600);e.textContent=f(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 
 /* dock */
 for(let i=0;i<Math.min(all.length,28);i++)$("#mini").append(el("i"));
-function dock(){const n=picks.length;[...$("#mini").children].forEach((t,i)=>t.classList.toggle("f",i<n));$("#dN").textContent=n+" selected";$("#navN").textContent=n;
-  const c=conf().length;$("#dS").textContent=n?(c===n?"Ready to send":c+" of "+n+" confirmed"):(ext()?"Plus your notes":(ind?"Tick an automation to start":"Pick your industry to start"));$("#dGo").disabled=!c&&!ext();if($("#eGo"))$("#eGo").disabled=!c&&!ext()}
+function dock(){const n=conf().length;[...$("#mini").children].forEach((t,i)=>t.classList.toggle("f",i<n));$("#dN").textContent=n+" selected";$("#navN").textContent=n;
+  const c=n;$("#dS").textContent=n?("Ready to send · "+ind.short):(ext()?"Plus your notes":(ind?"Tick an automation to start":"Pick your industry to start"));$("#dGo").disabled=!c&&!ext();if($("#eGo"))$("#eGo").disabled=!c&&!ext()}
 
 /* viewer */
 let run=0;
@@ -1086,9 +1085,8 @@ $("#dGo").onclick=openM;$("#eGo").onclick=openM;$("#xGo").onclick=()=>{if(!conf(
 function rM(){const b=$("#mb");b.replaceChildren(el("h3",null,"Review your shortlist"),el("p",null,"These are the automations you confirmed. Remove anything you no longer need, then send."));
   const pl=el("div","pl");const multi=true;
   pickedInds().forEach(d=>{if(multi)pl.append(el("div","ie",d.name));d.depts.forEach(a=>{const its=a.items.filter(i=>conf().includes(i.id));if(!its.length)return;pl.append(el("h4",null,a.name));const ul=el("ul");
-    its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.onclick=()=>{unc.add(i.id);saveUnc();est();dock();(conf().length||ext())?rM():closeM()};li.append(x);ul.append(li)});pl.append(ul)})});
-  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);{const u=picks.length-conf().length;if(u)b.append(el("p","mnote",u+(u>1?" other automations on your list are":" other automation on your list is")+" unticked and will be sent as not confirmed."))}
-  b.append(el("p","mnote","We will review your shortlist and get back to you shortly with a plan and quote made for your business."))
+    its.forEach(i=>{const li=el("li");li.append(el("span",null,i.t));const x=el("button",null,"×");x.type="button";x.setAttribute("aria-label","Remove "+i.t);x.onclick=()=>{tog(i.id);(conf().length||ext())?rM():closeM()};li.append(x);ul.append(li)});pl.append(ul)})});
+  if(ext()){pl.append(el("h4",null,"Other processes"),el("div","xn",ext()))}b.append(pl);b.append(el("p","mnote","We will review your shortlist and get back to you shortly with a plan and quote made for your business."))
   const a=el("div","ma");const go=el("button","btn p","Send my shortlist");go.type="button";const bk=el("button","btn","Keep choosing");bk.type="button";bk.onclick=closeM;
   go.onclick=async()=>{go.disabled=true;go.textContent="Submitting…";const u=SUBMIT_URL+"?d="+payload();let sent=false;
     try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);const r=await fetch(u,{cache:"no-store",signal:ctl.signal});clearTimeout(tm);sent=r.ok}catch(e){sent=false}done(sent)};
