@@ -13,6 +13,10 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3ece2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -42,7 +46,9 @@ nav.s{border-bottom-color:var(--line)}
 .nv{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:700;font-size:18px;text-decoration:none;color:inherit}
 .logo i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px;transition:transform .5s var(--ease)}
-.logo:hover i{transform:rotate(90deg)}
+.logo .lm{width:26px;height:26px;flex:none;transition:transform .5s var(--ease)}
+@media(hover:hover) and (pointer:fine){.logo:hover .lm{transform:rotate(-90deg)}}
+.logo:active .lm{transform:scale(.92)}
 .logo i b{border-radius:2px;background:var(--clay)}.logo i b:nth-child(2),.logo i b:nth-child(3){background:#d9a07f}.logo i b:nth-child(4){background:var(--water)}
 .nr{display:flex;align-items:center;gap:8px}
 .nind{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);transition:opacity .3s var(--ease),transform .3s var(--ease),border-color .2s}
@@ -406,7 +412,7 @@ footer{padding-bottom:130px}
 </head>
 <body>
 <nav id="nav" class="g"><div class="w nv">
-  <a class="logo" href="#top"><i><b></b><b></b><b></b><b></b></i>Checklist</a>
+  <a class="logo" href="#top" id="logo" aria-label="Checklist, back to top"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#2a231d"/><path d="M45 21.5A15.5 15.5 0 1 0 45 42.5" fill="none" stroke="#f3ece2" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="32" r="5" fill="#7fc0c2"/></svg>Checklist</a>
   <div class="nr">
     <a class="nind off" id="navInd" href="#ind" aria-label="Change industry"><span class="im" id="navIm"><b></b><b></b><b></b><b></b></span><span class="lg" id="navIndL"></span><span class="sh" id="navIndS"></span></a>
     <a class="navc" id="navGo" href="#est"><span class="cnt" id="navN">0</span> selected</a>
@@ -963,6 +969,7 @@ function bar(){const b=$("#ibar");b.replaceChildren();
     c.append(tileIcon(d),tx,go);c.onclick=()=>openInd(d.id,true);b.append(c)});
   const g=el("a","ich gh");g.href="#extra-box";g.append(el("span","pl","+"));const gt=el("span");gt.append(el("b","n","Your industry"),el("small",null,"Tell us what you do"));g.append(gt);g.onclick=e=>{e.preventDefault();sugg()};b.append(g)}
 function sugg(){const x=$("#extra-box");x.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");setTimeout(()=>$("#extra").focus({preventScroll:true}),RM?0:600)}
+$("#logo").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:RM?"auto":"smooth"});history.replaceState(null,"",location.pathname+location.search)};
 $("#sugg").onclick=e=>{e.preventDefault();sugg()};
 
 function openInd(id,user){const d=IND[id];if(!d)return;const same=ind===d;ind=d;store.set("am-ind",id);bar();$("#ibar").classList.add("done");
